@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@1&display=swap');
+@import 'tailwindcss';
+@source './';
+
+@font-face { font-family: "DM Sans:Medium"; src: url("https://static.figma.com/font/DMSans_opsz_wght__1") format("woff2"); font-style: normal; font-weight: 500; }
+@font-face { font-family: "Fragment Mono:Regular"; src: url("https://static.figma.com/font/FragmentMono-Regular_1") format("woff2"); font-style: normal; font-weight: 400; }
+@font-face { font-family: "Fustat:Bold"; src: url("https://static.figma.com/font/Fustat_wght__2") format("woff2"); font-style: normal; font-weight: 700; }
+@font-face { font-family: "Fustat:Light"; src: url("https://static.figma.com/font/Fustat_wght__2") format("woff2"); font-style: normal; font-weight: 300; }
+@font-face { font-family: "Fustat:Medium"; src: url("https://static.figma.com/font/Fustat_wght__2") format("woff2"); font-style: normal; font-weight: 500; }
+@font-face { font-family: "Fustat:Regular"; src: url("https://static.figma.com/font/Fustat_wght__2") format("woff2"); font-style: normal; font-weight: 400; }
+@font-face { font-family: "Fustat:SemiBold"; src: url("https://static.figma.com/font/Fustat_wght__2") format("woff2"); font-style: normal; font-weight: 600; }
+@font-face { font-family: "IBM Plex Mono:Bold"; src: url("https://static.figma.com/font/IBMPlexMono-Bold_3") format("woff2"); font-style: normal; font-weight: 700; }
+@font-face { font-family: "IBM Plex Mono:Medium"; src: url("https://static.figma.com/font/IBMPlexMono-Medium_3") format("woff2"); font-style: normal; font-weight: 500; }
+@font-face { font-family: "Inter:Light"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-style: normal; font-weight: 300; }
+@font-face { font-family: "Inter:Medium"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-style: normal; font-weight: 500; }
+@font-face { font-family: "Inter:Regular"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-style: normal; font-weight: 400; }
+@font-face { font-family: "Lexend:ExtraLight"; src: url("https://static.figma.com/font/Lexend_wght__1") format("woff2"); font-style: normal; font-weight: 200; }
+@font-face { font-family: "Lexend:Light"; src: url("https://static.figma.com/font/Lexend_wght__1") format("woff2"); font-style: normal; font-weight: 300; }
+@font-face { font-family: "Lexend:Medium"; src: url("https://static.figma.com/font/Lexend_wght__1") format("woff2"); font-style: normal; font-weight: 500; }
+@font-face { font-family: "Lexend:Regular"; src: url("https://static.figma.com/font/Lexend_wght__1") format("woff2"); font-style: normal; font-weight: 400; }
+@font-face { font-family: "Noto Sans Math:Regular"; src: url("https://static.figma.com/font/NotoSansMath-Regular_1") format("woff2"); font-style: normal; font-weight: 400; }
+@font-face { font-family: "Noto Sans Symbols2:Regular"; src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5") format("woff2"); font-style: normal; font-weight: 400; }
+@font-face { font-family: "Noto Sans Symbols:Medium"; src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2"); font-style: normal; font-weight: 500; }
+@font-face { font-family: "Noto Sans:Medium"; src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2"); font-style: normal; font-weight: 500; }
+@font-face { font-family: "Space Mono:Bold"; src: url("https://static.figma.com/font/SpaceMono-Bold_2") format("woff2"); font-style: normal; font-weight: 700; }
+@font-face { font-family: "Space Mono:Regular"; src: url("https://static.figma.com/font/SpaceMono-Regular_2") format("woff2"); font-style: normal; font-weight: 400; }
+@font-face { font-family: "Libre Caslon Condensed:Italic"; src: url("/fonts/Libre_Caslon_Condensed-Italic.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+
+@keyframes mimo-screen-loop {
+  from { transform: translateX(-902px); }
+  to { transform: translateX(-4243px); }
+}
+
+@keyframes pinball-popup {
+  0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.8); }
+  20%  { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -185%) scale(0.95); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #121212;
+    color: white;
+    font-family: "Fustat:Regular", sans-serif;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

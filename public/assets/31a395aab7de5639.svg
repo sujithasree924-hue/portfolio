@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="398" height="131" viewBox="0 0 398 131" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="drain">
+<path id="Vector" d="M5 64L122 118H274L392 64L398 131H0L5 64Z" fill="#0D1526"/>
+<path id="Vector_2" d="M19 82L93 116H15L19 82ZM380 82L306 116H384L380 82Z" fill="#9871BE"/>
+<path id="Vector_3" d="M185 0L198 6L211 0L198 18L185 0ZM188 23L198 28L208 23L198 38L188 23Z" fill="#FFA700"/>
+<g id="lamp">
+<path id="Vector_4" d="M78 73C80.7614 73 83 71.2091 83 69C83 66.7909 80.7614 65 78 65C75.2386 65 73 66.7909 73 69C73 71.2091 75.2386 73 78 73Z" fill="#FFA700" stroke-width="2" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_5" d="M76 68L79 67" stroke-width="1.5" stroke-linejoin="round" stroke="#FDF3D7"/>
+</g>
+<g id="lamp_2">
+<path id="Vector_6" d="M318 73C320.761 73 323 71.2091 323 69C323 66.7909 320.761 65 318 65C315.239 65 313 66.7909 313 69C313 71.2091 315.239 73 318 73Z" fill="#FFA700" stroke-width="2" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_7" d="M316 68L319 67" stroke-width="1.5" stroke-linejoin="round" stroke="#FDF3D7"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="127.055" height="49" viewBox="0 0 127.055 49" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="rollovers">
+<path id="Vector" d="M4.55529 1.5H38.5553L35.5553 32.5C34.8886 42.5 28.8886 47.5 17.5553 47.5C6.22196 47.5 0.888624 42.5 1.55529 32.5L4.55529 1.5ZM47.5553 1.5H81.5553L80.5553 32.5C80.5553 42.5 74.8886 47.5 63.5553 47.5C52.222 47.5 46.5553 42.5 46.5553 32.5L47.5553 1.5ZM90.5553 1.5H124.555L125.555 32.5C125.555 42.5 119.889 47.5 108.555 47.5C97.222 47.5 91.5553 42.5 91.5553 32.5L90.5553 1.5Z" fill="#EDC6FF" stroke-width="3" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_2" d="M5.55529 5.5L3.55529 27.5M49.5553 5.5L48.5553 27.5M92.5553 5.5L93.5553 27.5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FDF3D7"/>
+<g id="lamp">
+<path id="Vector_3" d="M20.5553 30.5C23.3167 30.5 25.5553 28.7091 25.5553 26.5C25.5553 24.2909 23.3167 22.5 20.5553 22.5C17.7939 22.5 15.5553 24.2909 15.5553 26.5C15.5553 28.7091 17.7939 30.5 20.5553 30.5Z" fill="#FFA700" stroke-width="2" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_4" d="M18.5553 25.5L21.5553 24.5" stroke-width="1.5" stroke-linejoin="round" stroke="#FDF3D7"/>
+</g>
+<g id="lamp_2">
+<path id="Vector_5" d="M64.5553 30.5C67.3167 30.5 69.5553 28.7091 69.5553 26.5C69.5553 24.2909 67.3167 22.5 64.5553 22.5C61.7939 22.5 59.5553 24.2909 59.5553 26.5C59.5553 28.7091 61.7939 30.5 64.5553 30.5Z" fill="#FFA700" stroke-width="2" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_6" d="M62.5553 25.5L65.5553 24.5" stroke-width="1.5" stroke-linejoin="round" stroke="#FDF3D7"/>
+</g>
+<g id="lamp_3">
+<path id="Vector_7" d="M108.555 30.5C111.317 30.5 113.555 28.7091 113.555 26.5C113.555 24.2909 111.317 22.5 108.555 22.5C105.794 22.5 103.555 24.2909 103.555 26.5C103.555 28.7091 105.794 30.5 108.555 30.5Z" fill="#FFA700" stroke-width="2" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_8" d="M106.555 25.5L109.555 24.5" stroke-width="1.5" stroke-linejoin="round" stroke="#FDF3D7"/>
+</g>
+</g>
+</svg>

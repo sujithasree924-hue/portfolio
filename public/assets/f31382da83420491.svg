@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="228" height="37" viewBox="0 0 228 37" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group">
+<mask id="mask0_0_548" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="228" height="37">
+<path id="Vector" d="M228 0H0V37H228V0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_548)">
+<path id="Vector_2" d="M228 -6H-3V43H228V-6Z" fill="url(#pattern0_0_548)" fill-opacity="0.7"/>
+</g>
+</g>
+<defs>
+<pattern id="pattern0_0_548" patternUnits="userSpaceOnUse" patternTransform="matrix(7 0 0 7 -3 -6)" preserveAspectRatio="none" viewBox="0 0 7 7" width="1" height="1">
+<g id="pattern0_0_548_inner">
+<g id="Frame">
+<path id="Vector_3" opacity="0.37" d="M3.5 5.05C4.35604 5.05 5.05 4.35604 5.05 3.5C5.05 2.64396 4.35604 1.95 3.5 1.95C2.64396 1.95 1.95 2.64396 1.95 3.5C1.95 4.35604 2.64396 5.05 3.5 5.05Z" fill="#FDC65D"/>
+</g>
+</g>
+</pattern></defs>
+</svg>

@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="plunger">
+<path id="Vector" d="M21 41C32.0457 41 41 32.0457 41 21C41 9.9543 32.0457 1 21 1C9.9543 1 1 9.9543 1 21C1 32.0457 9.9543 41 21 41Z" fill="#9871BE" stroke-width="2" stroke-linejoin="round" stroke="#FDF3D7"/>
+<path id="Vector_2" d="M6 18C6 14.0218 7.58036 10.2064 10.3934 7.39337C13.2064 4.58033 17.0218 3 21 3C24.9782 3 28.7936 4.58033 31.6066 7.39337C34.4197 10.2064 36 14.0218 36 18V25C36 28.9782 34.4197 32.7936 31.6066 35.6066C28.7936 38.4197 24.9782 40 21 40C17.0218 40 13.2064 38.4197 10.3934 35.6066C7.58036 32.7936 6 28.9782 6 25V18Z" fill="#FFA700" stroke-width="3" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_3" d="M21 31C28.732 31 35 24.732 35 17C35 9.26801 28.732 3 21 3C13.268 3 7 9.26801 7 17C7 24.732 13.268 31 21 31Z" fill="#FFA700" stroke-width="2" stroke-linejoin="round" stroke="#0D1526"/>
+<path id="Vector_4" d="M12 16C12.6667 11.3333 15.3333 8.66667 20 8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#FDF3D7"/>
+</g>
+</svg>
