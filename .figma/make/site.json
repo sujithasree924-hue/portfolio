@@ -2,7 +2,7 @@
   "title": "Sujitha Sree Achanta Portfolio",
   "description": "A personal portfolio website that showcases its owner’s work, experience, and creative projects to visitors and potential clients.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
