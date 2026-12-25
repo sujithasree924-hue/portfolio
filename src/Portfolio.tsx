@@ -111,8 +111,7 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
           <p className="text-[#dbdbdb]">Currently studying Design, AI and IXD @ MIT-WPU, Pune.<br />Previously @ Wisdom Tech, Hyderabad</p>
         </div>
       </div>
-      {caseStudy && !hideDivider && <Image src={asset('ee05803fce97329e.svg')} className="block w-full" />}
-      <nav aria-label="Main navigation" className={`flex h-[55px] items-center gap-[21px] font-['Space_Mono:Regular'] text-[12px] text-[#dbdbdb] uppercase ${caseStudy ? 'mt-[19px] sm:pl-[51px]' : 'border-t border-[#565656]'}`}>
+      <nav aria-label="Main navigation" className="flex h-[55px] items-center gap-[21px] border-t border-[#565656] font-['Space_Mono:Regular'] text-[12px] text-[#dbdbdb] uppercase">
         <a href="/" className="inline-flex min-h-11 items-center">Home<Image src={asset('7319c5f66c00edde.svg')} /></a>
         <a href="/#about" aria-current={aboutPage ? 'page' : undefined} className="inline-flex min-h-11 items-center">About</a>
       </nav>
