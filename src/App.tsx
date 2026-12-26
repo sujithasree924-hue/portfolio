@@ -164,7 +164,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', update)
   }, [])
   useEffect(() => {
-    document.title = isMimo ? 'Mimo — Sujitha Achanta' : isAbout ? 'About — Sujitha Achanta' : 'Sujitha Achanta'
+    document.title = 'Sujitha Sree Achanta Portfolio'
     if (isAbout || !location.hash || location.hash === '#mimo') window.scrollTo(0, 0)
   }, [isMimo, isAbout])
   const scaleHome = !isMimo && !isAbout && width >= 768
