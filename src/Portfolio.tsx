@@ -160,7 +160,11 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
-    const link = `mailto:${email}?subject=${encodeURIComponent('Portfolio message')}&body=${encodeURIComponent(`${data.get('message')}\n\nFrom: ${data.get('email')}`)}`
+    const senderName = String(data.get('name') ?? '').trim()
+    const senderEmail = String(data.get('email') ?? '').trim()
+    const subject = senderName ? `Portfolio message from ${senderName}` : 'Portfolio message'
+    const fromLine = senderName ? `${senderName} (${senderEmail})` : senderEmail
+    const link = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${data.get('message')}\n\nFrom: ${fromLine}`)}`
     setCompose(link)
     window.location.href = link
   }
@@ -204,8 +208,9 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
         </div>
         <form className="flex flex-col gap-2 font-['Fustat:Medium'] leading-[1.2] font-medium tracking-[-0.02em] text-[12px]" onSubmit={submit}>
           <p>You can send me a message!</p>
+          <input className={field} type="text" name="name" aria-label="Name" placeholder="Name" required />
           <input className={field} type="email" name="email" aria-label="Email" placeholder="Email" required />
-          <input className={field} type="text" name="message" aria-label="Message" placeholder="Type right here..." required />
+          <textarea className="min-h-[120px] w-full resize-y border-[0.5px] border-[#757575] bg-transparent px-2 py-2 font-['Fustat:Medium'] text-[12px] leading-[1.4] placeholder:text-[#ccc]" name="message" aria-label="Message" placeholder="Type right here..." rows={5} required />
           <button type="submit" className="absolute -m-px size-px overflow-hidden whitespace-nowrap focus:static focus:m-0 focus:h-11 focus:w-auto focus:overflow-visible focus:border focus:border-[#757575]">Open email draft</button>
           {compose && <a href={compose} className="inline-flex min-h-11 items-center text-[14px] underline" role="status">Open the draft in your email app</a>}
         </form>
