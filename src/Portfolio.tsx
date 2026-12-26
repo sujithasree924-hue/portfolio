@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from
 import Pinball from './Pinball'
 
 export const asset = (file: string) => `/assets/${file}`
-const email = 'sujitha.achanta@gmail.com'
+const email = 'sujitha.s.achanta@gmail.com'
 
 export function useViewport() {
   const [width, setWidth] = useState(() => document.documentElement.clientWidth)
