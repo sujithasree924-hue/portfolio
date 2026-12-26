@@ -123,6 +123,33 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
   const pinball = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(1)
   const [compose, setCompose] = useState('')
+  const [copied, setCopied] = useState(false)
+  const copyTimer = useRef<number | null>(null)
+  useEffect(() => () => {
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+  }, [])
+  async function copyEmail() {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email)
+      } else {
+        throw new Error('Clipboard API unavailable')
+      }
+    } catch {
+      const area = document.createElement('textarea')
+      area.value = email
+      area.setAttribute('readonly', '')
+      area.style.position = 'fixed'
+      area.style.opacity = '0'
+      document.body.appendChild(area)
+      area.select()
+      try { document.execCommand('copy') } catch {}
+      document.body.removeChild(area)
+    }
+    setCopied(true)
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+    copyTimer.current = window.setTimeout(() => setCopied(false), 2200)
+  }
   useEffect(() => {
     const element = pinball.current
     if (!element) return
@@ -146,10 +173,28 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
           <div className="flex flex-col gap-3">
             <h2 className="text-[18px]">Come say hi.</h2>
             <p className="text-[16px] text-[#dbdbdb]">Have a project, question, or just want to chat<br className="hidden xl:block" /> about typefaces? I’d love to hear from you.</p>
-            <div className="flex flex-wrap gap-x-3 text-[16px] underline">
-              <a href={`mailto:${email}`}>{email}</a>
-              <a href="https://www.linkedin.com/search/results/people/?keywords=Sujitha%20Achanta">Linkedin</a>
-              <span title="Résumé link not supplied">Résumé</span>
+            <div className="flex flex-wrap items-center gap-x-3 text-[16px] underline">
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label={copied ? 'Copied mail' : `Copy email ${email}`}
+                className="relative inline-grid cursor-pointer items-center text-left underline"
+              >
+                <span
+                  className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${copied ? 'pointer-events-none -translate-y-1.5 scale-95 opacity-0' : 'translate-y-0 scale-100 opacity-100'}`}
+                >
+                  {email}
+                </span>
+                <span
+                  aria-hidden={!copied}
+                  className={`col-start-1 row-start-1 whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${copied ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none translate-y-1.5 scale-95 opacity-0'}`}
+                >
+                  ✓ copied mail
+                </span>
+                <span className="sr-only" aria-live="polite">{copied ? 'Copied email address' : ''}</span>
+              </button>
+              <a href="https://www.linkedin.com/in/sujitha-achanta/" target="_blank" rel="noopener noreferrer">Linkedin</a>
+              <a href={asset('Sujitha_Sree_Achanta_Resume.pdf')} target="_blank" rel="noopener noreferrer">Résumé</a>
             </div>
           </div>
           <p className="text-[12px] text-[#dbdbdb]">© 2026 All rights reserved</p>
