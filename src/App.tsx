@@ -3,6 +3,7 @@ import { Footer, Header, Image, asset, useViewport } from './Portfolio'
 import About from './About'
 
 const CaseStudy = lazy(() => import('./Mimo'))
+const RocoCaseStudy = lazy(() => import('./Roco'))
 const categories = [
   ['All', 60], ['UX', 60], ['Branding', 89], ['VR/AR', 70],
 ] as const
@@ -68,7 +69,7 @@ function Project({ index, open, onToggle }: { index: number; open: boolean; onTo
         <div className="relative h-[min(473px,77vw)] w-full shrink-0 overflow-hidden bg-[#dbdbdb] md:h-[473px] md:w-[526px]">
           <div className="absolute top-[14px] left-[15px] z-10 flex gap-3">
             <button type="button" className={`${pill} ${hit} ${open ? 'bg-[#272727] text-white' : 'bg-[#ebebeb] text-[#0a0a0a]'} cursor-pointer`} aria-expanded={open} aria-controls={`details-${index}`} onClick={onToggle}>Details {open ? '-' : '+'}</button>
-            {index === 0 ? <a href="#mimo" className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : <span className={`${pill} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study +</span>}
+            {index === 0 ? <a href="#mimo" className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : index === 1 ? <a href="#roco" className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : <span className={`${pill} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study +</span>}
           </div>
           <div className="absolute top-[calc(50%+16.5px)] left-1/2 aspect-square w-[64.64%] -translate-1/2 overflow-hidden bg-white">
             {image === 0
@@ -170,6 +171,7 @@ export default function App() {
   const width = useViewport()
   const [hash, setHash] = useState(location.hash)
   const isMimo = /^#mimo(?:\/|$)/.test(hash) || /\/mimo\/?$/.test(location.pathname)
+  const isRoco = /^#roco(?:\/|$)/.test(hash) || /\/roco\/?$/.test(location.pathname)
   const isAbout = hash === '#about' || /\/about\/?$/.test(location.pathname)
   useEffect(() => {
     const update = () => setHash(location.hash)
@@ -178,12 +180,12 @@ export default function App() {
   }, [])
   useEffect(() => {
     document.title = 'Sujitha Sree Achanta Portfolio'
-    if (isAbout || !location.hash || location.hash === '#mimo') window.scrollTo(0, 0)
-  }, [isMimo, isAbout])
-  const scaleHome = !isMimo && !isAbout && width >= 768
+    if (isAbout || !location.hash || location.hash === '#mimo' || location.hash === '#roco') window.scrollTo(0, 0)
+  }, [isMimo, isRoco, isAbout])
+  const scaleHome = !isMimo && !isRoco && !isAbout && width >= 768
   return <div className="mx-auto max-w-[1728px]">
     <div style={scaleHome ? { width: 1728, zoom: Math.min(width / 1728, 1) } : undefined}>
-      {isMimo ? <Suspense fallback={<Header caseStudy />}><CaseStudy width={width} /></Suspense> : isAbout ? <About /> : <Home />}
+      {isMimo ? <Suspense fallback={<Header caseStudy />}><CaseStudy width={width} /></Suspense> : isRoco ? <Suspense fallback={<Header caseStudy />}><RocoCaseStudy width={width} /></Suspense> : isAbout ? <About /> : <Home />}
     </div>
   </div>
 }
