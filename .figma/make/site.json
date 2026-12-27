@@ -1,6 +1,9 @@
 {
   "title": "Sujitha Sree Achanta Portfolio",
-  "description": "A personal portfolio website that showcases its owner’s work, experience, and creative projects to visitors and potential clients.",
+  "description": "Portfolio of Sujitha Sree Achanta (Sujitha Achanta), a UX Designer working where brands and design systems meet — studying at MIT-WPU, Pune.",
+  "openGraph": {
+    "image": "https://sujithaachanta.com/assets/mimo-card-screens.jpg"
+  },
   "robots": {
     "index": true
   },

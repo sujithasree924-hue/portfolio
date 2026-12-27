@@ -115,6 +115,7 @@ function Home() {
     <>
       <Header />
       <main className="pt-[34px] leading-[1.2] tracking-[-0.02em]">
+        <h1 className="sr-only">Sujitha Sree Achanta — UX Designer Portfolio</h1>
         <section aria-label="Featured Projects">
           <div className="mx-[2.95%] flex items-end justify-between gap-2">
             <p className="font-['Fustat:Regular'] text-[21px]"><strong className="font-['Fustat:Medium'] font-medium text-[#dbdbdb]">Featured Projects:</strong> Selected work across digital<br className="hidden sm:block" /> products, brand systems and creative tools.</p>
