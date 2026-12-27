@@ -31,7 +31,19 @@ const placeholder = {
   ],
 }
 
-const projects = [mimo, placeholder, placeholder, placeholder]
+const roco = {
+  name: 'Roco',
+  category: 'VR/AR',
+  overview: 'Roco is a WebXR spatial onboarding and cybersickness relief experience designed for first-time and motion-sensitive VR users. It explores how graduated environments and gentle physical interactions could help people acclimate to virtual reality with greater comfort and confidence.',
+  approach: 'I designed a progressive experience that brings together playful calibration, comfort-first games, and instant recovery. By connecting escalating movement levels, multimodal hand interactions, and a gesture-triggered Safe Zone, Roco offers users a calmer way to navigate immersive spaces.',
+  details: [
+    ['Product Design', 'Spatial UX, Interaction Design, VR Onboarding'],
+    ['Research', 'Secondary Research, Formative Testing, Sensory Ergonomics'],
+    ['Concept', 'Cybersickness Relief, Graduated Immersion, Beginner Accessibility'],
+  ],
+}
+
+const projects = [mimo, roco, placeholder, placeholder]
 const pill = "inline-flex h-[26px] items-center justify-center rounded-[20px] px-3 font-['Fustat:Regular'] text-[16px] whitespace-nowrap shadow-[0_1px_1.3px_#00000014]"
 const hit = "relative after:absolute after:inset-y-[-9px] after:inset-x-0 after:content-['']"
 
@@ -90,7 +102,7 @@ function Home() {
   const [filter, setFilter] = useState<(typeof categories)[number][0]>('All')
   const [open, setOpen] = useState<number | null>(0)
   const rail = useRef<HTMLDivElement>(null)
-  const shown = filter === 'All' ? [0, 1, 2, 3] : filter === 'UX' ? [0] : []
+  const shown = filter === 'All' ? [0, 1, 2, 3] : filter === 'UX' ? [0] : filter === 'VR/AR' ? [1] : []
 
   function move(direction: number) {
     const track = rail.current
