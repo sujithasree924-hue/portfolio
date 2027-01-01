@@ -60,13 +60,13 @@ function Project({ index, open, onToggle }: { index: number; open: boolean; onTo
   const project = projects[index]
   const [image, setImage] = useState(index === 0 ? 1 : 0)
   return (
-    <article id={`project-${index}`} className={`shrink-0 snap-start transition-[width] duration-[400ms] ease-[cubic-bezier(.25,0,.2,1)] ${open ? 'w-[86vw] md:w-[1412px]' : 'w-[76vw] md:w-[526px]'}`}>
+    <article id={`project-${index}`} className={`shrink-0 snap-start transition-[width] duration-[400ms] ease-[cubic-bezier(.25,0,.2,1)] ${open ? 'w-[90vw] md:w-[86vw] xl:w-[1412px]' : 'w-[84vw] sm:w-[420px] lg:w-[526px]'}`}>
       <header className="mb-3 flex items-start gap-4 font-['Fustat:Medium'] font-medium">
         <h2 className="text-[21px]">{project.name}</h2>
         <span className="flex h-[26px] items-center rounded-sm bg-[#2a2a2a] px-2 text-[16px] text-[#dbdbdb]">{project.category}</span>
       </header>
       <div className="flex flex-col overflow-hidden md:flex-row">
-        <div className="relative h-[min(473px,77vw)] w-full shrink-0 overflow-hidden bg-[#dbdbdb] md:h-[473px] md:w-[526px]">
+        <div className="relative h-[min(473px,80vw)] w-full shrink-0 overflow-hidden bg-[#dbdbdb] md:h-[440px] md:w-[420px] lg:h-[473px] lg:w-[526px]">
           <div className="absolute top-[14px] left-[15px] z-10 flex gap-3">
             <button type="button" className={`${pill} ${hit} ${open ? 'bg-[#272727] text-white' : 'bg-[#ebebeb] text-[#0a0a0a]'} cursor-pointer`} aria-expanded={open} aria-controls={`details-${index}`} onClick={onToggle}>Details {open ? '-' : '+'}</button>
             {index === 0 ? <a href="#mimo" className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : index === 1 ? <a href="#roco" className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : <span className={`${pill} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study +</span>}
@@ -148,9 +148,9 @@ function Home() {
         <section aria-label="Playground" className="mx-[2.95%] mt-[55px]">
           <Image src={asset('464dc2fccd153449.svg')} className="block w-full" />
           <p className="mt-[79px] max-w-[514px] font-['Fustat:Regular'] text-[21px]"><strong className="font-['Fustat:Medium'] font-medium text-[#dbdbdb]">Playground:</strong> A collection of experiments and explorations. Some come from old habits, some from things I’ve always loved, and some from occasional “what if?”</p>
-          <div className="mt-[64px] grid gap-[14px] md:grid-cols-[455fr_455fr_688fr]">
+          <div className="mt-[48px] grid gap-[14px] md:mt-[64px] md:grid-cols-2 lg:grid-cols-[455fr_455fr_688fr]">
             {[0, 1, 2].map(index => (
-              <article key={index} className="flex flex-col gap-5 bg-[#191919] px-[27px] py-[42px] font-['Fustat:Regular'] text-[14px] text-[#dbdbdb] md:min-h-[673px]">
+              <article key={index} className={`flex flex-col gap-5 bg-[#191919] px-[27px] py-[42px] font-['Fustat:Regular'] text-[14px] text-[#dbdbdb] md:min-h-[600px] lg:min-h-[673px] ${index === 2 ? 'md:col-span-2 lg:col-span-1' : ''}`}>
                 <p className="font-['Space_Mono:Regular'] text-[12px]">01</p>
                 <h2 className="text-[20px] text-white">Project Name</h2>
                 <p>Drag the letters, reshape the box, or hold to pop.</p>
@@ -182,10 +182,7 @@ export default function App() {
     document.title = 'Sujitha Sree Achanta Portfolio'
     if (isAbout || !location.hash || location.hash === '#mimo' || location.hash === '#roco') window.scrollTo(0, 0)
   }, [isMimo, isRoco, isAbout])
-  const scaleHome = !isMimo && !isRoco && !isAbout && width >= 768
   return <div className="mx-auto max-w-[1728px]">
-    <div style={scaleHome ? { width: 1728, zoom: Math.min(width / 1728, 1) } : undefined}>
-      {isMimo ? <Suspense fallback={<Header caseStudy />}><CaseStudy width={width} /></Suspense> : isRoco ? <Suspense fallback={<Header caseStudy />}><RocoCaseStudy width={width} /></Suspense> : isAbout ? <About /> : <Home />}
-    </div>
+    {isMimo ? <Suspense fallback={<Header caseStudy />}><CaseStudy width={width} /></Suspense> : isRoco ? <Suspense fallback={<Header caseStudy />}><RocoCaseStudy /></Suspense> : isAbout ? <About /> : <Home />}
   </div>
 }

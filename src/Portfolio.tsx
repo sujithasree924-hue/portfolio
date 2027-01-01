@@ -106,7 +106,7 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
             <span>{time}</span>
           </div>
         </div>
-        <div className={`w-full max-w-[565px] font-['Fustat:Regular'] text-[20px] ${aboutPage ? 'xl:whitespace-nowrap' : ''}`}>
+        <div className={`w-full max-w-[565px] font-['Fustat:Regular'] text-[18px] sm:text-[20px] ${aboutPage ? 'xl:whitespace-nowrap' : ''}`}>
           <p>I’m a UX Designer working where brands and design systems meet.</p>
           <p className="text-[#dbdbdb]">Currently studying Design, AI and IXD @ MIT-WPU, Pune.<br />Previously @ Wisdom Tech, Hyderabad</p>
         </div>
@@ -172,8 +172,8 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
   return (
     <footer id="contact" className={`mx-[4.57%] mr-[2.78%] pb-[50px] ${caseStudy ? 'mt-0' : aboutPage ? 'mt-[110px] xl:mt-[190px]' : 'mt-[110px]'}`}>
       <Image src={asset('aaaa836fa3c98bb4.svg')} className="mb-[54px] block w-full" />
-      <div className="grid items-start gap-8 md:grid-cols-[420fr_640fr_371fr] md:gap-[85px]">
-        <div className="flex flex-col gap-8 font-['Fustat:Medium'] leading-[1.2] font-medium tracking-[-0.02em] lg:gap-[96px]">
+      <div className="grid items-start gap-10 md:grid-cols-2 md:gap-10 xl:grid-cols-[420fr_640fr_371fr] xl:gap-[64px] 2xl:gap-[85px]">
+        <div className="flex flex-col gap-8 font-['Fustat:Medium'] leading-[1.2] font-medium tracking-[-0.02em] xl:gap-[96px]">
           <div className="flex flex-col gap-3">
             <h2 className="text-[18px]">Come say hi.</h2>
             <p className="text-[16px] text-[#dbdbdb]">Have a project, question, or just want to chat<br className="hidden xl:block" /> about design? I’d love to hear from you.</p>
@@ -203,7 +203,7 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
           </div>
           <p className="text-[12px] text-[#dbdbdb]">© 2026 All rights reserved</p>
         </div>
-        <div ref={pinball} className="w-full min-w-0 overflow-clip" style={{ minHeight: 888 * scale }}>
+        <div ref={pinball} className="w-full min-w-0 max-w-[640px] mx-auto overflow-clip md:col-span-2 md:order-last xl:col-span-1 xl:order-none" style={{ minHeight: 888 * scale }}>
           <div className={`mx-auto w-[640px] ${aboutPage ? "[&_.pinball-letter]:font-['Libre_Caslon_Condensed:Italic']" : ''}`} style={{ zoom: scale }}><Pinball caseStudy={caseStudy} /></div>
         </div>
         <form className="flex flex-col gap-2 font-['Fustat:Medium'] leading-[1.2] font-medium tracking-[-0.02em] text-[12px]" onSubmit={submit}>
