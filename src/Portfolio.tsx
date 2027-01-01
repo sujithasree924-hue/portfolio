@@ -176,7 +176,7 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
         <div className="flex flex-col gap-8 font-['Fustat:Medium'] leading-[1.2] font-medium tracking-[-0.02em] lg:gap-[96px]">
           <div className="flex flex-col gap-3">
             <h2 className="text-[18px]">Come say hi.</h2>
-            <p className="text-[16px] text-[#dbdbdb]">Have a project, question, or just want to chat<br className="hidden xl:block" /> about typefaces? I’d love to hear from you.</p>
+            <p className="text-[16px] text-[#dbdbdb]">Have a project, question, or just want to chat<br className="hidden xl:block" /> about design? I’d love to hear from you.</p>
             <div className="flex flex-wrap items-center gap-x-3 text-[16px] underline">
               <button
                 type="button"
