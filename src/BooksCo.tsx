@@ -11,8 +11,16 @@ const sections = [
   ['overview', 'Overview'],
   ['user-flow', 'User Flow'],
   ['comparisons', 'Screen Comparisons'],
+  ['screen-home-page', '  — Home Page'],
+  ['screen-search-page', '  — Search Page'],
+  ['screen-book-detail-page', '  — Book Detail Page'],
+  ['screen-rental-options', '  — Rental Options'],
+  ['screen-cart-page', '  — Cart Page'],
+  ['screen-checkout-page', '  — Checkout Page'],
   ['rationale', 'Rationale'],
 ] as const
+
+const screenId = (name: string) => `booksco/screen-${name.toLowerCase().replace(/\s+/g, '-')}`
 
 const userFlowSteps = [
   {
@@ -221,16 +229,17 @@ function BooksCoSidebar() {
       <div className="flex flex-col gap-[2px] items-start w-full">
         {sections.map(([id, label], i) => {
           const on = i === active
+          const isSub = label.startsWith('  — ')
           return (
             <a
               key={id}
               href={`#booksco/${id}`}
               aria-current={on ? 'location' : undefined}
               onClick={followCaseSection}
-              className="flex h-[30px] items-center relative shrink-0 w-full cursor-pointer"
+              className={`flex h-[28px] items-center relative shrink-0 w-full cursor-pointer ${isSub ? 'pl-3' : ''}`}
             >
-              <div className={`flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] relative shrink-0 text-[12px] tracking-[0.96px] uppercase whitespace-nowrap ${on ? 'text-white' : 'text-[#dbdbdb]'}`}>
-                <p className="leading-[15.6px]">{label}</p>
+              <div className={`flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] relative shrink-0 tracking-[0.96px] uppercase whitespace-nowrap ${isSub ? 'text-[11px]' : 'text-[12px]'} ${on ? 'text-white' : 'text-[#dbdbdb]'}`}>
+                <p className="leading-[15.6px]">{isSub ? label.trim() : label}</p>
               </div>
             </a>
           )
@@ -385,7 +394,7 @@ export default function BooksCo() {
 
                 <div className="flex flex-col gap-10 w-full">
                   {screenComparisons.map(screen => (
-                    <div key={screen.name} className="border border-[#e3e3e3] p-5 sm:p-7 flex flex-col gap-6">
+                    <div key={screen.name} id={screenId(screen.name)} className="border border-[#e3e3e3] p-5 sm:p-7 flex flex-col gap-6 scroll-mt-14">
                       <h3 className="font-['Fustat:Regular'] text-[18px] md:text-[20px] text-white">{screen.name}</h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="flex flex-col gap-3 bg-[#191919] p-4 rounded-[8px]">

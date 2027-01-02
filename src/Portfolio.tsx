@@ -38,11 +38,18 @@ export const asset = (file: string) => `/assets/${file}`
 const email = 'sujitha.s.achanta@gmail.com'
 
 export function useViewport() {
-  const [width, setWidth] = useState(() => document.documentElement.clientWidth)
+  const getW = () => Math.min(window.innerWidth || document.documentElement.clientWidth, document.documentElement.clientWidth)
+  const [width, setWidth] = useState(getW)
   useEffect(() => {
-    const readWidth = () => setWidth(document.documentElement.clientWidth)
+    const readWidth = () => setWidth(getW())
+    const mq = window.matchMedia('(max-width: 1023px)')
     window.addEventListener('resize', readWidth)
-    return () => window.removeEventListener('resize', readWidth)
+    mq.addEventListener('change', readWidth)
+    readWidth()
+    return () => {
+      window.removeEventListener('resize', readWidth)
+      mq.removeEventListener('change', readWidth)
+    }
   }, [])
   return width
 }
@@ -161,11 +168,17 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
     </svg>
   )
 
+  const isHome = !caseStudy && !aboutPage
+  const showMobileBar = !isHome || scrolled
+
   return (
     <>
-      <header className={`sticky top-0 z-30 text-white transition-[background-color,backdrop-filter] duration-300 md:hidden ${scrolled ? 'bg-[#121212]/90 backdrop-blur-md' : 'bg-[#121212]'}`}>
+      <header
+        aria-hidden={isHome && !scrolled ? true : undefined}
+        className={`${isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-30 text-white transition-[transform,opacity,background-color,backdrop-filter] duration-300 ease-out md:hidden ${showMobileBar ? 'translate-y-0 opacity-100 pointer-events-auto bg-[#121212]/90 backdrop-blur-md' : '-translate-y-full opacity-0 pointer-events-none'}`}
+      >
         <div className="flex h-12 items-center justify-between border-b border-[#565656] pl-[11px] pr-[2px]">
-          <a href="/" className="inline-flex min-h-11 items-center font-['Libre_Caslon_Text',serif] text-[16px] leading-[28.8px] tracking-[-0.32px] italic">
+          <a href="/" className="inline-flex min-h-11 items-center font-['Libre_Caslon_Text',serif] text-[16px] leading-[28.8px] tracking-[-0.32px] italic transition-transform duration-150 ease-out active:scale-95">
             SujithaAchanta
           </a>
           <button
@@ -174,7 +187,7 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
             aria-expanded={menuOpen}
             aria-haspopup="dialog"
             onClick={() => setMenuOpen(true)}
-            className="grid size-11 shrink-0 cursor-pointer place-items-center justify-items-end pr-[9px] focus-visible:outline-offset-[-3px]"
+            className="grid size-11 shrink-0 cursor-pointer place-items-center justify-items-end pr-[9px] transition-transform duration-150 ease-out active:scale-90 focus-visible:outline-offset-[-3px]"
           >
             <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
               <path d="M0 12V10H18V12H0ZM0 7V5H18V7H0ZM0 2V0H18V2H0Z" fill="#E3E3E3" />
@@ -189,14 +202,14 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
             className="fixed inset-0 z-50 h-dvh w-full overflow-hidden bg-[#121212] text-white transition-opacity duration-200 md:hidden"
           >
             <div className="flex h-12 items-center justify-between border-b border-[#565656] bg-[#121212] pl-[11px] pr-[2px]">
-              <a href="/" onClick={closeMenu} className="inline-flex min-h-11 items-center font-['Libre_Caslon_Text',serif] text-[16px] leading-[28.8px] tracking-[-0.32px] italic">
+              <a href="/" onClick={closeMenu} className="inline-flex min-h-11 items-center font-['Libre_Caslon_Text',serif] text-[16px] leading-[28.8px] tracking-[-0.32px] italic transition-transform duration-150 ease-out active:scale-95">
                 SujithaAchanta
               </a>
               <button
                 type="button"
                 aria-label="Close menu"
                 onClick={closeMenu}
-                className="grid size-11 shrink-0 cursor-pointer place-items-center justify-items-end pr-[9px] focus-visible:outline-offset-[-3px]"
+                className="grid size-11 shrink-0 cursor-pointer place-items-center justify-items-end pr-[9px] transition-transform duration-150 ease-out active:scale-90 focus-visible:outline-offset-[-3px]"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="#E3E3E3" />
@@ -206,19 +219,19 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
             <nav aria-label="Main navigation" className="flex h-[calc(100%-48px)] flex-col justify-between gap-8 overflow-y-auto overscroll-contain px-[25px] py-[clamp(20px,7.5dvh,54px)]">
               <ul className="flex flex-col gap-5 font-['Space_Mono:Regular'] text-[32px] leading-[1.1] tracking-[1px] uppercase">
                 <li>
-                  <a href="/#work" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                  <a href="/#work" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6 origin-left transition-transform duration-150 ease-out active:scale-95">
                     <span>Work</span>
                     {arrowIcon}
                   </a>
                 </li>
                 <li>
-                  <a href="/#about" aria-current={aboutPage ? 'page' : undefined} onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                  <a href="/#about" aria-current={aboutPage ? 'page' : undefined} onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6 origin-left transition-transform duration-150 ease-out active:scale-95">
                     <span>About me</span>
                     {arrowIcon}
                   </a>
                 </li>
                 <li>
-                  <a href="/#playground" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                  <a href="/#playground" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6 origin-left transition-transform duration-150 ease-out active:scale-95">
                     <span>Playground</span>
                     {arrowIcon}
                   </a>
@@ -226,19 +239,19 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
               </ul>
               <ul className="flex flex-col gap-4 font-['Fustat:Regular'] text-[24px] leading-[1.2] tracking-[1px]">
                 <li>
-                  <a href={`mailto:${email}`} onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                  <a href={`mailto:${email}`} onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6 origin-left transition-transform duration-150 ease-out active:scale-95">
                     <span>Email</span>
                     {arrowIcon}
                   </a>
                 </li>
                 <li>
-                  <a href={asset('Sujitha_Sree_Achanta_Resume.pdf')} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                  <a href={asset('Sujitha_Sree_Achanta_Resume.pdf')} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6 origin-left transition-transform duration-150 ease-out active:scale-95">
                     <span>Résumé</span>
                     {arrowIcon}
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/in/sujitha-achanta/" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                  <a href="https://www.linkedin.com/in/sujitha-achanta/" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6 origin-left transition-transform duration-150 ease-out active:scale-95">
                     <span>Linkedin</span>
                     {arrowIcon}
                   </a>
@@ -249,8 +262,9 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
         )}
       </header>
       {!caseStudy && !aboutPage && (
-        <div className="mx-[2.95%] pt-[24px] pb-[20px] leading-[1.2] tracking-[-0.02em] md:hidden">
-          <div className="flex flex-col gap-3">
+        <div className="mx-[2.95%] pt-[32px] pb-[24px] leading-[1.2] tracking-[-0.02em] md:hidden">
+          <div className="flex flex-col gap-4">
+            <a href="/" className="font-['Libre_Caslon_Text',serif] text-[24px] italic">SujithaAchanta</a>
             <div className="flex flex-wrap items-center gap-x-[10px] gap-y-1 whitespace-nowrap font-['Space_Mono:Regular'] text-[14px] uppercase tabular-nums text-[#dbdbdb]">
               <span>{place}</span>
               <span>{time}</span>
@@ -259,6 +273,10 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
               <p>I’m a UX Designer working where brands and design systems meet.</p>
               <p className="text-[#dbdbdb]">Currently studying Design, AI and IXD @ MIT-WPU, Pune.<br />Previously @ Wisdom Tech, Hyderabad</p>
             </div>
+            <nav aria-label="Main navigation" className="flex h-[50px] items-center gap-[21px] border-t border-[#565656] font-['Space_Mono:Regular'] text-[12px] text-[#dbdbdb] uppercase">
+              <a href="/" className="inline-flex min-h-11 items-center transition-transform duration-150 ease-out active:scale-95">Home<Image src={asset('7319c5f66c00edde.svg')} /></a>
+              <a href="/#about" className="inline-flex min-h-11 items-center transition-transform duration-150 ease-out active:scale-95">About</a>
+            </nav>
           </div>
         </div>
       )}
