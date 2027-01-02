@@ -252,441 +252,6 @@ function CaseStudySidebar() {
 
 
 function MimoResearchCarousel() { return (
-              <MimoResearchCarousel />
-) }
-
-function MimoInsightDiagram() { return (
-              <MimoInsightDiagram />
-) }
-
-function MimoHmwBoard() { return (<>
-              <MimoHmwBoard />
-</>) }
-
-function MimoDirectionCarousel() { return (
-              <MimoDirectionCarousel />
-) }
-
-function MimoSolutionShowcase() { return (
-              <MimoSolutionShowcase />
-) }
-
-function MimoValidationShowcase() { return (
-              <MimoValidationShowcase />
-) }
-
-function MimoCompactSection({
-  id,
-  label,
-  children,
-}: {
-  id?: string
-  label: string
-  children: React.ReactNode
-}) {
-  return (
-    <section id={id} className="flex flex-col gap-4 border-t border-[#e3e3e3] pt-7 pb-6 scroll-mt-8 w-full">
-      <h2 className="font-['Space_Mono:Regular'] text-[12px] tracking-[0.96px] uppercase text-[#dbdbdb]">{label}</h2>
-      <div className="flex flex-col gap-4 min-w-0">{children}</div>
-    </section>
-  )
-}
-
-function MimoCompact() {
-  return (
-    <div className="overflow-x-clip">
-      <Header caseStudy hideDivider />
-      <CaseSectionMenu prefix="mimo" sections={sections} accentClass="text-[#92f9c8]" />
-      <main className="mx-auto flex w-full flex-col">
-        <div id="mimo/overview" className="w-full overflow-hidden bg-[#191919]">
-          <div className="aspect-[16/10] max-h-[540px] w-full relative">
-            <Image className="absolute inset-0 size-full object-cover" src={imgImage1} alt="Mimo case study cover" />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-12 px-[5%] pt-10 pb-16">
-          <MimoCompactSection label="Overview">
-            <p className="font-['Fustat:Regular'] text-[21px] leading-[28px] tracking-[-0.2px] text-white">
-              <span className="font-['Fustat:Medium'] font-medium text-[#92f9c8]">Mimo:</span>{' '}
-              A conversational companion bridging the communication gap between autistic children and their caregivers.
-            </p>
-            <p className="font-['Fustat:Regular'] text-[16px] leading-[25px] text-[#dbdbdb]">
-              Many autistic children find it difficult to express what they’re feeling in the moment, especially during breakdowns or strong emotions. Mimo helps children communicate their needs and gives caregivers more context to understand and respond.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
-              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Role</p><p className="text-[16px] text-white">UX Researcher &amp; UX/UI Designer</p></div>
-              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Project Type</p><p className="text-[16px] text-white">Individual Project</p></div>
-              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Domain</p><p className="text-[16px] text-white">Inclusive Design, Autism, Emotional Support</p></div>
-              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Timeline</p><p className="text-[16px] text-white">January - March 2026</p></div>
-            </div>
-          </MimoCompactSection>
-
-          <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-7 flex flex-col gap-3">
-            <span className="absolute -top-[11px] left-4 bg-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">CONTEXT.TXT</span>
-            <p className="text-[15px] leading-[22px] text-[#dbdbdb]">Communication isn't always easy to access, especially during moments of emotional overwhelm.</p>
-            <p className="text-[17px] leading-[25px] text-white">For autistic children, sensory overload, unfamiliar environments and unexpected changes can make it difficult to express distress or communicate their needs. Parents, in turn, may struggle to understand what their child is experiencing or how to respond.</p>
-            <p className="text-[17px] leading-[25px] text-white">Mimo explores how a digital companion could help bridge this gap through guided emotional expression and connected caregiver support.</p>
-          </div>
-
-          <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-            The result was Mimo, a two-sided conversational companion concept designed to support autistic children during emotionally overwhelming moments. It explores a child-facing experience for expressing emotions and accessing guided support, alongside a parent-facing experience that helps caregivers understand their child's needs and respond with greater context.
-          </p>
-
-          <ScaledBox width={1215}>
-            <div className="w-[1215px]">
-              <MainVisualLoop />
-            </div>
-          </ScaledBox>
-
-          <MimoCompactSection id="mimo/where-i-began" label="Where I Began">
-            <h3 className="text-[21px] leading-[28px] text-white">Understanding communication during emotional distress.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              To understand how autistic children experience distress and why communication breaks down in those moments, I reviewed clinical literature, lived-experience accounts, and caregiver perspectives.
-            </p>
-            <ScaledBox width={1215}>
-              <MimoResearchCarousel />
-            </ScaledBox>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/challenge" label="The Challenge">
-            <h3 className="text-[21px] leading-[28px] text-white">When communication breaks down.</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
-                <span className="absolute -top-[11px] left-4 bg-[#121212] border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-[#92f9c8]">THE CHILD</span>
-                <p className="text-[18px] leading-[25px] text-white mb-2">Communication becomes less accessible as emotional distress increases.</p>
-                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Children may understand what is happening internally but find it difficult to express it verbally. Repeated questioning can add pressure when communication is already breaking down.</p>
-              </div>
-              <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
-                <span className="absolute -top-[11px] left-4 bg-[#277f55] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-white">THE PARENT</span>
-                <p className="text-[18px] leading-[25px] text-white mb-2">Caregivers are left relying on trial and error.</p>
-                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Parents often struggle to identify triggers, recognise recurring patterns, and know which strategies might help. Support that exists in structured settings doesn't always translate easily into unpredictable everyday situations.</p>
-              </div>
-            </div>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/problem" label="Problem Statement">
-            <h3 className="text-[21px] leading-[28px] text-white">How might we support communication when a child cannot easily express what they need?</h3>
-            <p className="text-[16px] leading-[26px] text-[#dbdbdb]">
-              Parents lack clear, usable support <strong className="font-['Fustat:Bold'] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</strong> This commonly occurs <strong className="font-['Fustat:Bold'] text-white">during stressful or unpredictable everyday situations</strong> such as travel, crowded environments, changes in routine, or emotional overwhelm. As communication begins to break down, <strong className="font-['Fustat:Bold'] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</strong> Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.
-            </p>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/insight" label="What I Found (The Insight)">
-            <h3 className="text-[21px] leading-[28px] text-white">Distress unfolds across an interaction, not just at the point of breakdown.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              A child's communication, a parent's response, and their emotional states influence one another as a difficult situation develops. What begins as uncertainty can progress into communication difficulties, attempts to intervene, and eventually withdrawal.
-            </p>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              Looking across these accounts, I mapped a <strong className="font-['Fustat:Bold'] text-white">possible sequence of interaction, from the moments before stress to what follows after.</strong>
-            </p>
-            <p className="text-[16px] leading-[25px] text-white font-['Fustat:Bold']">
-              This revealed that support needs to extend beyond the moment communication breaks down.
-            </p>
-            <ScaledBox width={1215}>
-              <MimoInsightDiagram />
-            </ScaledBox>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/direction" label="The Design Direction">
-            <h3 className="text-[21px] leading-[28px] text-white">From possible interventions to a connected companion.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              The research pointed to a need for support that could make communication feel less demanding for children while helping parents understand what was happening. I explored different ways technology could support this interaction, from physical companions and sensory devices to guided communication tools.
-            </p>
-            <ScaledBox width={1215}>
-              <div className="flex w-[1215px] flex-col gap-[32px]">
-                <MimoHmwBoard />
-              </div>
-            </ScaledBox>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              The three selected questions became the starting point for ideation, guiding eight different concepts exploring how technology could support children and their caregivers.
-            </p>
-            <ScaledBox width={1215}>
-              <MimoDirectionCarousel />
-            </ScaledBox>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/solution" label="The Solution">
-            <ScaledBox width={1215}>
-              <MimoSolutionShowcase />
-            </ScaledBox>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/validation" label="Validation">
-            <h3 className="text-[21px] leading-[28px] text-white">Understanding before evaluating.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              I introduced the prototype to two autistic children to understand whether they could navigate the experience independently. Their responses, alongside feedback from their parents, helped identify what felt intuitive, emotionally comfortable and worth refining.
-            </p>
-            <ScaledBox width={1215}>
-              <MimoValidationShowcase />
-            </ScaledBox>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/working-with-ai" label="Working with AI">
-            <h3 className="text-[21px] leading-[28px] text-white">Shortening the distance between research and prototype.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              I used AI to summarise academic papers, question emerging findings and explore ideas during secondary research. It also helped create contextual imagery of Vicky and his family interacting with Mimo, bringing hypothetical usage scenarios to life. These tools supported exploration and communication, while the research and design decisions remained my own.
-            </p>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              The value was shortening the distance between an idea and something we could put in front of people.
-            </p>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/whats-next" label="What’s next for Mimo?">
-            <h3 className="text-[21px] leading-[28px] text-white">Validate, expand and scale.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              The next step would be to work alongside autism specialists, therapists and more families to evaluate Mimo across different communication preferences and support needs. Further development would focus on improving emotional interpretation, refining voice interactions and establishing stronger privacy safeguards around children's conversations and stored memories, ensuring sensitive information remains secure and under appropriate caregiver control.
-            </p>
-          </MimoCompactSection>
-
-          <MimoCompactSection id="mimo/reflection" label="Reflection">
-            <h3 className="text-[21px] leading-[28px] text-white">The hardest part was designing for two perspectives.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
-              The biggest decision was recognising that Mimo couldn't simply be a tool for children to express their emotions. Both experiences needed to be considered within the same system. Accessibility is not just about offering different ways to interact—it is also about recognising when interaction itself can become difficult.
-            </p>
-          </MimoCompactSection>
-
-          <div className="flex items-center justify-between border-t border-[#e3e3e3] pt-7">
-            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="/#project-1">
-              <Image className="size-3.5" alt="" src={imgComponent4} />
-              <span>Previously: Project 2</span>
-            </a>
-            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="#roco">
-              <span>Next: Roco</span>
-              <Image className="size-3.5" alt="" src={imgComponent5} />
-            </a>
-          </div>
-        </div>
-      </main>
-      <Footer caseStudy />
-    </div>
-  )
-}
-
-export default function Mimo({ width }: { width: number }) {
-  useEffect(() => {
-    let frame = 0
-    function syncLocation() {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => scrollToCaseSection(location.hash))
-    }
-    syncLocation()
-    window.addEventListener('hashchange', syncLocation)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('hashchange', syncLocation)
-    }
-  }, [])
-  if (width < 1024) return <MimoCompact />
-  const scale = Math.min(1, width / 1728)
-  return (
-    <div className="overflow-x-clip">
-      <div style={{ width: 1728, zoom: scale }}><Header caseStudy hideDivider /></div>
-      
-      <div className="mx-auto" style={{ width: 1728 * scale }}>
-        <div style={{ zoom: scale, width: 1728 }}>
-<main className="relative flex w-[1728px] items-start isolate pl-[30px] max-md:w-[1458px] max-md:pl-0">
-        <CaseStudySidebar />
-        <div className="border-[#565656] border-l border-solid content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-[1458px] z-[1]">
-          <div className="content-stretch flex flex-col items-center justify-center overflow-clip relative shrink-0 w-full" id="mimo/overview" aria-label="Mimo">
-            <div className="h-[1155.47px] overflow-clip relative shrink-0 w-[1620px]">
-              <div className="-translate-x-1/2 absolute h-[1175px] left-1/2 top-0 w-[2104px]">
-                <Image className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} alt="Mimo case study cover" />
-              </div>
-            </div>
-          </div>
-          <div className="content-stretch flex flex-col gap-[148px] items-center pb-[131.99px] pt-[95px] relative shrink-0 w-[1215px] max-md:gap-[92px]">
-            <section className="content-stretch flex flex-col items-start pb-[32px] pt-[70px] relative shrink-0 w-full scroll-mt-8" data-node-id="1:1469">
-              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
-                <div className="h-[16.8px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
-                      <p className="leading-[16.8px]">Overview</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-[1_0_0] h-[301.44px] min-w-px relative">
-                  <div className="absolute h-[58.59px] left-0 right-0 top-[-1px]" />
-                  <div className="absolute content-stretch flex flex-col gap-[16px] items-start left-0 top-[-1px] w-[1039px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] w-full">
-                      <p>
-                        <span className="[word-break:break-word] font-['Fustat:Medium'] font-medium leading-[28.6px] text-[#92f9c8]">Mimo:</span>
-                        <span className="leading-[28.6px]">{` A `}</span>
-                        <span className="leading-[28.6px] text-white">conversational companion bridging the communication gap between autistic children and their caregivers.</span>
-                      </p>
-                    </div>
-                    <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
-                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1027px] whitespace-pre-wrap">
-                        <p className="leading-[22.4px] mb-0">{`Many autistic children find it difficult to express what they’re feeling in the moment, especially during breakdowns or strong emotions. `}</p>
-                        <p className="leading-[22.4px]">Mimo helps children communicate their needs and gives caregivers more context to understand and respond.</p>
-                      </div>
-                    </div>
-                    <div className="h-[200.03px] relative shrink-0 w-full">
-                      <div className="absolute content-stretch flex flex-col gap-[7.205px] items-start left-0 right-[537.5px] top-[20px]">
-                        <div className="content-stretch flex flex-col items-start relative shrink-0">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
-                              <p className="leading-[19.2px]">Role</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] w-full">
-                            <p className="leading-[22.4px]">{`UX Researcher & UX/UI Designer`}</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute content-stretch flex flex-col gap-[7.205px] items-start left-[537.5px] right-0 top-[20px]">
-                        <div className="content-stretch flex flex-col items-start relative shrink-0">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
-                              <p className="leading-[19.2px]">Project Type</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] w-full">
-                            <p className="leading-[22.4px]">Individual Project</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute content-stretch flex flex-col gap-[7.01px] inset-[128.01px_537.5px_0_0] items-start">
-                        <div className="content-stretch flex flex-col items-start relative shrink-0">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
-                              <p className="leading-[19.2px]">Domain</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] w-full">
-                            <p className="leading-[22.4px]">Inclusive Design, Autism, Emotional Support</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute content-stretch flex flex-col gap-[7.01px] items-start left-[537.5px] right-0 top-[128.01px]">
-                        <div className="content-stretch flex flex-col items-start relative shrink-0">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
-                              <p className="leading-[19.2px]">Timeline</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start relative shrink-0">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] whitespace-nowrap">
-                              <p className="leading-[22.4px]">January - March 2026</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute border-[#e3e3e3] border-solid border-t inset-0 pointer-events-none" />
-            </section>
-            <section className="content-stretch flex flex-col gap-[35.2px] items-start pb-[24px] relative shrink-0 w-full scroll-mt-8" data-node-id="1:1507">
-              <div className="content-stretch flex flex-col gap-[7.99px] items-center min-w-[220px] pb-[32.01px] pt-[31.81px] px-[32px] relative shrink-0 w-full">
-                <div className="content-stretch flex flex-col items-start min-w-[1151px] relative shrink-0">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] whitespace-nowrap">
-                      <p className="leading-[22.4px]">{`Communication isn't always easy to access, especially during moments of emotional overwhelm.`}</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start min-w-[1151px] relative shrink-0 w-[1151px]">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
-                      <p className="leading-[24.4px]">For autistic children, sensory overload, unfamiliar environments and unexpected changes can make it difficult to express distress or communicate their needs. Parents, in turn, may struggle to understand what their child is experiencing or how to respond.</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start min-w-[1151px] relative shrink-0 w-[1151px]">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
-                      <p className="leading-[24.4px]">Mimo explores how a digital companion could help bridge this gap through guided emotional expression and connected caregiver support.</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-[0.81px_0_-0.01px_0] pointer-events-none" />
-                <div className="absolute bg-[#92f9c8] content-stretch flex h-[22px] items-center justify-center left-[18px] pb-[4.41px] pt-[3.39px] px-[8px] top-[-10.19px]">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0">
-                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                      <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0a] text-[11px] tracking-[0.66px] whitespace-nowrap">
-                        <p className="leading-[13.2px]">CONTEXT.TXT</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-4.19px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-                <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-4.19px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-                <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-                <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-              </div>
-              <div className="h-[40.79px] relative shrink-0 w-full" />
-              <div className="content-stretch flex flex-col items-start min-w-[1215px] relative shrink-0">
-                <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
-                  <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1216px]">
-                    <p className="leading-[22.4px]">{`The result was Mimo, a two-sided conversational companion concept designed to support autistic children during emotionally overwhelming moments. It explores a child-facing experience for expressing emotions and accessing guided support, alongside a parent-facing experience that helps caregivers understand their child's needs and respond with greater context.`}</p>
-                  </div>
-                </div>
-              </div>
-              <MainVisualLoop />
-            </section>
-            <section className="content-stretch flex flex-col items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/where-i-began" data-node-id="1:1540">
-              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0.5px_0.5px_-0.28px_-0.5px] pointer-events-none" />
-              <div className="content-stretch flex gap-[48px] h-[250px] items-start relative shrink-0 w-full">
-                <div className="h-[16.8px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
-                      <p className="leading-[16.8px]">WHERE I BEGAN</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-[1_0_0] h-[250px] min-w-px relative">
-                  <div className="absolute content-stretch flex flex-col gap-[16.67px] h-[251px] items-start left-[0.5px] top-[-0.5px] w-[1039px]">
-                    <div className="content-stretch flex flex-col items-start pb-[0.59px] relative shrink-0 w-full">
-                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[0px] text-white tracking-[-0.22px] w-full">
-                        <p className="text-[20px]">
-                          <span className="leading-[24px] text-[#dbdbdb]">{`The project began with a broader question: `}</span>
-                          <span className="[word-break:break-word] font-['Fustat:Regular'] font-normal leading-[24px]">why do meaningful social interactions become difficult for some autistic children, even when they want to participate?</span>
-                        </p>
-                      </div>
-                    </div>
-                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                      <div className="content-stretch flex flex-col items-start pb-[0.61px] pt-[19.2px] relative shrink-0 w-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
-                          <p>
-                            <span className="leading-[22.4px]">{`I initially explored the idea of the `}</span>
-                            <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[22.4px] text-white">Reciprocity Gap</span>
-                            <span className="leading-[22.4px]">, looking at how differences in interpreting social cues, maintaining conversations, and responding to others can affect everyday interactions.</span>
-                          </p>
-                        </div>
-                      </div>
-                      <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-full">
-                        <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
-                            <p className="leading-[22.4px]">As the research progressed, I began to notice a more immediate challenge. Communication difficulties were not limited to social interactions with peers. They also surfaced in moments of emotional overwhelm, when children could struggle to communicate what they were feeling or needed, leaving caregivers unsure of how to respond.</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] whitespace-nowrap">
-                          <p className="leading-[22.4px]">This shift brought the focus closer to the everyday experiences of both children and their caregivers.</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
               <Carousel count={3}><div className="content-stretch flex flex-col items-start pt-[61px] relative shrink-0">
                 <div className="content-stretch flex flex-col h-[938.44px] isolate items-start relative shrink-0 w-full">
                   <div className="h-[683.44px] overflow-clip relative shrink-0 w-[1215px] z-[2]">
@@ -1227,183 +792,9 @@ export default function Mimo({ width }: { width: number }) {
                   <SlideDot className="content-stretch flex items-center justify-center overflow-clip px-[3px] py-[6px] relative shrink-0" number={2} />
                 </div>
               </div></Carousel>
-            </section>
-            <div className="content-stretch flex flex-col items-start pb-[32px] pt-[28px] relative shrink-0 w-full" id="mimo/challenge">
-              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
-                <div className="h-[16.8px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
-                      <p className="leading-[16.8px]">The Challenge</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-[1_0_0] h-[262.22px] min-w-px relative">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
-                      <p className="leading-[28.6px]">When communication breaks down.</p>
-                    </div>
-                  </div>
-                  <div className="absolute content-start flex flex-wrap gap-[20px] items-start left-0 pb-[4px] pt-[40px] right-0 top-[42.59px]">
-                    <div className="content-stretch flex flex-[1_0_0] items-center min-w-[220px] p-[24px] relative">
-                      <div className="content-stretch flex flex-[1_0_0] flex-col gap-[9.11px] items-center justify-center min-w-px overflow-clip pt-[10px] relative">
-                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
-                              <p className="leading-[24px]">Communication becomes less accessible as emotional distress increases.</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                          <div className="content-stretch flex flex-col items-start pb-[0.52px] relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[463px]">
-                              <p className="leading-[22.4px]">Children may understand what is happening internally but find it difficult to express it verbally. Repeated questioning can add pressure when communication is already breaking down.</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-0 pointer-events-none" />
-                      <div className="absolute bg-[#121212] content-stretch flex h-[22px] items-center justify-center left-[18px] px-[8px] py-[3px] top-[-11px]">
-                        <div className="h-[13.2px] relative shrink-0 w-[103.5px]">
-                          <div className="absolute content-stretch flex flex-col items-center justify-center left-0 right-0 top-[-1px]">
-                            <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#92f9c8] text-[11px] text-center tracking-[0.66px] whitespace-nowrap">
-                              <p className="leading-[13.2px]">THE CHILD</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="absolute border border-[#92f9c8] border-solid h-[22px] left-0 top-0 w-[119.5px] pointer-events-none" />
-                      </div>
-                      <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-5px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                      <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-5px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                    </div>
-                    <div className="content-stretch flex flex-[1_0_0] items-center min-w-[220px] p-[24px] relative">
-                      <div className="content-stretch flex flex-[1_0_0] flex-col gap-[8.91px] items-center justify-center min-w-px overflow-clip pt-[10px] relative">
-                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
-                              <p className="leading-[18px]">Caregivers are left relying on trial and error.</p>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[463px]">
-                              <p className="leading-[22.4px]">{`Parents often struggle to identify triggers, recognise recurring patterns, and know which strategies might help. Support that exists in structured settings doesn't always translate easily into unpredictable everyday situations.`}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-0 pointer-events-none" />
-                      <div className="absolute bg-[#277f55] content-stretch flex h-[22px] items-center justify-center left-[18px] pb-[4.41px] pt-[3.39px] px-[8px] top-[-11px]">
-                        <div className="content-stretch flex flex-col items-start relative shrink-0">
-                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                            <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[11px] text-white tracking-[0.66px] whitespace-nowrap">
-                              <p className="leading-[13.2px]">THE PARENT</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-5px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                      <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-5px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
-                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute border-[#e3e3e3] border-solid border-t inset-0 pointer-events-none" />
-            </div>
-            <section className="content-stretch flex flex-col h-[266px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/problem" data-node-id="1:1629">
-              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
-                <div className="h-[33.59px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.695px] right-0 top-[-1.11px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
-                      <p className="leading-[16.8px] mb-0 whitespace-pre">{`Problem `}</p>
-                      <p className="leading-[16.8px] whitespace-pre">Statement</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-[1_0_0] h-[28.59px] min-w-px relative">
-                  <div className="absolute content-stretch flex flex-col gap-[24px] h-[238px] items-start left-[0.5px] pb-[0.61px] right-[-0.5px] top-[-0.17px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
-                      <p className="leading-[28.6px]">How might we support communication when a child cannot easily express what they need?</p>
-                    </div>
-                    <div className="h-[188px] relative shrink-0 w-[1028px]">
-                      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] left-0 text-[#dbdbdb] text-[16px] top-[107px] tracking-[0.16px] w-[962px]">
-                        <p>
-                          <span className="leading-[26px]">{`Parents lack clear, usable support `}</span>
-                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</span>
-                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px]">{` `}</span>
-                          <span className="leading-[26px]">{`This commonly occurs `}</span>
-                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px] text-white">during stressful or unpredictable everyday situations</span>
-                          <span className="leading-[26px]">{` such as travel, crowded environments, changes in routine, or emotional overwhelm. As communication begins to break down, `}</span>
-                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</span>
-                          <span className="leading-[26px]">{` Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.`}</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0_0_0.41px_0] pointer-events-none" />
-            </section>
-            <section className="content-stretch flex flex-col gap-[32px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/insight" data-node-id="1:1640">
-              <div className="content-stretch flex gap-[48px] h-[189px] items-start relative shrink-0 w-full">
-                <div className="h-[16.8px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
-                      <p className="leading-[16.8px] mb-0 whitespace-pre">{`what i found `}</p>
-                      <p className="leading-[16.8px] whitespace-pre">(The Insight)</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-[1_0_0] h-[188.63px] min-w-px relative">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
-                      <p className="leading-[28.6px]">Distress unfolds across an interaction, not just at the point of breakdown.</p>
-                    </div>
-                  </div>
-                  <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[41.8px]">
-                    <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
-                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
-                        <p className="leading-[22.4px]">{`A child's communication, a parent's response, and their emotional states influence one another as a difficult situation develops. What begins as uncertainty can progress into communication difficulties, attempts to intervene, and eventually withdrawal.`}</p>
-                      </div>
-                    </div>
-                    <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-full">
-                      <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
-                          <p>
-                            <span className="leading-[22.4px]">{`Looking across these accounts, I mapped a `}</span>
-                            <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[22.4px] text-white">possible sequence of interaction, from the moments before stress to what follows after.</span>
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-[1039px]">
-                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Bold'] font-bold justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] whitespace-nowrap">
-                        <p className="leading-[22.4px]">This revealed that support needs to extend beyond the moment communication breaks down.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+) }
+
+function MimoInsightDiagram() { return (
               <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-[1215px]">
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
                   <div className="bg-white content-stretch flex flex-col items-start relative shrink-0 w-full">
@@ -1997,36 +1388,9 @@ export default function Mimo({ width }: { width: number }) {
                   </div>
                 </div>
               </div>
-              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0_0_-0.63px_0] pointer-events-none" />
-            </section>
-            <section className="content-stretch flex flex-col gap-[32px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/direction" data-node-id="1:2051">
-              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
-                <div className="h-[16.8px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase w-[128px]">
-                      <p className="leading-[16.8px]">THE DESIGN DIRECTION</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-[1_0_0] h-[190px] min-w-px relative">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
-                      <p className="leading-[28.6px]">From possible interventions to a connected companion.</p>
-                    </div>
-                  </div>
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.605px] right-0 top-[41.79px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
-                      <p className="leading-[22.4px]">The research pointed to a need for support that could make communication feel less demanding for children while helping parents understand what was happening.</p>
-                    </div>
-                  </div>
-                  <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[100.4px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1039px]">
-                      <p className="leading-[22.4px]">I explored different ways technology could support this interaction, from physical companions and sensory devices to guided communication tools.</p>
-                    </div>
-                  </div>
-                  <div className="absolute h-[23px] left-0 right-0 top-[412px]" />
-                </div>
-              </div>
+) }
+
+function MimoHmwBoard() { return (<>
               <Carousel count={1}><div className="h-[683.44px] overflow-clip relative shrink-0 w-[1215px]"><ZoomArtwork>
                 <div aria-hidden="true" className="absolute inset-0 bg-[#f5f5f5] bg-[radial-gradient(circle,#cecece_0.65px,transparent_0.85px)] bg-[size:11.8px_11.8px]" />
                 <div className="-translate-x-1/2 -translate-y-1/2 absolute bg-white h-[579px] left-1/2 overflow-clip rounded-[17px] top-[calc(50%-12.22px)] w-[1147px]">
@@ -2143,13 +1507,9 @@ export default function Mimo({ width }: { width: number }) {
                   <div className="absolute border-2 border-[#92f9c8] border-dashed inset-[-1px_-0.5px_-1px_-1px] pointer-events-none" />
                 </div>
               </div>
-              <div className="content-stretch flex flex-col items-center justify-center min-w-[1215px] relative shrink-0 w-[1216px]">
-                <div className="content-stretch flex flex-col items-center pb-[0.605px] relative shrink-0 w-full">
-                  <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] text-center tracking-[0.16px] w-[1009px]">
-                    <p className="leading-[22.4px]">The three selected questions became the starting point for ideation, guiding eight different concepts exploring how technology could support children and their caregivers.</p>
-                  </div>
-                </div>
-              </div>
+</>) }
+
+function MimoDirectionCarousel() { return (<>
               <Carousel count={3}><div className="content-stretch flex flex-col gap-[10px] h-[737.44px] items-end justify-end px-[16px] py-[71px] relative shrink-0 w-[1215px]">
                 <div className="absolute content-stretch flex flex-col isolate items-start left-0 top-0 w-[1215px]">
                   <div className="h-[683.44px] overflow-clip relative shrink-0 w-[1215px] z-[2]">
@@ -2776,18 +2136,9 @@ export default function Mimo({ width }: { width: number }) {
                   <div className="absolute bg-white left-[-0.5px] size-[12px] top-[1094.85px]" />
                 </div>
               </div>
-              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0_0_0.3px_0] pointer-events-none" />
-            </section>
-            <section className="content-stretch flex flex-col gap-[32px] items-center pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/solution" data-node-id="1:2283">
-              <div className="content-stretch flex items-start relative shrink-0 w-full">
-                <div className="h-[16.8px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
-                      <p className="leading-[16.8px]">The SOLUTION</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+</>) }
+
+function MimoSolutionShowcase() { return (
               <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-[1215px]">
                 <div className="content-stretch flex flex-col gap-[94px] h-[941px] items-center relative shrink-0 w-full">
                   <div className="[word-break:break-word] content-stretch flex flex-col font-['Fustat:Regular'] font-normal gap-[17px] items-center justify-center leading-[0] relative shrink-0 text-center w-full">
@@ -3728,34 +3079,9 @@ export default function Mimo({ width }: { width: number }) {
                   </div>
                 </div>
               </div>
-            </section>
-            <section className="content-stretch flex flex-col gap-[32px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/validation" data-node-id="1:2753">
-              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
-                <div className="h-[16.8px] relative shrink-0 w-[128px]">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
-                      <p className="leading-[16.8px]">Validation</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex-[1_0_0] h-[162.41px] min-w-px relative">
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
-                      <p className="leading-[28.6px]">Understanding before evaluating.</p>
-                    </div>
-                  </div>
-                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.605px] right-0 top-[41.79px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1040px]">
-                      <p className="leading-[22.4px]">I introduced the prototype to two autistic children to understand whether they could navigate the experience independently. Their responses, alongside feedback from their parents, helped identify what felt intuitive, emotionally comfortable and worth refining.</p>
-                    </div>
-                  </div>
-                  <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[144.41px]">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[18px] whitespace-nowrap">
-                      <p className="leading-[18px]">Would children be able to navigate the experience independently?</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+) }
+
+function MimoValidationShowcase() { return (<>
               <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
                 <div className="h-[405px] mb-[-0.01px] relative shrink-0 w-[1215px]">
                   <div className="absolute bg-[#f2f2f2] h-[405px] left-[0.5px] overflow-clip right-[-0.5px] top-[-0.35px]">
@@ -3994,6 +3320,680 @@ export default function Mimo({ width }: { width: number }) {
                   <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
                 </div>
               </div>
+</>) }
+
+function MimoCompactSection({
+  id,
+  label,
+  children,
+}: {
+  id?: string
+  label: string
+  children: React.ReactNode
+}) {
+  return (
+    <section id={id} className="flex flex-col gap-4 border-t border-[#e3e3e3] pt-7 pb-6 scroll-mt-8 w-full">
+      <h2 className="font-['Space_Mono:Regular'] text-[12px] tracking-[0.96px] uppercase text-[#dbdbdb]">{label}</h2>
+      <div className="flex flex-col gap-4 min-w-0">{children}</div>
+    </section>
+  )
+}
+
+function MimoCompact() {
+  return (
+    <div className="overflow-x-clip">
+      <Header caseStudy hideDivider />
+      <CaseSectionMenu prefix="mimo" sections={sections} accentClass="text-[#92f9c8]" />
+      <main className="mx-auto flex w-full flex-col">
+        <div id="mimo/overview" className="w-full overflow-hidden bg-[#191919]">
+          <div className="aspect-[16/10] max-h-[540px] w-full relative">
+            <Image className="absolute inset-0 size-full object-cover" src={imgImage1} alt="Mimo case study cover" />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-12 px-[5%] pt-10 pb-16">
+          <MimoCompactSection label="Overview">
+            <p className="font-['Fustat:Regular'] text-[21px] leading-[28px] tracking-[-0.2px] text-white">
+              <span className="font-['Fustat:Medium'] font-medium text-[#92f9c8]">Mimo:</span>{' '}
+              A conversational companion bridging the communication gap between autistic children and their caregivers.
+            </p>
+            <p className="font-['Fustat:Regular'] text-[16px] leading-[25px] text-[#dbdbdb]">
+              Many autistic children find it difficult to express what they’re feeling in the moment, especially during breakdowns or strong emotions. Mimo helps children communicate their needs and gives caregivers more context to understand and respond.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Role</p><p className="text-[16px] text-white">UX Researcher &amp; UX/UI Designer</p></div>
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Project Type</p><p className="text-[16px] text-white">Individual Project</p></div>
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Domain</p><p className="text-[16px] text-white">Inclusive Design, Autism, Emotional Support</p></div>
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Timeline</p><p className="text-[16px] text-white">January - March 2026</p></div>
+            </div>
+          </MimoCompactSection>
+
+          <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-7 flex flex-col gap-3">
+            <span className="absolute -top-[11px] left-4 bg-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">CONTEXT.TXT</span>
+            <p className="text-[15px] leading-[22px] text-[#dbdbdb]">Communication isn't always easy to access, especially during moments of emotional overwhelm.</p>
+            <p className="text-[17px] leading-[25px] text-white">For autistic children, sensory overload, unfamiliar environments and unexpected changes can make it difficult to express distress or communicate their needs. Parents, in turn, may struggle to understand what their child is experiencing or how to respond.</p>
+            <p className="text-[17px] leading-[25px] text-white">Mimo explores how a digital companion could help bridge this gap through guided emotional expression and connected caregiver support.</p>
+          </div>
+
+          <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            The result was Mimo, a two-sided conversational companion concept designed to support autistic children during emotionally overwhelming moments. It explores a child-facing experience for expressing emotions and accessing guided support, alongside a parent-facing experience that helps caregivers understand their child's needs and respond with greater context.
+          </p>
+
+          <ScaledBox width={1215}>
+            <div className="w-[1215px]">
+              <MainVisualLoop />
+            </div>
+          </ScaledBox>
+
+          <MimoCompactSection id="mimo/where-i-began" label="Where I Began">
+            <h3 className="text-[21px] leading-[28px] text-white">Understanding communication during emotional distress.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              To understand how autistic children experience distress and why communication breaks down in those moments, I reviewed clinical literature, lived-experience accounts, and caregiver perspectives.
+            </p>
+            <ScaledBox width={1215}>
+              <MimoResearchCarousel />
+            </ScaledBox>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/challenge" label="The Challenge">
+            <h3 className="text-[21px] leading-[28px] text-white">When communication breaks down.</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
+                <span className="absolute -top-[11px] left-4 bg-[#121212] border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-[#92f9c8]">THE CHILD</span>
+                <p className="text-[18px] leading-[25px] text-white mb-2">Communication becomes less accessible as emotional distress increases.</p>
+                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Children may understand what is happening internally but find it difficult to express it verbally. Repeated questioning can add pressure when communication is already breaking down.</p>
+              </div>
+              <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
+                <span className="absolute -top-[11px] left-4 bg-[#277f55] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-white">THE PARENT</span>
+                <p className="text-[18px] leading-[25px] text-white mb-2">Caregivers are left relying on trial and error.</p>
+                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Parents often struggle to identify triggers, recognise recurring patterns, and know which strategies might help. Support that exists in structured settings doesn't always translate easily into unpredictable everyday situations.</p>
+              </div>
+            </div>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/problem" label="Problem Statement">
+            <h3 className="text-[21px] leading-[28px] text-white">How might we support communication when a child cannot easily express what they need?</h3>
+            <p className="text-[16px] leading-[26px] text-[#dbdbdb]">
+              Parents lack clear, usable support <strong className="font-['Fustat:Bold'] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</strong> This commonly occurs <strong className="font-['Fustat:Bold'] text-white">during stressful or unpredictable everyday situations</strong> such as travel, crowded environments, changes in routine, or emotional overwhelm. As communication begins to break down, <strong className="font-['Fustat:Bold'] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</strong> Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/insight" label="What I Found (The Insight)">
+            <h3 className="text-[21px] leading-[28px] text-white">Distress unfolds across an interaction, not just at the point of breakdown.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              A child's communication, a parent's response, and their emotional states influence one another as a difficult situation develops. What begins as uncertainty can progress into communication difficulties, attempts to intervene, and eventually withdrawal.
+            </p>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              Looking across these accounts, I mapped a <strong className="font-['Fustat:Bold'] text-white">possible sequence of interaction, from the moments before stress to what follows after.</strong>
+            </p>
+            <p className="text-[16px] leading-[25px] text-white font-['Fustat:Bold']">
+              This revealed that support needs to extend beyond the moment communication breaks down.
+            </p>
+            <ScaledBox width={1215}>
+              <MimoInsightDiagram />
+            </ScaledBox>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/direction" label="The Design Direction">
+            <h3 className="text-[21px] leading-[28px] text-white">From possible interventions to a connected companion.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The research pointed to a need for support that could make communication feel less demanding for children while helping parents understand what was happening. I explored different ways technology could support this interaction, from physical companions and sensory devices to guided communication tools.
+            </p>
+            <ScaledBox width={1215}>
+              <div className="flex w-[1215px] flex-col gap-[32px]">
+                <MimoHmwBoard />
+              </div>
+            </ScaledBox>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The three selected questions became the starting point for ideation, guiding eight different concepts exploring how technology could support children and their caregivers.
+            </p>
+            <ScaledBox width={1215}>
+              <MimoDirectionCarousel />
+            </ScaledBox>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/solution" label="The Solution">
+            <ScaledBox width={1215}>
+              <MimoSolutionShowcase />
+            </ScaledBox>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/validation" label="Validation">
+            <h3 className="text-[21px] leading-[28px] text-white">Understanding before evaluating.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              I introduced the prototype to two autistic children to understand whether they could navigate the experience independently. Their responses, alongside feedback from their parents, helped identify what felt intuitive, emotionally comfortable and worth refining.
+            </p>
+            <ScaledBox width={1215}>
+              <MimoValidationShowcase />
+            </ScaledBox>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/working-with-ai" label="Working with AI">
+            <h3 className="text-[21px] leading-[28px] text-white">Shortening the distance between research and prototype.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              I used AI to summarise academic papers, question emerging findings and explore ideas during secondary research. It also helped create contextual imagery of Vicky and his family interacting with Mimo, bringing hypothetical usage scenarios to life. These tools supported exploration and communication, while the research and design decisions remained my own.
+            </p>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The value was shortening the distance between an idea and something we could put in front of people.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/whats-next" label="What’s next for Mimo?">
+            <h3 className="text-[21px] leading-[28px] text-white">Validate, expand and scale.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The next step would be to work alongside autism specialists, therapists and more families to evaluate Mimo across different communication preferences and support needs. Further development would focus on improving emotional interpretation, refining voice interactions and establishing stronger privacy safeguards around children's conversations and stored memories, ensuring sensitive information remains secure and under appropriate caregiver control.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/reflection" label="Reflection">
+            <h3 className="text-[21px] leading-[28px] text-white">The hardest part was designing for two perspectives.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The biggest decision was recognising that Mimo couldn't simply be a tool for children to express their emotions. Both experiences needed to be considered within the same system. Accessibility is not just about offering different ways to interact—it is also about recognising when interaction itself can become difficult.
+            </p>
+          </MimoCompactSection>
+
+          <div className="flex items-center justify-between border-t border-[#e3e3e3] pt-7">
+            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="/#project-1">
+              <Image className="size-3.5" alt="" src={imgComponent4} />
+              <span>Previously: Project 2</span>
+            </a>
+            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="#roco">
+              <span>Next: Roco</span>
+              <Image className="size-3.5" alt="" src={imgComponent5} />
+            </a>
+          </div>
+        </div>
+      </main>
+      <Footer caseStudy />
+    </div>
+  )
+}
+
+export default function Mimo({ width }: { width: number }) {
+  useEffect(() => {
+    let frame = 0
+    function syncLocation() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => scrollToCaseSection(location.hash))
+    }
+    syncLocation()
+    window.addEventListener('hashchange', syncLocation)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', syncLocation)
+    }
+  }, [])
+  if (width < 1024) return <MimoCompact />
+  const scale = Math.min(1, width / 1728)
+  return (
+    <div className="overflow-x-clip">
+      <div style={{ width: 1728, zoom: scale }}><Header caseStudy hideDivider /></div>
+      
+      <div className="mx-auto" style={{ width: 1728 * scale }}>
+        <div style={{ zoom: scale, width: 1728 }}>
+<main className="relative flex w-[1728px] items-start isolate pl-[30px] max-md:w-[1458px] max-md:pl-0">
+        <CaseStudySidebar />
+        <div className="border-[#565656] border-l border-solid content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-[1458px] z-[1]">
+          <div className="content-stretch flex flex-col items-center justify-center overflow-clip relative shrink-0 w-full" id="mimo/overview" aria-label="Mimo">
+            <div className="h-[1155.47px] overflow-clip relative shrink-0 w-[1620px]">
+              <div className="-translate-x-1/2 absolute h-[1175px] left-1/2 top-0 w-[2104px]">
+                <Image className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage1} alt="Mimo case study cover" />
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col gap-[148px] items-center pb-[131.99px] pt-[95px] relative shrink-0 w-[1215px] max-md:gap-[92px]">
+            <section className="content-stretch flex flex-col items-start pb-[32px] pt-[70px] relative shrink-0 w-full scroll-mt-8" data-node-id="1:1469">
+              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
+                <div className="h-[16.8px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
+                      <p className="leading-[16.8px]">Overview</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-[1_0_0] h-[301.44px] min-w-px relative">
+                  <div className="absolute h-[58.59px] left-0 right-0 top-[-1px]" />
+                  <div className="absolute content-stretch flex flex-col gap-[16px] items-start left-0 top-[-1px] w-[1039px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] w-full">
+                      <p>
+                        <span className="[word-break:break-word] font-['Fustat:Medium'] font-medium leading-[28.6px] text-[#92f9c8]">Mimo:</span>
+                        <span className="leading-[28.6px]">{` A `}</span>
+                        <span className="leading-[28.6px] text-white">conversational companion bridging the communication gap between autistic children and their caregivers.</span>
+                      </p>
+                    </div>
+                    <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
+                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1027px] whitespace-pre-wrap">
+                        <p className="leading-[22.4px] mb-0">{`Many autistic children find it difficult to express what they’re feeling in the moment, especially during breakdowns or strong emotions. `}</p>
+                        <p className="leading-[22.4px]">Mimo helps children communicate their needs and gives caregivers more context to understand and respond.</p>
+                      </div>
+                    </div>
+                    <div className="h-[200.03px] relative shrink-0 w-full">
+                      <div className="absolute content-stretch flex flex-col gap-[7.205px] items-start left-0 right-[537.5px] top-[20px]">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
+                              <p className="leading-[19.2px]">Role</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
+                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] w-full">
+                            <p className="leading-[22.4px]">{`UX Researcher & UX/UI Designer`}</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute content-stretch flex flex-col gap-[7.205px] items-start left-[537.5px] right-0 top-[20px]">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
+                              <p className="leading-[19.2px]">Project Type</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
+                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] w-full">
+                            <p className="leading-[22.4px]">Individual Project</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute content-stretch flex flex-col gap-[7.01px] inset-[128.01px_537.5px_0_0] items-start">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
+                              <p className="leading-[19.2px]">Domain</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] w-full">
+                            <p className="leading-[22.4px]">Inclusive Design, Autism, Emotional Support</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute content-stretch flex flex-col gap-[7.01px] items-start left-[537.5px] right-0 top-[128.01px]">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] whitespace-nowrap">
+                              <p className="leading-[19.2px]">Timeline</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="content-stretch flex flex-col items-start relative shrink-0">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] whitespace-nowrap">
+                              <p className="leading-[22.4px]">January - March 2026</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute border-[#e3e3e3] border-solid border-t inset-0 pointer-events-none" />
+            </section>
+            <section className="content-stretch flex flex-col gap-[35.2px] items-start pb-[24px] relative shrink-0 w-full scroll-mt-8" data-node-id="1:1507">
+              <div className="content-stretch flex flex-col gap-[7.99px] items-center min-w-[220px] pb-[32.01px] pt-[31.81px] px-[32px] relative shrink-0 w-full">
+                <div className="content-stretch flex flex-col items-start min-w-[1151px] relative shrink-0">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] whitespace-nowrap">
+                      <p className="leading-[22.4px]">{`Communication isn't always easy to access, especially during moments of emotional overwhelm.`}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col items-start min-w-[1151px] relative shrink-0 w-[1151px]">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
+                      <p className="leading-[24.4px]">For autistic children, sensory overload, unfamiliar environments and unexpected changes can make it difficult to express distress or communicate their needs. Parents, in turn, may struggle to understand what their child is experiencing or how to respond.</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col items-start min-w-[1151px] relative shrink-0 w-[1151px]">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
+                      <p className="leading-[24.4px]">Mimo explores how a digital companion could help bridge this gap through guided emotional expression and connected caregiver support.</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-[0.81px_0_-0.01px_0] pointer-events-none" />
+                <div className="absolute bg-[#92f9c8] content-stretch flex h-[22px] items-center justify-center left-[18px] pb-[4.41px] pt-[3.39px] px-[8px] top-[-10.19px]">
+                  <div className="content-stretch flex flex-col items-start relative shrink-0">
+                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                      <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0a] text-[11px] tracking-[0.66px] whitespace-nowrap">
+                        <p className="leading-[13.2px]">CONTEXT.TXT</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-4.19px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+                <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-4.19px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+                <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+                <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+              </div>
+              <div className="h-[40.79px] relative shrink-0 w-full" />
+              <div className="content-stretch flex flex-col items-start min-w-[1215px] relative shrink-0">
+                <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
+                  <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1216px]">
+                    <p className="leading-[22.4px]">{`The result was Mimo, a two-sided conversational companion concept designed to support autistic children during emotionally overwhelming moments. It explores a child-facing experience for expressing emotions and accessing guided support, alongside a parent-facing experience that helps caregivers understand their child's needs and respond with greater context.`}</p>
+                  </div>
+                </div>
+              </div>
+              <MainVisualLoop />
+            </section>
+            <section className="content-stretch flex flex-col items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/where-i-began" data-node-id="1:1540">
+              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0.5px_0.5px_-0.28px_-0.5px] pointer-events-none" />
+              <div className="content-stretch flex gap-[48px] h-[250px] items-start relative shrink-0 w-full">
+                <div className="h-[16.8px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
+                      <p className="leading-[16.8px]">WHERE I BEGAN</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-[1_0_0] h-[250px] min-w-px relative">
+                  <div className="absolute content-stretch flex flex-col gap-[16.67px] h-[251px] items-start left-[0.5px] top-[-0.5px] w-[1039px]">
+                    <div className="content-stretch flex flex-col items-start pb-[0.59px] relative shrink-0 w-full">
+                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[0px] text-white tracking-[-0.22px] w-full">
+                        <p className="text-[20px]">
+                          <span className="leading-[24px] text-[#dbdbdb]">{`The project began with a broader question: `}</span>
+                          <span className="[word-break:break-word] font-['Fustat:Regular'] font-normal leading-[24px]">why do meaningful social interactions become difficult for some autistic children, even when they want to participate?</span>
+                        </p>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                      <div className="content-stretch flex flex-col items-start pb-[0.61px] pt-[19.2px] relative shrink-0 w-full">
+                        <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
+                          <p>
+                            <span className="leading-[22.4px]">{`I initially explored the idea of the `}</span>
+                            <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[22.4px] text-white">Reciprocity Gap</span>
+                            <span className="leading-[22.4px]">, looking at how differences in interpreting social cues, maintaining conversations, and responding to others can affect everyday interactions.</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-full">
+                        <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
+                          <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
+                            <p className="leading-[22.4px]">As the research progressed, I began to notice a more immediate challenge. Communication difficulties were not limited to social interactions with peers. They also surfaced in moments of emotional overwhelm, when children could struggle to communicate what they were feeling or needed, leaving caregivers unsure of how to respond.</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-full">
+                        <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] whitespace-nowrap">
+                          <p className="leading-[22.4px]">This shift brought the focus closer to the everyday experiences of both children and their caregivers.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <MimoResearchCarousel />
+            </section>
+            <div className="content-stretch flex flex-col items-start pb-[32px] pt-[28px] relative shrink-0 w-full" id="mimo/challenge">
+              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
+                <div className="h-[16.8px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
+                      <p className="leading-[16.8px]">The Challenge</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-[1_0_0] h-[262.22px] min-w-px relative">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
+                      <p className="leading-[28.6px]">When communication breaks down.</p>
+                    </div>
+                  </div>
+                  <div className="absolute content-start flex flex-wrap gap-[20px] items-start left-0 pb-[4px] pt-[40px] right-0 top-[42.59px]">
+                    <div className="content-stretch flex flex-[1_0_0] items-center min-w-[220px] p-[24px] relative">
+                      <div className="content-stretch flex flex-[1_0_0] flex-col gap-[9.11px] items-center justify-center min-w-px overflow-clip pt-[10px] relative">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
+                              <p className="leading-[24px]">Communication becomes less accessible as emotional distress increases.</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                          <div className="content-stretch flex flex-col items-start pb-[0.52px] relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[463px]">
+                              <p className="leading-[22.4px]">Children may understand what is happening internally but find it difficult to express it verbally. Repeated questioning can add pressure when communication is already breaking down.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-0 pointer-events-none" />
+                      <div className="absolute bg-[#121212] content-stretch flex h-[22px] items-center justify-center left-[18px] px-[8px] py-[3px] top-[-11px]">
+                        <div className="h-[13.2px] relative shrink-0 w-[103.5px]">
+                          <div className="absolute content-stretch flex flex-col items-center justify-center left-0 right-0 top-[-1px]">
+                            <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#92f9c8] text-[11px] text-center tracking-[0.66px] whitespace-nowrap">
+                              <p className="leading-[13.2px]">THE CHILD</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="absolute border border-[#92f9c8] border-solid h-[22px] left-0 top-0 w-[119.5px] pointer-events-none" />
+                      </div>
+                      <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-5px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                      <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-5px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-[1_0_0] items-center min-w-[220px] p-[24px] relative">
+                      <div className="content-stretch flex flex-[1_0_0] flex-col gap-[8.91px] items-center justify-center min-w-px overflow-clip pt-[10px] relative">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[18px] text-white w-full">
+                              <p className="leading-[18px]">Caregivers are left relying on trial and error.</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[463px]">
+                              <p className="leading-[22.4px]">{`Parents often struggle to identify triggers, recognise recurring patterns, and know which strategies might help. Support that exists in structured settings doesn't always translate easily into unpredictable everyday situations.`}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-0 pointer-events-none" />
+                      <div className="absolute bg-[#277f55] content-stretch flex h-[22px] items-center justify-center left-[18px] pb-[4.41px] pt-[3.39px] px-[8px] top-[-11px]">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0">
+                          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[11px] text-white tracking-[0.66px] whitespace-nowrap">
+                              <p className="leading-[13.2px]">THE PARENT</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-5px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                      <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-5px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                      <div className="absolute bg-white bottom-[-5px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
+                        <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute border-[#e3e3e3] border-solid border-t inset-0 pointer-events-none" />
+            </div>
+            <section className="content-stretch flex flex-col h-[266px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/problem" data-node-id="1:1629">
+              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
+                <div className="h-[33.59px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.695px] right-0 top-[-1.11px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
+                      <p className="leading-[16.8px] mb-0 whitespace-pre">{`Problem `}</p>
+                      <p className="leading-[16.8px] whitespace-pre">Statement</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-[1_0_0] h-[28.59px] min-w-px relative">
+                  <div className="absolute content-stretch flex flex-col gap-[24px] h-[238px] items-start left-[0.5px] pb-[0.61px] right-[-0.5px] top-[-0.17px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
+                      <p className="leading-[28.6px]">How might we support communication when a child cannot easily express what they need?</p>
+                    </div>
+                    <div className="h-[188px] relative shrink-0 w-[1028px]">
+                      <div className="-translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] left-0 text-[#dbdbdb] text-[16px] top-[107px] tracking-[0.16px] w-[962px]">
+                        <p>
+                          <span className="leading-[26px]">{`Parents lack clear, usable support `}</span>
+                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</span>
+                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px]">{` `}</span>
+                          <span className="leading-[26px]">{`This commonly occurs `}</span>
+                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px] text-white">during stressful or unpredictable everyday situations</span>
+                          <span className="leading-[26px]">{` such as travel, crowded environments, changes in routine, or emotional overwhelm. As communication begins to break down, `}</span>
+                          <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[26px] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</span>
+                          <span className="leading-[26px]">{` Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.`}</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0_0_0.41px_0] pointer-events-none" />
+            </section>
+            <section className="content-stretch flex flex-col gap-[32px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/insight" data-node-id="1:1640">
+              <div className="content-stretch flex gap-[48px] h-[189px] items-start relative shrink-0 w-full">
+                <div className="h-[16.8px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
+                      <p className="leading-[16.8px] mb-0 whitespace-pre">{`what i found `}</p>
+                      <p className="leading-[16.8px] whitespace-pre">(The Insight)</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-[1_0_0] h-[188.63px] min-w-px relative">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
+                      <p className="leading-[28.6px]">Distress unfolds across an interaction, not just at the point of breakdown.</p>
+                    </div>
+                  </div>
+                  <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[41.8px]">
+                    <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
+                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
+                        <p className="leading-[22.4px]">{`A child's communication, a parent's response, and their emotional states influence one another as a difficult situation develops. What begins as uncertainty can progress into communication difficulties, attempts to intervene, and eventually withdrawal.`}</p>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-full">
+                      <div className="content-stretch flex flex-col items-start pb-[0.61px] relative shrink-0 w-full">
+                        <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
+                          <p>
+                            <span className="leading-[22.4px]">{`Looking across these accounts, I mapped a `}</span>
+                            <span className="[word-break:break-word] font-['Fustat:Bold'] font-bold leading-[22.4px] text-white">possible sequence of interaction, from the moments before stress to what follows after.</span>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="content-stretch flex flex-col items-start pt-[19.2px] relative shrink-0 w-[1039px]">
+                      <div className="[word-break:break-word] flex flex-col font-['Fustat:Bold'] font-bold justify-center leading-[0] relative shrink-0 text-[16px] text-white tracking-[0.16px] whitespace-nowrap">
+                        <p className="leading-[22.4px]">This revealed that support needs to extend beyond the moment communication breaks down.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <MimoInsightDiagram />
+              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0_0_-0.63px_0] pointer-events-none" />
+            </section>
+            <section className="content-stretch flex flex-col gap-[32px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/direction" data-node-id="1:2051">
+              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
+                <div className="h-[16.8px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase w-[128px]">
+                      <p className="leading-[16.8px]">THE DESIGN DIRECTION</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-[1_0_0] h-[190px] min-w-px relative">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
+                      <p className="leading-[28.6px]">From possible interventions to a connected companion.</p>
+                    </div>
+                  </div>
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.605px] right-0 top-[41.79px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full">
+                      <p className="leading-[22.4px]">The research pointed to a need for support that could make communication feel less demanding for children while helping parents understand what was happening.</p>
+                    </div>
+                  </div>
+                  <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[100.4px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1039px]">
+                      <p className="leading-[22.4px]">I explored different ways technology could support this interaction, from physical companions and sensory devices to guided communication tools.</p>
+                    </div>
+                  </div>
+                  <div className="absolute h-[23px] left-0 right-0 top-[412px]" />
+                </div>
+              </div>
+              <MimoHmwBoard />
+              <div className="content-stretch flex flex-col items-center justify-center min-w-[1215px] relative shrink-0 w-[1216px]">
+                <div className="content-stretch flex flex-col items-center pb-[0.605px] relative shrink-0 w-full">
+                  <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] text-center tracking-[0.16px] w-[1009px]">
+                    <p className="leading-[22.4px]">The three selected questions became the starting point for ideation, guiding eight different concepts exploring how technology could support children and their caregivers.</p>
+                  </div>
+                </div>
+              </div>
+              <MimoDirectionCarousel />
+              <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0_0_0.3px_0] pointer-events-none" />
+            </section>
+            <section className="content-stretch flex flex-col gap-[32px] items-center pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/solution" data-node-id="1:2283">
+              <div className="content-stretch flex items-start relative shrink-0 w-full">
+                <div className="h-[16.8px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
+                      <p className="leading-[16.8px]">The SOLUTION</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <MimoSolutionShowcase />
+            </section>
+            <section className="content-stretch flex flex-col gap-[32px] items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/validation" data-node-id="1:2753">
+              <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
+                <div className="h-[16.8px] relative shrink-0 w-[128px]">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.8px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#dbdbdb] text-[12px] tracking-[0.96px] uppercase whitespace-nowrap">
+                      <p className="leading-[16.8px]">Validation</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex-[1_0_0] h-[162.41px] min-w-px relative">
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.59px] right-0 top-[-1px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[22px] text-white tracking-[-0.22px] whitespace-nowrap">
+                      <p className="leading-[28.6px]">Understanding before evaluating.</p>
+                    </div>
+                  </div>
+                  <div className="absolute content-stretch flex flex-col items-start left-0 pb-[0.605px] right-0 top-[41.79px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-[1040px]">
+                      <p className="leading-[22.4px]">I introduced the prototype to two autistic children to understand whether they could navigate the experience independently. Their responses, alongside feedback from their parents, helped identify what felt intuitive, emotionally comfortable and worth refining.</p>
+                    </div>
+                  </div>
+                  <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[144.41px]">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[18px] whitespace-nowrap">
+                      <p className="leading-[18px]">Would children be able to navigate the experience independently?</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <MimoValidationShowcase />
               <div className="absolute border-[#e3e3e3] border-solid border-t inset-[0_0_0.23px_0] pointer-events-none" />
             </section>
             <section className="content-stretch flex flex-col items-start pb-[32px] pt-[28px] relative shrink-0 w-full scroll-mt-8" id="mimo/working-with-ai" data-node-id="1:2807">
