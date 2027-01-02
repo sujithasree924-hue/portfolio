@@ -129,26 +129,159 @@ function useVisitorPlaceTime() {
 
 export function Header({ caseStudy = false, hideDivider = false, aboutPage = false }: { caseStudy?: boolean; hideDivider?: boolean; aboutPage?: boolean }) {
   const { place, time } = useVisitorPlaceTime()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [menuOpen])
+
+  const closeMenu = () => setMenuOpen(false)
+
+  const arrowIcon = (
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true" className="shrink-0">
+      <path d="M10 12L8.6 10.55L12.15 7H0V5H12.15L8.6 1.45L10 0L16 6L10 12Z" fill="#E3E3E3" />
+    </svg>
+  )
+
   return (
-    <header className="mx-[2.95%] pt-[41px] pb-[31px] leading-[1.2] tracking-[-0.02em]">
-      <div className="mb-[19px] flex w-full max-w-[1513px] flex-col gap-4 sm:flex-row sm:justify-between">
-        <div className="flex min-w-[136px] shrink-0 flex-col items-start gap-[14px]">
-          <a href="/" className="font-['Libre_Caslon_Text',serif] text-[24px] italic">SujithaAchanta</a>
-          <div className="flex flex-wrap items-center gap-x-[10px] gap-y-1 whitespace-nowrap font-['Space_Mono:Regular'] text-[16px] uppercase tabular-nums">
-            <span>{place}</span>
-            <span>{time}</span>
+    <>
+      <header className={`sticky top-0 z-30 text-white transition-[background-color,backdrop-filter] duration-300 md:hidden ${scrolled ? 'bg-[#121212]/90 backdrop-blur-md' : 'bg-[#121212]'}`}>
+        <div className="flex h-12 items-center justify-between border-b border-[#565656] pl-[11px] pr-[2px]">
+          <a href="/" className="inline-flex min-h-11 items-center font-['Libre_Caslon_Text',serif] text-[16px] leading-[28.8px] tracking-[-0.32px] italic">
+            SujithaAchanta
+          </a>
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-haspopup="dialog"
+            onClick={() => setMenuOpen(true)}
+            className="grid size-11 shrink-0 cursor-pointer place-items-center justify-items-end pr-[9px] focus-visible:outline-offset-[-3px]"
+          >
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+              <path d="M0 12V10H18V12H0ZM0 7V5H18V7H0ZM0 2V0H18V2H0Z" fill="#E3E3E3" />
+            </svg>
+          </button>
+        </div>
+        {menuOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="fixed inset-0 z-50 h-dvh w-full overflow-hidden bg-[#121212] text-white transition-opacity duration-200 md:hidden"
+          >
+            <div className="flex h-12 items-center justify-between border-b border-[#565656] bg-[#121212] pl-[11px] pr-[2px]">
+              <a href="/" onClick={closeMenu} className="inline-flex min-h-11 items-center font-['Libre_Caslon_Text',serif] text-[16px] leading-[28.8px] tracking-[-0.32px] italic">
+                SujithaAchanta
+              </a>
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={closeMenu}
+                className="grid size-11 shrink-0 cursor-pointer place-items-center justify-items-end pr-[9px] focus-visible:outline-offset-[-3px]"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="#E3E3E3" />
+                </svg>
+              </button>
+            </div>
+            <nav aria-label="Main navigation" className="flex h-[calc(100%-48px)] flex-col justify-between gap-8 overflow-y-auto overscroll-contain px-[25px] py-[clamp(20px,7.5dvh,54px)]">
+              <ul className="flex flex-col gap-5 font-['Space_Mono:Regular'] text-[32px] leading-[1.1] tracking-[1px] uppercase">
+                <li>
+                  <a href="/#work" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                    <span>Work</span>
+                    {arrowIcon}
+                  </a>
+                </li>
+                <li>
+                  <a href="/#about" aria-current={aboutPage ? 'page' : undefined} onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                    <span>About me</span>
+                    {arrowIcon}
+                  </a>
+                </li>
+                <li>
+                  <a href="/#playground" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                    <span>Playground</span>
+                    {arrowIcon}
+                  </a>
+                </li>
+              </ul>
+              <ul className="flex flex-col gap-4 font-['Fustat:Regular'] text-[24px] leading-[1.2] tracking-[1px]">
+                <li>
+                  <a href={`mailto:${email}`} onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                    <span>Email</span>
+                    {arrowIcon}
+                  </a>
+                </li>
+                <li>
+                  <a href={asset('Sujitha_Sree_Achanta_Resume.pdf')} target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                    <span>Résumé</span>
+                    {arrowIcon}
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/in/sujitha-achanta/" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="inline-flex min-h-11 max-w-full items-center gap-6">
+                    <span>Linkedin</span>
+                    {arrowIcon}
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        )}
+      </header>
+      {!caseStudy && !aboutPage && (
+        <div className="mx-[2.95%] pt-[24px] pb-[20px] leading-[1.2] tracking-[-0.02em] md:hidden">
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-x-[10px] gap-y-1 whitespace-nowrap font-['Space_Mono:Regular'] text-[14px] uppercase tabular-nums text-[#dbdbdb]">
+              <span>{place}</span>
+              <span>{time}</span>
+            </div>
+            <div className="font-['Fustat:Regular'] text-[18px]">
+              <p>I’m a UX Designer working where brands and design systems meet.</p>
+              <p className="text-[#dbdbdb]">Currently studying Design, AI and IXD @ MIT-WPU, Pune.<br />Previously @ Wisdom Tech, Hyderabad</p>
+            </div>
           </div>
         </div>
-        <div className={`w-full max-w-[565px] font-['Fustat:Regular'] text-[18px] sm:text-[20px] ${aboutPage ? 'xl:whitespace-nowrap' : ''}`}>
-          <p>I’m a UX Designer working where brands and design systems meet.</p>
-          <p className="text-[#dbdbdb]">Currently studying Design, AI and IXD @ MIT-WPU, Pune.<br />Previously @ Wisdom Tech, Hyderabad</p>
+      )}
+      <header className="hidden md:block mx-[2.95%] pt-[41px] pb-[31px] leading-[1.2] tracking-[-0.02em]">
+        <div className="mb-[19px] flex w-full max-w-[1513px] flex-col gap-4 sm:flex-row sm:justify-between">
+          <div className="flex min-w-[136px] shrink-0 flex-col items-start gap-[14px]">
+            <a href="/" className="font-['Libre_Caslon_Text',serif] text-[24px] italic">SujithaAchanta</a>
+            <div className="flex flex-wrap items-center gap-x-[10px] gap-y-1 whitespace-nowrap font-['Space_Mono:Regular'] text-[16px] uppercase tabular-nums">
+              <span>{place}</span>
+              <span>{time}</span>
+            </div>
+          </div>
+          <div className={`w-full max-w-[565px] font-['Fustat:Regular'] text-[18px] sm:text-[20px] ${aboutPage ? 'xl:whitespace-nowrap' : ''}`}>
+            <p>I’m a UX Designer working where brands and design systems meet.</p>
+            <p className="text-[#dbdbdb]">Currently studying Design, AI and IXD @ MIT-WPU, Pune.<br />Previously @ Wisdom Tech, Hyderabad</p>
+          </div>
         </div>
-      </div>
-      <nav aria-label="Main navigation" className="flex h-[55px] items-center gap-[21px] border-t border-[#565656] font-['Space_Mono:Regular'] text-[12px] text-[#dbdbdb] uppercase">
-        <a href="/" className="inline-flex min-h-11 items-center">Home<Image src={asset('7319c5f66c00edde.svg')} /></a>
-        <a href="/#about" aria-current={aboutPage ? 'page' : undefined} className="inline-flex min-h-11 items-center">About</a>
-      </nav>
-    </header>
+        <nav aria-label="Main navigation" className={`flex h-[55px] items-center gap-[21px] ${hideDivider ? '' : 'border-t border-[#565656]'} font-['Space_Mono:Regular'] text-[12px] text-[#dbdbdb] uppercase`}>
+          <a href="/" className="inline-flex min-h-11 items-center">Home<Image src={asset('7319c5f66c00edde.svg')} /></a>
+          <a href="/#about" aria-current={aboutPage ? 'page' : undefined} className="inline-flex min-h-11 items-center">About</a>
+        </nav>
+      </header>
+    </>
   )
 }
 

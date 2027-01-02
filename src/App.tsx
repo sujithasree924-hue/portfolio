@@ -154,11 +154,23 @@ function Home() {
   }
 
   useEffect(() => {
-    const target = location.hash === '#project-1' || location.hash === '#project-2' ? document.querySelector<HTMLElement>(location.hash) : null
-    if (target && rail.current) {
-      rail.current.scrollLeft = target.offsetLeft - (rail.current.querySelector('article')?.offsetLeft ?? 0)
-      setOpen(Number(target.id.slice(-1)))
+    const syncHash = () => {
+      if (location.hash === '#work' || location.hash === '#playground') {
+        const section = document.getElementById(location.hash.slice(1))
+        if (section) {
+          requestAnimationFrame(() => section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }))
+        }
+        return
+      }
+      const target = location.hash === '#project-1' || location.hash === '#project-2' ? document.querySelector<HTMLElement>(location.hash) : null
+      if (target && rail.current) {
+        rail.current.scrollLeft = target.offsetLeft - (rail.current.querySelector('article')?.offsetLeft ?? 0)
+        setOpen(Number(target.id.slice(-1)))
+      }
     }
+    syncHash()
+    window.addEventListener('hashchange', syncHash)
+    return () => window.removeEventListener('hashchange', syncHash)
   }, [])
 
   return (
@@ -166,7 +178,7 @@ function Home() {
       <Header />
       <main className="pt-[34px] leading-[1.2] tracking-[-0.02em]">
         <h1 className="sr-only">Sujitha Sree Achanta — UX Designer Portfolio</h1>
-        <section aria-label="Featured Projects">
+        <section id="work" aria-label="Featured Projects" className="scroll-mt-14">
           <div className="mx-[2.95%] flex items-end justify-between gap-2">
             <p className="font-['Fustat:Regular'] text-[21px]"><strong className="font-['Fustat:Medium'] font-medium text-[#dbdbdb]">Featured Projects:</strong> Selected work across digital<br className="hidden sm:block" /> products, brand systems and creative tools.</p>
             <div className="flex shrink-0">
@@ -183,7 +195,7 @@ function Home() {
           </div>
         </section>
         <Reveal>
-        <section aria-label="Playground" className="mx-[2.95%] mt-[55px]">
+        <section id="playground" aria-label="Playground" className="mx-[2.95%] mt-[55px] scroll-mt-14">
           <Image src={asset('464dc2fccd153449.svg')} className="block w-full" />
           <p className="mt-[79px] max-w-[514px] font-['Fustat:Regular'] text-[21px]"><strong className="font-['Fustat:Medium'] font-medium text-[#dbdbdb]">Playground:</strong> A collection of experiments and explorations. Some come from old habits, some from things I’ve always loved, and some from occasional “what if?”</p>
           <div className="mt-[48px] grid gap-[14px] md:mt-[64px] md:grid-cols-2 lg:grid-cols-[455fr_455fr_688fr]">
