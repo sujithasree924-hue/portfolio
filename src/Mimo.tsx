@@ -3607,9 +3607,11 @@ function MimoCompact() {
                 </div>
                 <div className="relative overflow-hidden border border-[#e3e3e3]">
                   <ScaledBox width={1215}>
-                    <ZoomArtwork>
-                      <MimoInsightDiagram compact />
-                    </ZoomArtwork>
+                    <div className="relative h-[724.5px] w-[1215px]">
+                      <ZoomArtwork>
+                        <MimoInsightDiagram compact />
+                      </ZoomArtwork>
+                    </div>
                   </ScaledBox>
                 </div>
               </div>
