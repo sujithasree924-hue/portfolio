@@ -3552,43 +3552,41 @@ function MimoCompact() {
             The result was Mimo, a two-sided conversational companion concept designed to support autistic children during emotionally overwhelming moments. It explores a child-facing experience for expressing emotions and accessing guided support, alongside a parent-facing experience that helps caregivers understand their child's needs and respond with greater context.
           </p>
 
-          <ScaledBox width={1215}>
-            <div className="w-[1215px]">
-              <MainVisualLoop />
-            </div>
-          </ScaledBox>
+          <div className="mx-auto w-full max-w-[310px] sm:max-w-[460px]">
+            <ScaledBox width={1215}>
+              <div className="w-[1215px]">
+                <MainVisualLoop />
+              </div>
+            </ScaledBox>
+          </div>
 
           <MimoCompactSection id="mimo/where-i-began" label="Where I Began">
             <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">Understanding communication during emotional distress.</h3>
             <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               To understand how autistic children experience distress and why communication breaks down in those moments, I reviewed clinical literature, lived-experience accounts, and caregiver perspectives.
             </p>
-            <ScaledBox width={1215}>
-              <MimoResearchCarousel />
-            </ScaledBox>
+            <MimoResearchCompact />
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/challenge" label="The Challenge">
-            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">When communication breaks down.</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <h3 className="text-[19px] md:text-[21px] leading-[25px] md:leading-[28px] tracking-[-0.01em] text-white">When communication breaks down.</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-8 pt-6">
               <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
                 <span className="absolute -top-[11px] left-4 bg-[#121212] border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-[#92f9c8]">THE CHILD</span>
-                <p className="text-[18px] leading-[25px] text-white mb-2">Communication becomes less accessible as emotional distress increases.</p>
-                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Children may understand what is happening internally but find it difficult to express it verbally. Repeated questioning can add pressure when communication is already breaking down.</p>
+                <p className="text-[16px] leading-[23px] text-white mb-3">Communication becomes less accessible as emotional distress increases.</p>
+                <p className="text-[14px] leading-[22px] text-[#dbdbdb]">Children may understand what is happening internally but find it difficult to express it verbally. Repeated questioning can add pressure when communication is already breaking down.</p>
               </div>
               <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
                 <span className="absolute -top-[11px] left-4 bg-[#277f55] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-white">THE PARENT</span>
-                <p className="text-[18px] leading-[25px] text-white mb-2">Caregivers are left relying on trial and error.</p>
-                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Parents often struggle to identify triggers, recognise recurring patterns, and know which strategies might help. Support that exists in structured settings doesn't always translate easily into unpredictable everyday situations.</p>
+                <p className="text-[16px] leading-[23px] text-white mb-3">Caregivers are left relying on trial and error.</p>
+                <p className="text-[14px] leading-[22px] text-[#dbdbdb]">Parents often struggle to identify triggers, recognise recurring patterns, and know which strategies might help. Support that exists in structured settings doesn't always translate easily into unpredictable everyday situations.</p>
               </div>
             </div>
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/problem" label="Problem Statement">
             <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">How might we support communication when a child cannot easily express what they need?</h3>
-            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
-              Parents lack clear, usable support <strong className="font-['Fustat:Bold'] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</strong> This commonly occurs <strong className="font-['Fustat:Bold'] text-white">during stressful or unpredictable everyday situations</strong> such as travel, crowded environments, changes in routine, or emotional overwhelm. As communication begins to break down, <strong className="font-['Fustat:Bold'] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</strong> Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.
-            </p>
+            <MimoProblemCompact />
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/insight" label="What I Found (The Insight)">
@@ -3602,9 +3600,21 @@ function MimoCompact() {
             <p className="text-[16px] leading-[25px] text-white font-['Fustat:Bold']">
               This revealed that support needs to extend beyond the moment communication breaks down.
             </p>
-            <ScaledBox width={1215}>
-              <MimoInsightDiagram />
-            </ScaledBox>
+            <Carousel count={1}>
+              <div className="flex flex-col w-full">
+                <div className="self-start bg-[#fe0] border border-[#3b53a4] px-2.5 py-1 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#3b53a4]">
+                  ILLUSTRATED CHILD’S BREAKDOWN SCENARIO
+                </div>
+                <div className="relative overflow-hidden border border-[#e3e3e3]">
+                  <ScaledBox width={1215}>
+                    <ZoomArtwork>
+                      <MimoInsightDiagram compact />
+                    </ZoomArtwork>
+                  </ScaledBox>
+                </div>
+              </div>
+              <MobileZoomControls className="pt-3" />
+            </Carousel>
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/direction" label="The Design Direction">
@@ -3612,23 +3622,42 @@ function MimoCompact() {
             <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               The research pointed to a need for support that could make communication feel less demanding for children while helping parents understand what was happening. I explored different ways technology could support this interaction, from physical companions and sensory devices to guided communication tools.
             </p>
-            <ScaledBox width={1215}>
-              <div className="flex w-[1215px] flex-col gap-[32px]">
-                <MimoHmwBoard />
-              </div>
-            </ScaledBox>
-            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
+            <Carousel count={1}>
+              <ScaledBox width={1215}>
+                <div className="flex w-[1215px] flex-col gap-[32px]">
+                  <MimoHmwBoard compact />
+                </div>
+              </ScaledBox>
+              <MobileZoomControls className="pt-3" />
+            </Carousel>
+            <div className="flex flex-col gap-6 pt-4 w-full">
+              {[
+                { num: 'Selected Question No. 1:', q: '“How might we create support that works outside therapy sessions?”' },
+                { num: 'Selected Question No. 2:', q: '“How might we create a predictable interaction medium that autistic children feel comfortable engaging with?”' },
+                { num: 'Selected Question No. 3:', q: '“How might we help caregivers better understand emotional triggers and responses?”' },
+              ].map(item => (
+                <div key={item.num} className="border-2 border-dashed border-[#92f9c8] p-5 flex flex-col gap-2">
+                  <span className="font-['Fustat:Regular'] text-[13px] text-[#92f9c8]">{item.num}</span>
+                  <p className="font-['Fustat:Regular'] text-[16px] leading-[23px] text-white">{item.q}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb] pt-2">
               The three selected questions became the starting point for ideation, guiding eight different concepts exploring how technology could support children and their caregivers.
             </p>
-            <ScaledBox width={1215}>
-              <MimoDirectionCarousel />
-            </ScaledBox>
+            <Carousel count={3}>
+              <ScaledBox width={1215}>
+                <MimoDirectionCarousel compact />
+              </ScaledBox>
+              <MobileCarouselBar showZoom className="pr-12" />
+            </Carousel>
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/solution" label="The Solution">
             <ScaledBox width={1215}>
-              <MimoSolutionShowcase />
+              <MimoSolutionShowcase compact />
             </ScaledBox>
+            <MimoCompactSolutionLayers />
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/validation" label="Validation">
@@ -3643,8 +3672,8 @@ function MimoCompact() {
                 <div className="absolute bg-white right-[-5px] size-[8px] top-[-5px] pointer-events-none" />
                 <div className="absolute bg-white bottom-[-5px] left-[-5px] size-[8px] pointer-events-none" />
                 <div className="absolute bg-white bottom-[-5px] right-[-5px] size-[8px] pointer-events-none" />
-                <div className="bg-[#f2f2f2] w-full overflow-hidden">
-                  <Image className="w-full h-auto object-cover" alt="Participant testing observation photos" src={imgImage101} />
+                <div className="bg-[#f2f2f2] w-full overflow-hidden py-10 px-4">
+                  <Image className="w-full aspect-[1215/365] object-cover object-top" alt="Participant testing observation photos" src={imgImage101} />
                 </div>
                 <div className="border-t border-[#e3e3e3] p-5 sm:p-6 flex flex-col gap-4">
                   <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
@@ -3662,9 +3691,14 @@ function MimoCompact() {
                 <div className="absolute bg-white right-[-5px] size-[8px] top-[-5px] pointer-events-none" />
                 <div className="absolute bg-white bottom-[-5px] left-[-5px] size-[8px] pointer-events-none" />
                 <div className="absolute bg-white bottom-[-5px] right-[-5px] size-[8px] pointer-events-none" />
-                <ScaledBox width={1215}>
-                  <MimoRevisionCarousel />
-                </ScaledBox>
+                <Carousel count={2}>
+                  <div className="bg-[#161515] py-10 px-2">
+                    <ScaledBox width={1215}>
+                      <MimoRevisionCarousel />
+                    </ScaledBox>
+                  </div>
+                  <MobileCarouselBar className="px-4 pb-3 pr-14" />
+                </Carousel>
                 <div className="border-t border-[#e3e3e3] p-5 sm:p-6 flex flex-col gap-4">
                   <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
                     <strong className="font-['Fustat:Bold'] text-white">What was refined. </strong>

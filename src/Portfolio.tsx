@@ -175,7 +175,7 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
     <>
       <header
         aria-hidden={isHome && !scrolled ? true : undefined}
-        className={`${isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-30 text-white transition-[transform,opacity,background-color,backdrop-filter] duration-300 ease-out md:hidden ${showMobileBar ? 'translate-y-0 opacity-100 pointer-events-auto bg-[#121212]/90 backdrop-blur-md' : '-translate-y-full opacity-0 pointer-events-none'}`}
+        className={`${isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-30 w-full max-w-full overflow-x-hidden text-white transition-[transform,opacity,background-color,backdrop-filter] duration-300 ease-out md:hidden ${showMobileBar ? 'translate-y-0 opacity-100 pointer-events-auto bg-[#121212]/90 backdrop-blur-md' : '-translate-y-full opacity-0 pointer-events-none'}`}
       >
         <div className="flex h-12 items-center justify-between border-b border-[#565656] pl-[11px] pr-[2px]">
           <a href="/" className="inline-flex min-h-11 items-center font-['Libre_Caslon_Text',serif] text-[16px] leading-[28.8px] tracking-[-0.32px] italic transition-transform duration-150 ease-out active:scale-95">
