@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentProps, type MouseEvent } from 'react'
-import { Footer, Header, Image as PortfolioImage } from './Portfolio'
+import { Footer, Header, Image as PortfolioImage, Reveal } from './Portfolio'
 import { Carousel, Track, CaptionTrack, SlideArrow, SinglePrevious, SlideDot, Counter, ZoomButton, ZoomValue, ZoomArtwork, CaseSectionMenu, ScaledBox } from './CaseControls'
 import { FailureMotionRow, LayerVideo, MainVisualLoop } from './MimoMedia'
 
@@ -698,7 +698,7 @@ function MimoResearchCarousel() { return (
                           <Image className="absolute block inset-0 max-w-none size-full" alt="" src={imgComponent1} />
                         </div>
                       </SlideArrow>
-                      <SlideArrow className="-translate-y-1/2 absolute bg-[#0000003d] content-stretch flex h-[38px] items-center justify-center right-[21px] rounded-[24px] top-1/2 w-[37px]">
+                      <SlideArrow className="-translate-y-1/2 absolute bg-[#0000003d] content-stretch flex size-11 items-center justify-center right-[21px] rounded-[24px] top-1/2">
                         <div className="relative shrink-0 size-[16px]">
                           <Image className="absolute block inset-0 max-w-none size-full" alt="" src={imgComponent2} />
                         </div>
@@ -1670,7 +1670,7 @@ function MimoDirectionCarousel() { return (<>
                           <Image className="absolute block inset-0 max-w-none size-full" alt="" src={imgComponent1} />
                         </div>
                       </SlideArrow>
-                      <SlideArrow className="-translate-y-1/2 absolute bg-[#0000003d] content-stretch flex h-[38px] items-center justify-center right-[21px] rounded-[24px] top-1/2 w-[37px]">
+                      <SlideArrow className="-translate-y-1/2 absolute bg-[#0000003d] content-stretch flex size-11 items-center justify-center right-[21px] rounded-[24px] top-1/2">
                         <div className="relative shrink-0 size-[16px]">
                           <Image className="absolute block inset-0 max-w-none size-full" alt="" src={imgComponent2} />
                         </div>
@@ -3081,50 +3081,7 @@ function MimoSolutionShowcase() { return (
               </div>
 ) }
 
-function MimoValidationShowcase() { return (<>
-              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-                <div className="h-[405px] mb-[-0.01px] relative shrink-0 w-[1215px]">
-                  <div className="absolute bg-[#f2f2f2] h-[405px] left-[0.5px] overflow-clip right-[-0.5px] top-[-0.35px]">
-                    <div className="absolute h-[416px] left-[-1px] top-0 w-[1217px]">
-                      <Image className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" alt="" src={imgImage101} />
-                    </div>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start pb-[24px] pt-[23.205px] px-[24px] relative shrink-0 w-full">
-                  <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
-                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full whitespace-pre-wrap">
-                      <p className="leading-[22.4px] mb-0">{`Both children were able to understand the app's purpose and engage with its interactions without step-by-step guidance. Mrudula responded positively to Mimo's expressions and found the overall flow easy to follow, while Avani connected with Mimo as a friendly presence and particularly enjoyed expressing herself through emojis. A separately demonstrated breathing exercise also helped her feel calmer and more at ease.`}</p>
-                      <p className="leading-[22.4px] mb-0">​</p>
-                      <p className="leading-[22.4px]">{`Parents saw potential in the experience beyond the child-facing interactions. Daily emotional reports and pattern visualisations stood out as useful ways to understand their child's experiences, while event preparation offered an opportunity to give Mimo more context before stressful situations.`}</p>
-                    </div>
-                  </div>
-                  <div className="absolute border-[#e3e3e3] border-solid border-t inset-0 pointer-events-none" />
-                </div>
-                <div className="absolute border border-[#e3e3e3] border-solid inset-[0_0_-0.52px_0] pointer-events-none" />
-                <div className="absolute bg-white content-stretch flex h-[22px] items-center justify-center left-[18px] px-[8px] py-[3px] top-[-11px]">
-                  <div className="h-[13.2px] relative shrink-0 w-[73.92px]">
-                    <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[-1px]">
-                      <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0a] text-[11px] tracking-[0.66px] whitespace-nowrap">
-                        <p className="leading-[13.2px]">RESULT.LOG</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="absolute border border-[#92f9c8] border-solid h-[22px] left-0 top-0 w-[89.92px] pointer-events-none" />
-                </div>
-                <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-5px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-                <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-5px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-                <div className="absolute bg-white bottom-[-5.52px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-                <div className="absolute bg-white bottom-[-5.52px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
-                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
-                </div>
-              </div>
-              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+function MimoRevisionCarousel() { return (
                 <Carousel count={2}><div className="content-stretch flex flex-col isolate items-start relative shrink-0 w-[1215px]">
                   <div className="aspect-[1215/683.4400024414062] overflow-clip relative shrink-0 w-full z-[2]">
                     <Track className="absolute content-stretch flex h-[670px] items-start left-0 top-0 w-[2389px]">
@@ -3267,7 +3224,7 @@ function MimoValidationShowcase() { return (<>
                       </div>
                     </Track>
                     <div className="-translate-y-1/2 absolute h-[38px] left-0 right-0 top-[calc(50%-0.28px)]"><SinglePrevious icon={imgComponent1} />
-                      <SlideArrow className="-translate-y-1/2 absolute bg-[#0000003d] content-stretch cursor-pointer flex h-[38px] items-center justify-center right-[21px] rounded-[24px] top-1/2 w-[37px]">
+                      <SlideArrow className="-translate-y-1/2 absolute bg-[#0000003d] content-stretch cursor-pointer flex size-11 items-center justify-center right-[21px] rounded-[24px] top-1/2">
                         <div className="relative shrink-0 size-[16px]">
                           <Image className="absolute block inset-0 max-w-none size-full" alt="" src={imgComponent2} />
                         </div>
@@ -3284,6 +3241,53 @@ function MimoValidationShowcase() { return (<>
                     </div>
                   </div>
                 </div></Carousel>
+) }
+
+function MimoValidationShowcase() { return (<>
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                <div className="h-[405px] mb-[-0.01px] relative shrink-0 w-[1215px]">
+                  <div className="absolute bg-[#f2f2f2] h-[405px] left-[0.5px] overflow-clip right-[-0.5px] top-[-0.35px]">
+                    <div className="absolute h-[416px] left-[-1px] top-0 w-[1217px]">
+                      <Image className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" alt="" src={imgImage101} />
+                    </div>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col items-start pb-[24px] pt-[23.205px] px-[24px] relative shrink-0 w-full">
+                  <div className="content-stretch flex flex-col items-start pb-[0.605px] relative shrink-0 w-full">
+                    <div className="[word-break:break-word] flex flex-col font-['Fustat:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full whitespace-pre-wrap">
+                      <p className="leading-[22.4px] mb-0"><strong className="font-['Fustat:Bold'] font-bold text-white">What was observed. </strong>{`Both children were able to understand the app's purpose and engage with its interactions without step-by-step guidance. Mrudula responded positively to Mimo's expressions and found the overall flow easy to follow, while Avani connected with Mimo as a friendly presence and particularly enjoyed expressing herself through emojis. A separately demonstrated breathing exercise also helped her feel calmer and more at ease.`}</p>
+                      <p className="leading-[22.4px] mb-0">​</p>
+                      <p className="leading-[22.4px]">{`Parents saw potential in the experience beyond the child-facing interactions. Daily emotional reports and pattern visualisations stood out as useful ways to understand their child's experiences, while event preparation offered an opportunity to give Mimo more context before stressful situations.`}</p>
+                    </div>
+                  </div>
+                  <div className="absolute border-[#e3e3e3] border-solid border-t inset-0 pointer-events-none" />
+                </div>
+                <div className="absolute border border-[#e3e3e3] border-solid inset-[0_0_-0.52px_0] pointer-events-none" />
+                <div className="absolute bg-white content-stretch flex h-[22px] items-center justify-center left-[18px] px-[8px] py-[3px] top-[-11px]">
+                  <div className="h-[13.2px] relative shrink-0 w-[73.92px]">
+                    <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[-1px]">
+                      <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0a] text-[11px] tracking-[0.66px] whitespace-nowrap">
+                        <p className="leading-[13.2px]">RESULT.LOG</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute border border-[#92f9c8] border-solid h-[22px] left-0 top-0 w-[89.92px] pointer-events-none" />
+                </div>
+                <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-5px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+                <div className="absolute bg-white content-stretch flex flex-col items-start right-[-5px] size-[8px] top-[-5px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+                <div className="absolute bg-white bottom-[-5.52px] content-stretch flex flex-col items-start left-[-5px] size-[8px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+                <div className="absolute bg-white bottom-[-5.52px] content-stretch flex flex-col items-start right-[-5px] size-[8px]">
+                  <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
+                </div>
+              </div>
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+                <MimoRevisionCarousel />
                 <div className="content-stretch flex flex-col items-start pb-[24px] pt-[23.205px] px-[24px] relative shrink-0 w-full">
                   <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
                     <div className="[word-break:break-word] flex flex-col font-['Fustat:Bold'] font-bold justify-center leading-[0] relative shrink-0 text-[#dbdbdb] text-[16px] tracking-[0.16px] w-full whitespace-pre-wrap">
@@ -3332,10 +3336,12 @@ function MimoCompactSection({
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className="flex flex-col gap-4 border-t border-[#e3e3e3] pt-7 pb-6 scroll-mt-8 w-full">
-      <h2 className="font-['Space_Mono:Regular'] text-[12px] tracking-[0.96px] uppercase text-[#dbdbdb]">{label}</h2>
-      <div className="flex flex-col gap-4 min-w-0">{children}</div>
-    </section>
+    <Reveal className="w-full">
+      <section id={id} className="flex flex-col gap-6 border-t border-[#e3e3e3] pt-6 md:pt-8 pb-6 scroll-mt-8 w-full">
+        <h2 className="font-['Space_Mono:Regular'] text-[11px] md:text-[12px] leading-[16px] md:leading-[17px] tracking-[0.08em] uppercase text-[#dbdbdb]">{label}</h2>
+        <div className="flex flex-col gap-5 min-w-0">{children}</div>
+      </section>
+    </Reveal>
   )
 }
 
@@ -3351,13 +3357,13 @@ function MimoCompact() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-12 px-[5%] pt-10 pb-16">
+        <div className="flex flex-col gap-[140px] md:gap-[156px] px-[6%] pt-10 pb-16">
           <MimoCompactSection label="Overview">
             <p className="font-['Fustat:Regular'] text-[21px] leading-[28px] tracking-[-0.2px] text-white">
               <span className="font-['Fustat:Medium'] font-medium text-[#92f9c8]">Mimo:</span>{' '}
               A conversational companion bridging the communication gap between autistic children and their caregivers.
             </p>
-            <p className="font-['Fustat:Regular'] text-[16px] leading-[25px] text-[#dbdbdb]">
+            <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               Many autistic children find it difficult to express what they’re feeling in the moment, especially during breakdowns or strong emotions. Mimo helps children communicate their needs and gives caregivers more context to understand and respond.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
@@ -3375,7 +3381,7 @@ function MimoCompact() {
             <p className="text-[17px] leading-[25px] text-white">Mimo explores how a digital companion could help bridge this gap through guided emotional expression and connected caregiver support.</p>
           </div>
 
-          <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+          <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
             The result was Mimo, a two-sided conversational companion concept designed to support autistic children during emotionally overwhelming moments. It explores a child-facing experience for expressing emotions and accessing guided support, alongside a parent-facing experience that helps caregivers understand their child's needs and respond with greater context.
           </p>
 
@@ -3386,8 +3392,8 @@ function MimoCompact() {
           </ScaledBox>
 
           <MimoCompactSection id="mimo/where-i-began" label="Where I Began">
-            <h3 className="text-[21px] leading-[28px] text-white">Understanding communication during emotional distress.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">Understanding communication during emotional distress.</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               To understand how autistic children experience distress and why communication breaks down in those moments, I reviewed clinical literature, lived-experience accounts, and caregiver perspectives.
             </p>
             <ScaledBox width={1215}>
@@ -3396,7 +3402,7 @@ function MimoCompact() {
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/challenge" label="The Challenge">
-            <h3 className="text-[21px] leading-[28px] text-white">When communication breaks down.</h3>
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">When communication breaks down.</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
               <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
                 <span className="absolute -top-[11px] left-4 bg-[#121212] border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-[#92f9c8]">THE CHILD</span>
@@ -3412,18 +3418,18 @@ function MimoCompact() {
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/problem" label="Problem Statement">
-            <h3 className="text-[21px] leading-[28px] text-white">How might we support communication when a child cannot easily express what they need?</h3>
-            <p className="text-[16px] leading-[26px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">How might we support communication when a child cannot easily express what they need?</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               Parents lack clear, usable support <strong className="font-['Fustat:Bold'] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</strong> This commonly occurs <strong className="font-['Fustat:Bold'] text-white">during stressful or unpredictable everyday situations</strong> such as travel, crowded environments, changes in routine, or emotional overwhelm. As communication begins to break down, <strong className="font-['Fustat:Bold'] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</strong> Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.
             </p>
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/insight" label="What I Found (The Insight)">
-            <h3 className="text-[21px] leading-[28px] text-white">Distress unfolds across an interaction, not just at the point of breakdown.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">Distress unfolds across an interaction, not just at the point of breakdown.</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               A child's communication, a parent's response, and their emotional states influence one another as a difficult situation develops. What begins as uncertainty can progress into communication difficulties, attempts to intervene, and eventually withdrawal.
             </p>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               Looking across these accounts, I mapped a <strong className="font-['Fustat:Bold'] text-white">possible sequence of interaction, from the moments before stress to what follows after.</strong>
             </p>
             <p className="text-[16px] leading-[25px] text-white font-['Fustat:Bold']">
@@ -3435,8 +3441,8 @@ function MimoCompact() {
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/direction" label="The Design Direction">
-            <h3 className="text-[21px] leading-[28px] text-white">From possible interventions to a connected companion.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">From possible interventions to a connected companion.</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               The research pointed to a need for support that could make communication feel less demanding for children while helping parents understand what was happening. I explored different ways technology could support this interaction, from physical companions and sensory devices to guided communication tools.
             </p>
             <ScaledBox width={1215}>
@@ -3444,7 +3450,7 @@ function MimoCompact() {
                 <MimoHmwBoard />
               </div>
             </ScaledBox>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               The three selected questions became the starting point for ideation, guiding eight different concepts exploring how technology could support children and their caregivers.
             </p>
             <ScaledBox width={1215}>
@@ -3459,35 +3465,72 @@ function MimoCompact() {
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/validation" label="Validation">
-            <h3 className="text-[21px] leading-[28px] text-white">Understanding before evaluating.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">Understanding before evaluating.</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               I introduced the prototype to two autistic children to understand whether they could navigate the experience independently. Their responses, alongside feedback from their parents, helped identify what felt intuitive, emotionally comfortable and worth refining.
             </p>
-            <ScaledBox width={1215}>
-              <MimoValidationShowcase />
-            </ScaledBox>
+            <div className="flex flex-col gap-8 w-full pt-2">
+              <div className="relative border border-[#e3e3e3] w-full">
+                <span className="absolute -top-[11px] left-[18px] bg-white border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">RESULT.LOG</span>
+                <div className="absolute bg-white left-[-5px] size-[8px] top-[-5px] pointer-events-none" />
+                <div className="absolute bg-white right-[-5px] size-[8px] top-[-5px] pointer-events-none" />
+                <div className="absolute bg-white bottom-[-5px] left-[-5px] size-[8px] pointer-events-none" />
+                <div className="absolute bg-white bottom-[-5px] right-[-5px] size-[8px] pointer-events-none" />
+                <div className="bg-[#f2f2f2] w-full overflow-hidden">
+                  <Image className="w-full h-auto object-cover" alt="Participant testing observation photos" src={imgImage101} />
+                </div>
+                <div className="border-t border-[#e3e3e3] p-5 sm:p-6 flex flex-col gap-4">
+                  <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
+                    <strong className="font-['Fustat:Bold'] text-white">What was observed. </strong>
+                    Both children were able to understand the app's purpose and engage with its interactions without step-by-step guidance. Mrudula responded positively to Mimo's expressions and found the overall flow easy to follow, while Avani connected with Mimo as a friendly presence and particularly enjoyed expressing herself through emojis. A separately demonstrated breathing exercise also helped her feel calmer and more at ease.
+                  </p>
+                  <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
+                    Parents saw potential in the experience beyond the child-facing interactions. Daily emotional reports and pattern visualisations stood out as useful ways to understand their child's experiences, while event preparation offered an opportunity to give Mimo more context before stressful situations.
+                  </p>
+                </div>
+              </div>
+              <div className="relative border border-[#e3e3e3] w-full">
+                <span className="absolute -top-[11px] left-[18px] bg-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">REVISION.LOG</span>
+                <div className="absolute bg-white left-[-5px] size-[8px] top-[-5px] pointer-events-none" />
+                <div className="absolute bg-white right-[-5px] size-[8px] top-[-5px] pointer-events-none" />
+                <div className="absolute bg-white bottom-[-5px] left-[-5px] size-[8px] pointer-events-none" />
+                <div className="absolute bg-white bottom-[-5px] right-[-5px] size-[8px] pointer-events-none" />
+                <ScaledBox width={1215}>
+                  <MimoRevisionCarousel />
+                </ScaledBox>
+                <div className="border-t border-[#e3e3e3] p-5 sm:p-6 flex flex-col gap-4">
+                  <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
+                    <strong className="font-['Fustat:Bold'] text-white">What was refined. </strong>
+                    Feedback highlighted an opportunity to adapt the language, making Mimo's conversational tone adaptable to different age groups and communication needs. Younger children benefit from simple, reassuring language that makes Mimo feel like a comforting companion, while older children and teenagers need clearer, more mature language that respects their independence.
+                  </p>
+                  <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
+                    Another opportunity identified through feedback was adding an active listening animation to the voice interaction screen, giving children clearer feedback when Mimo is listening.
+                  </p>
+                </div>
+              </div>
+            </div>
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/working-with-ai" label="Working with AI">
-            <h3 className="text-[21px] leading-[28px] text-white">Shortening the distance between research and prototype.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">Shortening the distance between research and prototype.</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               I used AI to summarise academic papers, question emerging findings and explore ideas during secondary research. It also helped create contextual imagery of Vicky and his family interacting with Mimo, bringing hypothetical usage scenarios to life. These tools supported exploration and communication, while the research and design decisions remained my own.
             </p>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               The value was shortening the distance between an idea and something we could put in front of people.
             </p>
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/whats-next" label="What’s next for Mimo?">
-            <h3 className="text-[21px] leading-[28px] text-white">Validate, expand and scale.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">Validate, expand and scale.</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               The next step would be to work alongside autism specialists, therapists and more families to evaluate Mimo across different communication preferences and support needs. Further development would focus on improving emotional interpretation, refining voice interactions and establishing stronger privacy safeguards around children's conversations and stored memories, ensuring sensitive information remains secure and under appropriate caregiver control.
             </p>
           </MimoCompactSection>
 
           <MimoCompactSection id="mimo/reflection" label="Reflection">
-            <h3 className="text-[21px] leading-[28px] text-white">The hardest part was designing for two perspectives.</h3>
-            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            <h3 className="text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] tracking-[-0.01em] text-white">The hardest part was designing for two perspectives.</h3>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               The biggest decision was recognising that Mimo couldn't simply be a tool for children to express their emotions. Both experiences needed to be considered within the same system. Accessibility is not just about offering different ways to interact—it is also about recognising when interaction itself can become difficult.
             </p>
           </MimoCompactSection>
@@ -3541,7 +3584,7 @@ export default function Mimo({ width }: { width: number }) {
               </div>
             </div>
           </div>
-          <div className="content-stretch flex flex-col gap-[148px] items-center pb-[131.99px] pt-[95px] relative shrink-0 w-[1215px] max-md:gap-[92px]">
+          <div className="content-stretch flex flex-col gap-[176px] items-center pb-[150px] pt-[95px] relative shrink-0 w-[1215px] max-md:gap-[92px]">
             <section className="content-stretch flex flex-col items-start pb-[32px] pt-[70px] relative shrink-0 w-full scroll-mt-8" data-node-id="1:1469">
               <div className="content-stretch flex gap-[48px] items-start relative shrink-0 w-full">
                 <div className="h-[16.8px] relative shrink-0 w-[128px]">

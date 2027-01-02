@@ -1,5 +1,5 @@
 import { useEffect, useState, type ComponentProps, type MouseEvent } from 'react'
-import { Footer, Header, Image as PortfolioImage } from './Portfolio'
+import { Footer, Header, Image as PortfolioImage, Reveal } from './Portfolio'
 import { Carousel, Track, CaptionTrack, SlideArrow, SlideDot, Counter, CaseSectionMenu } from './CaseControls'
 
 const imgComponent4 = '/assets/8238bca6173fd852.svg'
@@ -82,7 +82,7 @@ function CornerHandles() {
 function SectionLabel({ lines }: { lines: string[] }) {
   return (
     <div className="shrink-0 lg:w-[128px]">
-      <div className="font-['Space_Mono:Regular'] text-[12px] tracking-[0.96px] uppercase text-[#dbdbdb] leading-[16.8px]">
+      <div className="font-['Space_Mono:Regular'] text-[11px] lg:text-[12px] tracking-[0.08em] uppercase text-[#dbdbdb] leading-[16px] lg:leading-[17px]">
         {lines.map((line, i) => (
           <p key={i} className="m-0 inline lg:block">{line}{i < lines.length - 1 ? ' ' : ''}</p>
         ))}
@@ -157,10 +157,10 @@ function RocoSlideControls({ count, captions }: { count: number; captions: strin
           ))}
         </div>
         <div className="flex items-center gap-1">
-          <SlideArrow previous className="grid size-9 place-items-center rounded-full border border-[#565656] bg-[#191919]">
+          <SlideArrow previous className="relative grid size-11 place-items-center rounded-full border border-[#565656] bg-[#191919]">
             <Image src={imgPrevArrow} className="size-3.5" alt="" />
           </SlideArrow>
-          <SlideArrow className="grid size-9 place-items-center rounded-full border border-[#565656] bg-[#191919]">
+          <SlideArrow className="relative grid size-11 place-items-center rounded-full border border-[#565656] bg-[#191919]">
             <Image src={imgNextArrow} className="size-3.5" alt="" />
           </SlideArrow>
         </div>
@@ -198,36 +198,36 @@ export default function Roco() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-[72px] md:gap-[108px] xl:gap-[148px] items-center pb-[80px] md:pb-[132px] pt-[48px] md:pt-[95px] px-[5%] lg:px-[48px] w-full max-w-[1311px]">
+          <div className="flex flex-col gap-[140px] md:gap-[156px] xl:gap-[176px] items-center pb-[80px] md:pb-[132px] pt-[48px] md:pt-[95px] px-[5%] lg:px-[48px] w-full max-w-[1311px]">
             {/* Overview */}
             <section className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[40px] md:pt-[70px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['Overview']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[16px] items-start">
-                  <p className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <p className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     <span className="font-['Fustat:Medium'] font-medium text-[#f7c8dc]">Roco:</span>
                     {' A WebXR spatial onboarding and cybersickness relief experience designed for first-time and motion-sensitive VR users.'}
                   </p>
-                  <div className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <div className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     <p className="mb-0">Many first-time VR users feel overwhelmed or motion sick within minutes of putting on a headset, before they ever learn how to look, point, grab, or move comfortably.</p>
                     <p>Roco eases beginners into virtual reality through short calibration tasks, gentle 3-level mini-games, and an instant gesture-triggered Safe Zone.</p>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-[48px] gap-y-[24px] md:gap-y-[32px] pt-[16px] md:pt-[20px] w-full">
                     <div>
                       <p className="font-['Fustat:Regular'] text-[15px] md:text-[16px] leading-[19.2px] text-[#dbdbdb] mb-2">Role</p>
-                      <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-white">UX Researcher &amp; Spatial UX/UI Designer</p>
+                      <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-white">UX Researcher &amp; Spatial UX/UI Designer</p>
                     </div>
                     <div>
                       <p className="font-['Fustat:Regular'] text-[15px] md:text-[16px] leading-[19.2px] text-[#dbdbdb] mb-2">Project Type</p>
-                      <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-white">Individual Project</p>
+                      <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-white">Individual Project</p>
                     </div>
                     <div>
                       <p className="font-['Fustat:Regular'] text-[15px] md:text-[16px] leading-[19.2px] text-[#dbdbdb] mb-2">Domain</p>
-                      <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-white">Spatial UX, WebXR, Cybersickness Relief</p>
+                      <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-white">Spatial UX, WebXR, Cybersickness Relief</p>
                     </div>
                     <div>
                       <p className="font-['Fustat:Regular'] text-[15px] md:text-[16px] leading-[19.2px] text-[#dbdbdb] mb-2">Timeline</p>
-                      <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-white">2026</p>
+                      <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-white">2026</p>
                     </div>
                   </div>
                 </div>
@@ -241,7 +241,7 @@ export default function Roco() {
                   <span className="font-['Space_Mono:Regular'] text-[#0a0a0a] text-[11px] tracking-[0.66px]">CONTEXT.TXT</span>
                 </div>
                 <CornerHandles />
-                <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                   VR isn’t always easy to step into, especially when your eyes and inner ear disagree.
                 </p>
                 <p className="font-['Fustat:Regular'] text-[16px] md:text-[18px] leading-[23px] md:leading-[24.4px] text-white">
@@ -252,7 +252,7 @@ export default function Roco() {
                 </p>
               </div>
 
-              <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb] pt-[8px] md:pt-[20px]">
+              <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb] pt-[8px] md:pt-[20px]">
                 The result was Roco, a progressive WebXR onboarding concept built for room-scale spaces—seated or standing, with controllers or bare hands. By combining short calibration tasks with playful mini-games and a single-gesture Safe Zone, Roco turns intimidating first steps into calm, transferable VR skills.
               </p>
 
@@ -262,14 +262,14 @@ export default function Roco() {
             </section>
 
             {/* Where I Began */}
-            <section id="roco/where-i-began" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/where-i-began" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['Where I', 'Began']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[20px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     What research says about VR, motion sickness, and vestibular rehab.
                   </h2>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     Before designing any screens, I looked into vestibular rehabilitation and cybersickness literature. Across studies from <em>Frontiers in VR</em>, <em>NeuroRehab VR</em>, <em>Research in Vestibular Science</em>, and the Vestibular Disorders Association, one pattern stood out: motion sickness is not inevitable. Gentle starts, repeated short exposure, and playful mechanics help people adapt—whereas sterile drills cause people to quit early.
                   </p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px] md:gap-[20px] pt-[12px]">
@@ -292,14 +292,14 @@ export default function Roco() {
                   </div>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
 
             {/* The Challenge */}
-            <section id="roco/challenge" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/challenge" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['The', 'Challenge']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[24px] md:gap-[28px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     When immersion outpaces comfort.
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px] md:gap-[20px]">
@@ -330,14 +330,14 @@ export default function Roco() {
                   </div>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
 
             {/* Problem Statement */}
-            <section id="roco/problem" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/problem" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['Problem', 'Statement']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[20px] md:gap-[24px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     How might we help first-time VR users build comfort and spatial confidence without triggering cybersickness?
                   </h2>
                   <p className="font-['Fustat:Regular'] text-[15px] md:text-[16px] leading-[24px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
@@ -357,20 +357,20 @@ export default function Roco() {
                   </p>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
 
             {/* What I Found (The Insight) */}
-            <section id="roco/insight" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/insight" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['what i found', '(The Insight)']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[16px] md:gap-[19px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     Comfort unfolds across pacing, placement, and agency—not just lowering frame rate.
                   </h2>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     In VR, discomfort rarely comes from a single moment. It builds quietly when panels sit too close, when users twist their necks repeatedly, or when they reach overhead to hit a button.
                   </p>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     Mapping ergonomic constraints alongside beginner flows led to{' '}
                     <strong className="font-['Fustat:Bold'] font-bold text-white">
                       strict spatial placement rules: 1.8m viewing distance, a 35° curved arc, eye-level height, and yaw-only rotation.
@@ -436,14 +436,14 @@ export default function Roco() {
                   </div>
                 ))}
               </div>
-            </section>
+            </section></Reveal>
 
             {/* The Design Direction */}
-            <section id="roco/direction" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/direction" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['THE DESIGN', 'DIRECTION']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[24px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     Three principles shaped every interaction in Roco.
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px] md:gap-[20px] pt-2">
@@ -474,17 +474,17 @@ export default function Roco() {
                   </div>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
 
             {/* The Solution */}
-            <section id="roco/solution" className="flex flex-col gap-[40px] md:gap-[48px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/solution" className="flex flex-col gap-[40px] md:gap-[48px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['THE', 'SOLUTION']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[16px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     A progressive 6-step onboarding flow, three calm worlds, and instant sensory feedback.
                   </h2>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     Roco welcomes beginners with three natural ways to select—Point &amp; Trigger, Point &amp; Poke, and Pinch &amp; Select—so users use whichever feels intuitive. Glowing pink orbs, basketball hoops, and blue teleport rings sit right at eye height before opening up into three 3-level therapy games and a Breathing Bubble Safe Zone.
                   </p>
                 </div>
@@ -562,22 +562,26 @@ export default function Roco() {
                   </div>
                 ))}
               </div>
-            </section>
+            </section></Reveal>
 
             {/* Validation */}
-            <section id="roco/validation" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/validation" className="flex flex-col gap-[32px] items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['Validation']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[19px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     Testing early WebXR builds with VR beginners.
                   </h2>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     Early prototype testing inside the live WebXR apartment confirmed that curved, eye-level panels and glow-coded targets let beginners complete all three calibration tasks without verbal coaching. It also uncovered a critical safety flaw: asking users to click both thumbsticks or cross their arms in an X to trigger the Safe Zone could accidentally nudge the player forward—worsening the exact nausea they were trying to escape. Switching the trigger to bringing both hands together made recovery effortless with controllers or bare hands.
                   </p>
                 </div>
               </div>
-              <div className="w-full">
+              <Reveal className="w-full">
+                <div className="relative border border-[#e3e3e3] pt-4">
+                  <span className="absolute -top-[11px] left-[18px] bg-white border border-[#f7c8dc] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">RESULT.LOG</span>
+                  <CornerHandles />
+                  <div className="px-4 pb-4">
                 <Carousel count={2}>
                   <div className="w-full overflow-hidden rounded-[8px] border border-[#2e2e2e] bg-[#191919]">
                     <Track fluid className="aspect-[2058/1089]">
@@ -593,59 +597,66 @@ export default function Roco() {
                     ]}
                   />
                 </Carousel>
-              </div>
-            </section>
+                  </div>
+                  <div className="border-t border-[#e3e3e3] p-6">
+                    <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
+                      <strong className="font-['Fustat:Bold'] text-white">What was observed.</strong> Beginners completed all three calibration tasks without verbal coaching, and switching the Safe Zone trigger to bringing both hands together eliminated accidental thumbstick forward nudges.
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            </section></Reveal>
 
             {/* Working with AI */}
-            <section id="roco/working-with-ai" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/working-with-ai" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['Working', 'with AI']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[19px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     Shortening the distance between spatial concept and headset prototype.
                   </h2>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     I built the playable WebXR prototype with Antigravity, used Claude to refine spatial copy and deck structure, and designed the glassmorphic room panels and layout systems in Figma. These tools helped turn ergonomics research into something people could actually put on and test inside a headset—while the research, comfort thresholds, and interaction decisions remained my own.
                   </p>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     The real value was testing real comfort in a live headset instead of guessing on flat slides.
                   </p>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
 
             {/* What's Next */}
-            <section id="roco/whats-next" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/whats-next" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['what’s next', 'for roco?']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[19px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     Validate, expand and scale.
                   </h2>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     The next step is evaluating Roco across larger cohorts of motion-sensitive and first-time VR users over multi-week sessions—tracking Simulator Sickness Questionnaire (SSQ) scores from Dojo through Broom Flying. Further iterations would refine bare-hand pinch precision, expand adaptive comfort presets, and explore guided vestibular rehab routines alongside clinicians.
                   </p>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
 
             {/* Reflection */}
-            <section id="roco/reflection" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
+            <Reveal className="w-full"><section id="roco/reflection" className="flex flex-col items-start pb-[24px] md:pb-[32px] pt-[28px] relative w-full scroll-mt-8 border-t border-[#e3e3e3]">
               <div className="flex flex-col gap-4 lg:flex-row lg:gap-[48px] items-start w-full">
                 <SectionLabel lines={['Reflection']} />
                 <div className="min-w-0 flex-1 flex flex-col gap-[19px]">
-                  <h2 className="font-['Fustat:Regular'] text-[21px] md:text-[24px] leading-[28px] md:leading-[31px] tracking-[-0.22px] text-white">
+                  <h2 className="font-['Fustat:Regular'] text-[20px] md:text-[21px] leading-[26px] md:leading-[28px] lg:leading-[26px] tracking-[-0.01em] text-white">
                     The hardest part was designing for comfort before spectacle.
                   </h2>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     It is tempting in VR to fill every direction with motion and wow-factor. Designing Roco forced me to strip away anything that competed with a beginner’s balance—limiting panels to a 35° arc, locking rotation to yaw only, and replacing clever controller chords with a human gesture as simple as bringing your hands together.
                   </p>
-                  <p className="font-['Fustat:Regular'] text-[16px] md:text-[17px] leading-[25.6px] md:leading-[26px] tracking-[0.16px] text-[#dbdbdb]">
+                  <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] lg:text-[16px] leading-[22px] md:leading-[20px] lg:leading-[22px] tracking-[0.01em] text-[#dbdbdb]">
                     That lesson carries directly beyond XR: good onboarding doesn’t ask people to brave discomfort to belong—it meets their body and confidence right where they are.
                   </p>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
           </div>
 
           {/* Prev / Next Project Footer Nav */}

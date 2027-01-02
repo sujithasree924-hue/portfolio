@@ -1,4 +1,37 @@
-import { useEffect, useRef, useState, type ComponentProps, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from 'react'
+
+export function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <div
+      ref={ref}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`reveal-on-scroll ${visible ? 'reveal-visible' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  )
+}
 import Pinball from './Pinball'
 
 export const asset = (file: string) => `/assets/${file}`
@@ -100,7 +133,7 @@ export function Header({ caseStudy = false, hideDivider = false, aboutPage = fal
     <header className="mx-[2.95%] pt-[41px] pb-[31px] leading-[1.2] tracking-[-0.02em]">
       <div className="mb-[19px] flex w-full max-w-[1513px] flex-col gap-4 sm:flex-row sm:justify-between">
         <div className="flex min-w-[136px] shrink-0 flex-col items-start gap-[14px]">
-          <a href="/" className={`text-[24px] italic ${aboutPage ? "font-['Libre_Caslon_Condensed:Italic']" : "font-['Libre_Caslon_Text']"}`}>SujithaAchanta</a>
+          <a href="/" className="font-['Libre_Caslon_Text',serif] text-[24px] italic">SujithaAchanta</a>
           <div className="flex flex-wrap items-center gap-x-[10px] gap-y-1 whitespace-nowrap font-['Space_Mono:Regular'] text-[16px] uppercase tabular-nums">
             <span>{place}</span>
             <span>{time}</span>

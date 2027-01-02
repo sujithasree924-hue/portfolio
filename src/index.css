@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;1,400&display=swap');
 @import 'tailwindcss';
 @source './';
 
@@ -35,6 +35,18 @@
   0%   { opacity: 0; transform: translate(-50%, -30%) scale(0.8); }
   20%  { opacity: 1; transform: translate(-50%, -65%) scale(1.08); }
   100% { opacity: 0; transform: translate(-50%, -185%) scale(0.95); }
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 750ms cubic-bezier(0.22, 1, 0.36, 1), transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @layer base {

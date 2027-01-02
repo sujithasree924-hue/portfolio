@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Footer, Header, Image, asset, useViewport } from './Portfolio'
+import { Footer, Header, Image, Reveal, asset, useViewport } from './Portfolio'
 import About from './About'
 
 const CaseStudy = lazy(() => import('./Mimo'))
@@ -182,6 +182,7 @@ function Home() {
             {!shown.length && <p className="font-['Fustat:Regular'] text-[16px] text-[#dbdbdb]" role="status">No projects in this category yet.</p>}
           </div>
         </section>
+        <Reveal>
         <section aria-label="Playground" className="mx-[2.95%] mt-[55px]">
           <Image src={asset('464dc2fccd153449.svg')} className="block w-full" />
           <p className="mt-[79px] max-w-[514px] font-['Fustat:Regular'] text-[21px]"><strong className="font-['Fustat:Medium'] font-medium text-[#dbdbdb]">Playground:</strong> A collection of experiments and explorations. Some come from old habits, some from things I’ve always loved, and some from occasional “what if?”</p>
@@ -198,6 +199,7 @@ function Home() {
             ))}
           </div>
         </section>
+        </Reveal>
       </main>
       <Footer />
     </>

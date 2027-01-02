@@ -4,7 +4,7 @@ import { Image } from './Portfolio'
 type CarouselState = { index: number; count: number; zoom: number; reset: number; move: (to: number) => void; magnify: (to: number) => void }
 const CarouselContext = createContext<CarouselState>(null!)
 const useCarousel = () => useContext(CarouselContext)
-const hit = "after:absolute after:inset-[-3px] after:content-['']"
+const hit = "after:absolute after:inset-[-4px] after:content-['']"
 
 export function useReducedMotion() {
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -125,12 +125,12 @@ export function SlideArrow({ className, previous = false, children }: { classNam
 export function SinglePrevious({ icon }: { icon: string }) {
   const { index } = useCarousel()
   if (!index) return null
-  return <SlideArrow className="-translate-y-1/2 absolute left-[21px] top-1/2 grid h-[38px] w-[37px] place-items-center rounded-[24px] bg-[#0000003d]" previous><Image src={icon} /></SlideArrow>
+  return <SlideArrow className="-translate-y-1/2 absolute left-[21px] top-1/2 grid size-11 place-items-center rounded-[24px] bg-[#0000003d]" previous><Image src={icon} /></SlideArrow>
 }
 
 export function SlideDot({ number, className, dotClassName = 'bg-[#00000094]' }: { number: number; className: string; dotClassName?: string }) {
   const { index, move } = useCarousel()
-  return <button type="button" className={`${className} cursor-pointer`} aria-label={`Go to slide ${number + 1}`} aria-pressed={index === number} onClick={() => move(number)}>
+  return <button type="button" className={`${className} relative min-w-[28px] min-h-[44px] cursor-pointer`} aria-label={`Go to slide ${number + 1}`} aria-pressed={index === number} onClick={() => move(number)}>
     <span className={`size-2 rounded-full ${dotClassName} ${index === number ? '' : 'opacity-25'}`} />
   </button>
 }
