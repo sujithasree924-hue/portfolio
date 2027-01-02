@@ -176,3 +176,124 @@ function PanArtwork({ zoom, children }: { zoom: number; children: ReactNode }) {
       style={{ transform: zoom === 1 ? undefined : `translate(${x}px, ${y}px) scale(${zoom})` }}>{children}</div>
   </div>
 }
+
+
+export function ScaledBox({ width, children, className = '' }: { width: number; children: ReactNode; className?: string }) {
+  const boxRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+  useEffect(() => {
+    const el = boxRef.current
+    if (!el) return
+    const update = () => setScale(Math.min(1, el.clientWidth / width))
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [width])
+  return (
+    <div ref={boxRef} className={`w-full min-w-0 overflow-hidden ${className}`}>
+      <div style={{ width, zoom: scale }}>{children}</div>
+    </div>
+  )
+}
+
+export function CaseSectionMenu({
+  prefix,
+  sections,
+  accentClass = 'text-[#92f9c8]',
+}: {
+  prefix: string
+  sections: ReadonlyArray<ReadonlyArray<string>>
+  accentClass?: string
+}) {
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(0)
+  const wrapRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const sync = () => {
+      const y = window.scrollY + window.innerHeight * 0.35
+      let current = 0
+      sections.forEach(([id], i) => {
+        const element = document.getElementById(`${prefix}/${id}`)
+        if (element && element.getBoundingClientRect().top + window.scrollY <= y) current = i
+      })
+      setActive(current)
+    }
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    return () => {
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+    }
+  }, [prefix, sections])
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: globalThis.PointerEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  const currentLabel = sections[active]?.[1] ?? sections[0]?.[1] ?? 'Sections'
+
+  return (
+    <div ref={wrapRef} className="fixed right-4 bottom-5 z-40 lg:hidden">
+      {open && (
+        <div
+          role="menu"
+          aria-label="Case study sections"
+          className="absolute right-0 bottom-full mb-2.5 w-[240px] max-h-[62vh] overflow-y-auto rounded-2xl border border-[#565656] bg-[#161616]/95 p-2 shadow-[0_14px_36px_rgba(0,0,0,0.65)] backdrop-blur-md"
+        >
+          {sections.map(([id, label], i) => {
+            const isCurrent = i === active
+            return (
+              <a
+                key={id}
+                role="menuitem"
+                href={`#${prefix}/${id}`}
+                onClick={event => {
+                  const target = document.getElementById(`${prefix}/${id}`)
+                  if (target) {
+                    event.preventDefault()
+                    history.pushState(null, '', `#${prefix}/${id}`)
+                    target.scrollIntoView({
+                      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                      block: 'start',
+                    })
+                  }
+                  setOpen(false)
+                }}
+                className={`flex min-h-10 items-center justify-between rounded-xl px-3 py-2 font-['Space_Mono:Regular'] text-[11px] tracking-[0.8px] uppercase transition-colors ${isCurrent ? `bg-white/10 ${accentClass}` : 'text-[#dbdbdb] hover:bg-white/5 hover:text-white'}`}
+              >
+                <span className="truncate">{label}</span>
+                {isCurrent && <span aria-hidden="true" className="ml-2 text-[10px]">●</span>}
+              </a>
+            )
+          })}
+        </div>
+      )}
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        aria-label="Jump to case study section"
+        onClick={() => setOpen(v => !v)}
+        className="flex min-h-11 items-center gap-2.5 rounded-full border border-[#565656] bg-[#161616]/92 px-4 py-2.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.9px] text-white uppercase shadow-[0_8px_24px_rgba(0,0,0,0.5)] backdrop-blur-md transition-transform active:scale-95"
+      >
+        <span className={`max-w-[165px] truncate ${accentClass}`}>{currentLabel}</span>
+        <span aria-hidden="true" className="text-[10px] text-[#dbdbdb]">{open ? '▼' : '▲'}</span>
+      </button>
+    </div>
+  )
+}

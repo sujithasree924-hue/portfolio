@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentProps, type MouseEvent } from 'react'
 import { Footer, Header, Image as PortfolioImage } from './Portfolio'
-import { Carousel, Track, CaptionTrack, SlideArrow, SinglePrevious, SlideDot, Counter, ZoomButton, ZoomValue, ZoomArtwork } from './CaseControls'
+import { Carousel, Track, CaptionTrack, SlideArrow, SinglePrevious, SlideDot, Counter, ZoomButton, ZoomValue, ZoomArtwork, CaseSectionMenu, ScaledBox } from './CaseControls'
 import { FailureMotionRow, LayerVideo, MainVisualLoop } from './MimoMedia'
 
 const imgIcon = "/assets/dca6af0df092fabf.svg";
@@ -250,9 +250,209 @@ function CaseStudySidebar() {
   )
 }
 
+
+function MimoCompactSection({
+  id,
+  label,
+  children,
+}: {
+  id?: string
+  label: string
+  children: React.ReactNode
+}) {
+  return (
+    <section id={id} className="flex flex-col gap-4 border-t border-[#e3e3e3] pt-7 pb-6 scroll-mt-8 w-full">
+      <h2 className="font-['Space_Mono:Regular'] text-[12px] tracking-[0.96px] uppercase text-[#dbdbdb]">{label}</h2>
+      <div className="flex flex-col gap-4 min-w-0">{children}</div>
+    </section>
+  )
+}
+
+function MimoCompact() {
+  return (
+    <div className="overflow-x-clip">
+      <Header caseStudy hideDivider />
+      <CaseSectionMenu prefix="mimo" sections={sections} accentClass="text-[#92f9c8]" />
+      <main className="mx-auto flex w-full flex-col">
+        <div id="mimo/overview" className="w-full overflow-hidden bg-[#191919]">
+          <div className="aspect-[16/10] max-h-[540px] w-full relative">
+            <Image className="absolute inset-0 size-full object-cover" src={imgImage1} alt="Mimo case study cover" />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-12 px-[5%] pt-10 pb-16">
+          <MimoCompactSection label="Overview">
+            <p className="font-['Fustat:Regular'] text-[21px] leading-[28px] tracking-[-0.2px] text-white">
+              <span className="font-['Fustat:Medium'] font-medium text-[#92f9c8]">Mimo:</span>{' '}
+              A conversational companion bridging the communication gap between autistic children and their caregivers.
+            </p>
+            <p className="font-['Fustat:Regular'] text-[16px] leading-[25px] text-[#dbdbdb]">
+              Many autistic children find it difficult to express what they’re feeling in the moment, especially during breakdowns or strong emotions. Mimo helps children communicate their needs and gives caregivers more context to understand and respond.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Role</p><p className="text-[16px] text-white">UX Researcher &amp; UX/UI Designer</p></div>
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Project Type</p><p className="text-[16px] text-white">Individual Project</p></div>
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Domain</p><p className="text-[16px] text-white">Inclusive Design, Autism, Emotional Support</p></div>
+              <div><p className="text-[14px] text-[#dbdbdb] mb-1">Timeline</p><p className="text-[16px] text-white">January - March 2026</p></div>
+            </div>
+          </MimoCompactSection>
+
+          <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-7 flex flex-col gap-3">
+            <span className="absolute -top-[11px] left-4 bg-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">CONTEXT.TXT</span>
+            <p className="text-[15px] leading-[22px] text-[#dbdbdb]">Communication isn't always easy to access, especially during moments of emotional overwhelm.</p>
+            <p className="text-[17px] leading-[25px] text-white">For autistic children, sensory overload, unfamiliar environments and unexpected changes can make it difficult to express distress or communicate their needs. Parents, in turn, may struggle to understand what their child is experiencing or how to respond.</p>
+            <p className="text-[17px] leading-[25px] text-white">Mimo explores how a digital companion could help bridge this gap through guided emotional expression and connected caregiver support.</p>
+          </div>
+
+          <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+            The result was Mimo, a two-sided conversational companion concept designed to support autistic children during emotionally overwhelming moments. It explores a child-facing experience for expressing emotions and accessing guided support, alongside a parent-facing experience that helps caregivers understand their child's needs and respond with greater context.
+          </p>
+
+          <ScaledBox width={1215}>
+            <div className="w-[1215px]">
+              <MainVisualLoop />
+            </div>
+          </ScaledBox>
+
+          <MimoCompactSection id="mimo/where-i-began" label="Where I Began">
+            <h3 className="text-[21px] leading-[28px] text-white">Exploring communication during emotional overwhelm.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              To understand how autistic children experience distress and why communication breaks down in those moments, I reviewed clinical observations, lived-experience accounts, and existing caregiver tools.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div className="overflow-hidden rounded-lg border border-[#2e2e2e] bg-[#191919]">
+                <Image src={imgImageSs1} alt="Mimo early research exploration" className="w-full h-auto" />
+              </div>
+              <div className="overflow-hidden rounded-lg border border-[#2e2e2e] bg-[#191919]">
+                <Image src={imgImageSs2} alt="Mimo secondary research insights" className="w-full h-auto" />
+              </div>
+            </div>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/challenge" label="The Challenge">
+            <h3 className="text-[21px] leading-[28px] text-white">When communication breaks down.</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
+                <span className="absolute -top-[11px] left-4 bg-[#121212] border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-[#92f9c8]">THE CHILD</span>
+                <p className="text-[18px] leading-[25px] text-white mb-2">Communication becomes less accessible as emotional distress increases.</p>
+                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Children may understand what is happening internally but find it difficult to express it verbally. Repeated questioning can add pressure when communication is already breaking down.</p>
+              </div>
+              <div className="relative border-2 border-dashed border-[#e3e3e3] p-5 sm:p-6">
+                <span className="absolute -top-[11px] left-4 bg-[#277f55] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] text-white">THE PARENT</span>
+                <p className="text-[18px] leading-[25px] text-white mb-2">Caregivers are left relying on trial and error.</p>
+                <p className="text-[16px] leading-[24px] text-[#dbdbdb]">Parents often struggle to identify triggers, recognise recurring patterns, and know which strategies might help. Support that exists in structured settings doesn't always translate easily into unpredictable everyday situations.</p>
+              </div>
+            </div>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/problem" label="Problem Statement">
+            <h3 className="text-[21px] leading-[28px] text-white">How might we support communication when a child cannot easily express what they need?</h3>
+            <p className="text-[16px] leading-[26px] text-[#dbdbdb]">
+              Parents lack clear, usable support <strong className="font-['Fustat:Bold'] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</strong> This commonly occurs <strong className="font-['Fustat:Bold'] text-white">during stressful or unpredictable everyday situations</strong> such as travel, crowded environments, changes in routine, or emotional overwhelm. As communication begins to break down, <strong className="font-['Fustat:Bold'] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</strong> Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/insight" label="What I Found (The Insight)">
+            <h3 className="text-[21px] leading-[28px] text-white">Distress unfolds across an interaction, not just at the point of breakdown.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              A child's communication, a parent's response, and their emotional states influence one another as a difficult situation develops. What begins as uncertainty can progress into communication difficulties, attempts to intervene, and eventually withdrawal.
+            </p>
+            <p className="text-[16px] leading-[25px] text-white font-['Fustat:Bold']">
+              This revealed that support needs to extend beyond the moment communication breaks down.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/direction" label="The Design Direction">
+            <h3 className="text-[21px] leading-[28px] text-white">From possible interventions to a connected companion.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The research pointed to a need for support that could make communication feel less demanding for children while helping parents understand what was happening. I explored different ways technology could support this interaction, from physical companions and sensory devices to guided communication tools.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+              {howMightWeNotes.map((col, idx) => (
+                <div key={idx} className="flex flex-col gap-2">
+                  {col.notes.map((note, nIdx) => (
+                    <div key={nIdx} className={`${col.color} text-[#121212] p-4 rounded`}>
+                      <p className="font-['Fustat:Medium'] text-[14px] leading-[20px]">{note}</p>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/solution" label="The Solution">
+            <h3 className="text-[26px] leading-[32px] text-white">Introducing <span className="text-[#92f9c8]">Mimo</span></h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              Mimo is a <span className="text-[#92f9c8]">conversational support companion</span> designed to help autistic children <span className="text-[#92f9c8]">express distress</span> and caregivers better <span className="text-[#92f9c8]">understand their needs</span>. By combining safe expression, predictable interactions and shared understanding, it brings <span className="text-[#92f9c8]">emotional support</span> and <span className="text-[#92f9c8]">guided communication</span> into one accessible system.
+            </p>
+            <div className="w-full overflow-hidden rounded-lg">
+              <Image src={imgImage80} alt="Mimo child and caregiver experience overview" className="w-full h-auto" />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+              <ScaledBox width={580}>
+                <LayerVideo layer={3} title="Child Interaction Flow" className="w-[579.5px]" />
+              </ScaledBox>
+              <ScaledBox width={580}>
+                <LayerVideo layer={4} title="Multiple Ways to Express" className="w-[575.5px]" />
+              </ScaledBox>
+            </div>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/validation" label="Validation">
+            <h3 className="text-[21px] leading-[28px] text-white">Understanding before evaluating.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              I introduced the prototype to two autistic children to understand whether they could navigate the experience independently. Their responses, alongside feedback from their parents, helped identify what felt intuitive, emotionally comfortable and worth refining.
+            </p>
+            <div className="w-full overflow-hidden rounded-lg">
+              <Image src={imgImage101} alt="Mimo prototype testing with children" className="w-full h-auto" />
+            </div>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              Both children were able to understand the app's purpose and engage with its interactions without step-by-step guidance. Parents saw potential in daily emotional reports, pattern visualisations, and event preparation before stressful situations.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/working-with-ai" label="Working with AI">
+            <h3 className="text-[21px] leading-[28px] text-white">Shortening the distance between research and prototype.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              I used AI to summarise academic papers, question emerging findings and explore ideas during secondary research, and to create contextual imagery of Vicky and his family interacting with Mimo. These tools supported exploration and communication, while the research and design decisions remained my own.
+            </p>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The value was shortening the distance between an idea and something we could put in front of people.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/whats-next" label="What’s next for Mimo?">
+            <h3 className="text-[21px] leading-[28px] text-white">Validate, expand and scale.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The next step would be to work alongside autism specialists, therapists and more families to evaluate Mimo across different communication preferences and support needs—improving emotional interpretation, refining voice interactions, and establishing stronger privacy safeguards under caregiver control.
+            </p>
+          </MimoCompactSection>
+
+          <MimoCompactSection id="mimo/reflection" label="Reflection">
+            <h3 className="text-[21px] leading-[28px] text-white">The hardest part was designing for two perspectives.</h3>
+            <p className="text-[16px] leading-[25px] text-[#dbdbdb]">
+              The biggest decision was recognising that Mimo couldn't simply be a tool for children to express their emotions. Both the child's emotional safety and the parent's need for context had to live inside the same system. Accessibility is not just offering different ways to interact—it is recognising when interaction itself becomes difficult.
+            </p>
+          </MimoCompactSection>
+
+          <div className="flex items-center justify-between border-t border-[#e3e3e3] pt-7">
+            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="/#project-1">
+              <Image className="size-3.5" alt="" src={imgComponent4} />
+              <span>Previously: Roco</span>
+            </a>
+            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="#roco">
+              <span>Next: Roco</span>
+              <Image className="size-3.5" alt="" src={imgComponent5} />
+            </a>
+          </div>
+        </div>
+      </main>
+      <Footer caseStudy />
+    </div>
+  )
+}
+
 export default function Mimo({ width }: { width: number }) {
-  const mobile = width < 768
-  const scale = Math.min(1, width / (mobile ? 1458 : 1728))
   useEffect(() => {
     let frame = 0
     function syncLocation() {
@@ -266,12 +466,14 @@ export default function Mimo({ width }: { width: number }) {
       window.removeEventListener('hashchange', syncLocation)
     }
   }, [])
+  if (width < 1024) return <MimoCompact />
+  const scale = Math.min(1, width / 1728)
   return (
     <div className="overflow-x-clip">
-      <div style={mobile ? undefined : { width: 1728, zoom: scale }}><Header caseStudy hideDivider /></div>
-      {mobile && <nav aria-label="Case study sections" className="mx-[2.95%] mb-4 flex flex-wrap gap-x-4 font-['Space_Mono:Regular'] text-[12px] uppercase text-[#dbdbdb]">{sections.map(([id, label]) => <a className="inline-flex min-h-11 items-center" key={id} href={`#mimo/${id}`} onClick={followCaseSection}>{label}</a>)}</nav>}
-      <div className="mx-auto" style={{ width: (mobile ? 1458 : 1728) * scale }}>
-        <div style={{ zoom: scale, width: mobile ? 1458 : 1728 }}>
+      <div style={{ width: 1728, zoom: scale }}><Header caseStudy hideDivider /></div>
+      
+      <div className="mx-auto" style={{ width: 1728 * scale }}>
+        <div style={{ zoom: scale, width: 1728 }}>
 <main className="relative flex w-[1728px] items-start isolate pl-[30px] max-md:w-[1458px] max-md:pl-0">
         <CaseStudySidebar />
         <div className="border-[#565656] border-l border-solid content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-[1458px] z-[1]">
@@ -3918,7 +4120,7 @@ export default function Mimo({ width }: { width: number }) {
       </main>
         </div>
       </div>
-      <div style={mobile ? undefined : { width: 1728, zoom: scale }}><Footer caseStudy /></div>
+      <div style={{ width: 1728, zoom: scale }}><Footer caseStudy /></div>
     </div>
   )
 }
