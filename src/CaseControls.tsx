@@ -80,8 +80,15 @@ export function Carousel({ count = 1, children }: { count?: number; children: Re
   ) : children}</CarouselContext.Provider>
 }
 
-export function Track({ className, children }: { className: string; children: ReactNode }) {
+export function Track({ className, fluid = false, children }: { className: string; fluid?: boolean; children: ReactNode }) {
   const { index, zoom, reset } = useCarousel()
+  if (fluid) {
+    return <div className={`${className} flex transition-transform duration-300`} style={{ transform: `translateX(-${index * 100}%)` }}>
+      {Children.map(children, (child, i) => <div className="relative h-full w-full shrink-0" inert={i !== index} aria-hidden={i !== index}>
+        <PanArtwork key={reset} zoom={i === index ? zoom : 1}>{child}</PanArtwork>
+      </div>)}
+    </div>
+  }
   return <div className={`${className} transition-transform duration-300`} style={{ transform: `translateX(${-1215 * index}px)` }}>
     {Children.map(children, (child, i) => <div className="relative h-full w-[1215px] shrink-0" inert={i !== index} aria-hidden={i !== index}>
       <PanArtwork key={reset} zoom={i === index ? zoom : 1}>{child}</PanArtwork>
@@ -89,8 +96,15 @@ export function Track({ className, children }: { className: string; children: Re
   </div>
 }
 
-export function CaptionTrack({ className, children }: { className: string; children: ReactNode }) {
+export function CaptionTrack({ className, fluid = false, children }: { className: string; fluid?: boolean; children: ReactNode }) {
   const { index } = useCarousel()
+  if (fluid) {
+    return <div className={className}>
+      <div className="flex w-full transition-transform duration-300" style={{ transform: `translateX(-${index * 100}%)` }}>
+        {Children.map(children, (child, i) => <div className="w-full shrink-0" inert={i !== index} aria-hidden={i !== index}>{child}</div>)}
+      </div>
+    </div>
+  }
   return <div className={className}>
     <div className="relative h-full transition-transform duration-300" style={{ transform: `translateX(${-1215 * index}px)` }}>
       {Children.map(children, (child, i) => <div inert={i !== index} aria-hidden={i !== index}>{child}</div>)}
@@ -114,10 +128,10 @@ export function SinglePrevious({ icon }: { icon: string }) {
   return <SlideArrow className="-translate-y-1/2 absolute left-[21px] top-1/2 grid h-[38px] w-[37px] place-items-center rounded-[24px] bg-[#0000003d]" previous><Image src={icon} /></SlideArrow>
 }
 
-export function SlideDot({ number, className }: { number: number; className: string }) {
+export function SlideDot({ number, className, dotClassName = 'bg-[#00000094]' }: { number: number; className: string; dotClassName?: string }) {
   const { index, move } = useCarousel()
   return <button type="button" className={`${className} cursor-pointer`} aria-label={`Go to slide ${number + 1}`} aria-pressed={index === number} onClick={() => move(number)}>
-    <span className={`size-2 rounded-full bg-[#00000094] ${index === number ? '' : 'opacity-20'}`} />
+    <span className={`size-2 rounded-full ${dotClassName} ${index === number ? '' : 'opacity-25'}`} />
   </button>
 }
 

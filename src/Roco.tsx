@@ -141,9 +141,9 @@ function RocoSidebar() {
 
 function RocoSlideControls({ count, captions }: { count: number; captions: string[] }) {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between w-full pt-4 px-1">
-      <div className="min-w-0 flex-1 sm:pr-6">
-        <CaptionTrack className="relative min-h-[24px]">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between w-full pt-4 px-1 pr-12">
+      <div className="min-w-0 flex-1 overflow-hidden sm:pr-6">
+        <CaptionTrack fluid className="relative min-h-[24px] overflow-hidden">
           {captions.map((caption, i) => (
             <p key={i} className="font-['Fustat:Regular'] text-[14px] md:text-[15px] leading-[21px] text-[#dbdbdb]">{caption}</p>
           ))}
@@ -153,7 +153,7 @@ function RocoSlideControls({ count, captions }: { count: number; captions: strin
         <Counter className="font-['Space_Mono:Regular'] text-[12px] text-[#dbdbdb] tracking-[0.8px]" />
         <div className="flex items-center gap-1">
           {Array.from({ length: count }).map((_, i) => (
-            <SlideDot key={i} number={i} className="flex items-center justify-center px-[3px] py-[6px]" />
+            <SlideDot key={i} number={i} dotClassName="bg-white" className="flex items-center justify-center px-[3px] py-[6px]" />
           ))}
         </div>
         <div className="flex items-center gap-1">
@@ -497,7 +497,7 @@ export default function Roco() {
                 </p>
                 <Carousel count={6}>
                   <div className="w-full overflow-hidden rounded-[8px] border border-[#2e2e2e] bg-[#191919]">
-                    <Track className="aspect-[2042/1074]">
+                    <Track fluid className="aspect-[2042/1074]">
                       <Image src={imgRocoLaunch} alt="Welcome to Roco launch panel" className="size-full object-contain" />
                       <Image src={imgRocoTask1} alt="Task 1: Look Around and Pop the Pink Orbs" className="size-full object-contain" />
                       <Image src={imgRocoTask2} alt="Task 2: Pick the Ball and Drop it in the Hoop" className="size-full object-contain" />
@@ -527,7 +527,7 @@ export default function Roco() {
                 </p>
                 <Carousel count={4}>
                   <div className="w-full overflow-hidden rounded-[8px] border border-[#2e2e2e] bg-[#191919]">
-                    <Track className="aspect-[16/9]">
+                    <Track fluid className="aspect-[16/9]">
                       <Image src={imgRocoTest4} alt="Dojo Tatami Courtyard VR fruit-slicing game" className="size-full object-contain" />
                       <Image src={imgRocoTest5} alt="Zen Lantern Garden teleportation stepping stones" className="size-full object-contain" />
                       <Image src={imgRocoTest6} alt="Broom Flying graduated flight level" className="size-full object-contain" />
@@ -580,7 +580,7 @@ export default function Roco() {
               <div className="w-full">
                 <Carousel count={2}>
                   <div className="w-full overflow-hidden rounded-[8px] border border-[#2e2e2e] bg-[#191919]">
-                    <Track className="aspect-[2058/1089]">
+                    <Track fluid className="aspect-[2058/1089]">
                       <Image src={imgRocoTest1} alt="Live WebXR living room test showing floating horizon orbs and controller axes" className="size-full object-contain" />
                       <Image src={imgRocoTest2} alt="In-room calibration suite checklist during live headset testing" className="size-full object-contain" />
                     </Track>

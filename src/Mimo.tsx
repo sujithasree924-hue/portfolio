@@ -3346,7 +3346,7 @@ function MimoCompact() {
       <CaseSectionMenu prefix="mimo" sections={sections} accentClass="text-[#92f9c8]" />
       <main className="mx-auto flex w-full flex-col">
         <div id="mimo/overview" className="w-full overflow-hidden bg-[#191919]">
-          <div className="aspect-[16/10] max-h-[540px] w-full relative">
+          <div className="aspect-[16/9] max-h-[540px] w-full relative">
             <Image className="absolute inset-0 size-full object-cover" src={imgImage1} alt="Mimo case study cover" />
           </div>
         </div>
