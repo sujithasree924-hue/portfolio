@@ -1364,7 +1364,7 @@ function MimoInsightDiagram({ compact = false }: { compact?: boolean }) { return
                     </div>
                   </div>
                   <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-0 pointer-events-none" />
-                  <div className={`absolute bg-[#fe0] content-stretch flex h-[22px] items-center justify-center left-[16px] px-[8px] py-[3px] ${compact ? "top-[4px]" : "top-[-11px]"} w-[297px]`}>
+                  {!compact && <div className="absolute bg-[#fe0] content-stretch flex h-[22px] items-center justify-center left-[16px] px-[8px] py-[3px] top-[-11px] w-[297px]">
                     <div className="h-[14px] relative shrink-0 w-[255px]">
                       <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-center justify-center left-[calc(50%+4px)] top-1/2 w-[291px]">
                         <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#3b53a4] text-[11px] tracking-[0.66px] w-full">
@@ -1373,7 +1373,7 @@ function MimoInsightDiagram({ compact = false }: { compact?: boolean }) { return
                       </div>
                     </div>
                     <div className="absolute border border-[#3b53a4] border-solid h-[22px] left-0 top-0 w-[297px] pointer-events-none" />
-                  </div>
+                  </div>}
                   <div className="absolute bg-white content-stretch flex flex-col items-start left-[-5px] size-[8px] top-[-5px]">
                     <div className="border border-solid border-white flex-[1_0_0] min-h-px relative w-[8px] pointer-events-none" />
                   </div>
@@ -1426,7 +1426,7 @@ function MimoHmwBoard({ compact = false }: { compact?: boolean }) { return (<>
                     </ul>
                   ))}
                 </div>
-              </ZoomArtwork><div className="absolute bottom-[12.11px] content-stretch flex gap-[8px] items-center right-[15.73px]">
+              </ZoomArtwork>{!compact && <div className="absolute bottom-[12.11px] content-stretch flex gap-[8px] items-center right-[15.73px]">
                   <ZoomButton className="content-stretch flex h-[38px] items-center justify-center pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0 bg-[#121212]/80 rounded px-2" kind="reset">
                     <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-white text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
                       <p className="[text-underline-position:from-font] decoration-[1px] decoration-solid leading-[12px] underline">Reset</p>
@@ -1447,8 +1447,8 @@ function MimoHmwBoard({ compact = false }: { compact?: boolean }) { return (<>
                       <p className="leading-[24px]">+</p>
                     </div>
                   </ZoomButton>
-                </div></div></Carousel>
-              <div className="content-stretch flex gap-[20px] items-center justify-center p-[20px] relative shrink-0 w-full">
+                </div>}</div></Carousel>
+{!compact && (              <div className="content-stretch flex gap-[20px] items-center justify-center p-[20px] relative shrink-0 w-full">
                 <div className="content-stretch flex flex-[1_0_0] h-[158px] items-center min-w-[220px] overflow-clip p-[24px] relative">
                   <div className="content-stretch flex flex-[1_0_0] flex-col gap-[10px] items-center justify-center min-h-[56px] min-w-px pb-[4.2px] pt-[3.21px] relative">
                     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
@@ -1507,7 +1507,7 @@ function MimoHmwBoard({ compact = false }: { compact?: boolean }) { return (<>
                   <div className="absolute border-2 border-[#92f9c8] border-dashed inset-[-1px_-0.5px_-1px_-1px] pointer-events-none" />
                 </div>
               </div>
-</>) }
+)}</>) }
 
 function MimoDirectionCarousel({ compact = false }: { compact?: boolean }) { return (<>
               <Carousel count={3}><div className="content-stretch flex flex-col gap-[10px] h-[737.44px] items-end justify-end px-[16px] py-[71px] relative shrink-0 w-[1215px]">
@@ -2138,7 +2138,7 @@ function MimoDirectionCarousel({ compact = false }: { compact?: boolean }) { ret
               </div>
 </>) }
 
-function MimoSolutionShowcase() { return (
+function MimoSolutionShowcase({ compact = false }: { compact?: boolean } = {}) { return (
               <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-[1215px]">
                 <div className="content-stretch flex flex-col gap-[94px] h-[941px] items-center relative shrink-0 w-full">
                   <div className="[word-break:break-word] content-stretch flex flex-col font-['Fustat:Regular'] font-normal gap-[17px] items-center justify-center leading-[0] relative shrink-0 text-center w-full">
@@ -2402,7 +2402,7 @@ function MimoSolutionShowcase() { return (
                   </FailureMotionRow>
                 </div>
                 <div className="h-[12px] relative shrink-0 w-[81px]" />
-                <p className="[word-break:break-word] font-['Fustat:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#dbdbdb] text-[24px] w-[min-content]">
+{!compact && (<>                <p className="[word-break:break-word] font-['Fustat:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#dbdbdb] text-[24px] w-[min-content]">
                   Flows:
                 </p>
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-[1215px]">
@@ -3078,6 +3078,7 @@ function MimoSolutionShowcase() { return (
                     </div>
                   </div>
                 </div>
+</>)}
               </div>
 ) }
 
@@ -3326,6 +3327,107 @@ function MimoValidationShowcase() { return (<>
               </div>
 </>) }
 
+function MimoResearchCompact() {
+  const [tab, setTab] = useState(0)
+  return (
+    <div className="flex flex-col gap-4 w-full">
+      <div className="flex flex-wrap gap-2">
+        {['Secondary Research', 'Primary Research', 'Synthesis'].map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => setTab(i)}
+            className={`min-h-11 px-3.5 py-2 border font-['Space_Mono:Regular'] text-[11px] uppercase tracking-[0.66px] cursor-pointer transition-colors ${tab === i ? 'bg-[#92f9c8] border-[#92f9c8] text-[#0a0a0a]' : 'bg-[#191919] border-[#565656] text-[#dbdbdb]'}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="rounded-[12px] bg-[#f2f2f2] p-5 text-[#0a0a0a] flex flex-col gap-5">
+        {tab === 0 && (
+          <>
+            <div>
+              <h4 className="font-['Fustat:Bold'] text-[17px] leading-[23px] text-[#0a0a0a]">Secondary Research</h4>
+              <p className="font-['Fustat:Regular'] text-[14px] leading-[20px] text-[#333] mt-1">Key findings from autism communication literature and caregiver support accounts.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-3">
+              {[
+                { title: 'Communication Drops Under Stress', body: 'During sensory overload or emotional distress, verbal speech becomes significantly harder to access even when comprehension remains intact.' },
+                { title: 'Questioning Increases Pressure', body: 'Repeated verbal prompts during a meltdown add cognitive demand and can escalate withdrawal.' },
+                { title: 'Parents Lack Real-Time Context', body: 'Caregivers often rely on trial and error because triggers build gradually before becoming visible.' },
+                { title: 'Structured Tools Stay in Therapy', body: 'Strategies learned in clinical settings rarely translate smoothly into unpredictable everyday environments.' },
+              ].map(card => (
+                <div key={card.title} className="rounded-lg bg-white p-4 border border-[#e0e0e0]">
+                  <p className="font-['Fustat:Bold'] text-[14px] text-[#0a0a0a] mb-1">{card.title}</p>
+                  <p className="font-['Fustat:Regular'] text-[14px] leading-[20px] text-[#333]">{card.body}</p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {tab === 1 && (
+          <>
+            <div>
+              <h4 className="font-['Fustat:Bold'] text-[17px] leading-[23px] text-[#0a0a0a]">Primary Research — Quotes from Interview Transcripts</h4>
+            </div>
+            <div className="flex flex-col gap-5">
+              <div className="rounded-lg bg-white p-4 border border-[#e0e0e0] flex flex-col gap-3">
+                <span className="self-start bg-[#cbf730] px-2 py-0.5 font-['Fragment_Mono:Regular'] text-[12px] text-black">[01]</span>
+                <Image className="w-full h-auto rounded" alt="Interview transcript quote 01" src={imgImageSs1} />
+                <p className="text-[14px] leading-[20px] text-black"><span className="text-[#045500] font-semibold">Expressive comfort:</span> Children communicated more openly when they did not feel pressured to speak immediately.</p>
+              </div>
+              <div className="rounded-lg bg-white p-4 border border-[#e0e0e0] flex flex-col gap-3">
+                <span className="self-start bg-[#cbf730] px-2 py-0.5 font-['Fragment_Mono:Regular'] text-[12px] text-black">[02]</span>
+                <Image className="w-full h-auto rounded" alt="Interview transcript quote 02" src={imgImageSs2} />
+                <p className="text-[14px] leading-[20px] text-black"><span className="text-[#045500] font-semibold">More spontaneous verbal participation:</span> Used longer, clearer sentences and communicated more frequently than typically observed.</p>
+              </div>
+            </div>
+          </>
+        )}
+        {tab === 2 && (
+          <>
+            <div>
+              <h4 className="font-['Fustat:Bold'] text-[17px] leading-[23px] text-[#0a0a0a]">Connecting the dots</h4>
+              <p className="font-['Fustat:Regular'] text-[14px] leading-[20px] text-[#333] mt-1">Six recurring patterns emerged across communication, emotional regulation and caregiver support.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-3">
+              {[
+                'Non-verbal & low-demand modes reduce distress during overload.',
+                'Predictable, friendly presence helps children stay grounded.',
+                'Event preparation before routine changes lowers anxiety.',
+                'Parents need pattern summaries rather than raw logs.',
+                'Calming exercises work best when offered immediately.',
+                'Child and caregiver experiences must stay connected.',
+              ].map((note, idx) => (
+                <div key={idx} className="rounded bg-[#fefcf5] p-3.5 border border-[#e8e2c5] text-[14px] leading-[20px] text-[#1e1e1e]">
+                  {note}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      <div className="flex items-center justify-between pt-1">
+        <div className="flex items-center gap-2">
+          <button type="button" aria-label="Previous slide" onClick={() => setTab((tab + 2) % 3)} className="grid size-12 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white cursor-pointer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg>
+          </button>
+          <span className="min-w-[58px] text-center font-['Space_Mono:Regular'] text-[13px] text-white tabular-nums">0{tab + 1} / 03</span>
+          <button type="button" aria-label="Next slide" onClick={() => setTab((tab + 1) % 3)} className="grid size-12 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white cursor-pointer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
+          </button>
+        </div>
+        <div className="flex items-center gap-1">
+          {[0, 1, 2].map(i => (
+            <button key={i} type="button" aria-label={`Go to slide ${i + 1}`} onClick={() => setTab(i)} className="flex min-w-[36px] min-h-[44px] items-center justify-center cursor-pointer">
+              <span className={`size-3 rounded-full bg-white ${tab === i ? 'opacity-100' : 'opacity-45'}`} />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 function MimoProblemCompact() {
   const [expanded, setExpanded] = useState(false)
   return (
@@ -3534,7 +3636,7 @@ function MimoCompact() {
             <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
               I introduced the prototype to two autistic children to understand whether they could navigate the experience independently. Their responses, alongside feedback from their parents, helped identify what felt intuitive, emotionally comfortable and worth refining.
             </p>
-            <div className="flex flex-col gap-8 w-full pt-2">
+            <div className="flex flex-col gap-12 w-full pt-8">
               <div className="relative border border-[#e3e3e3] w-full">
                 <span className="absolute -top-[11px] left-[18px] bg-white border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">RESULT.LOG</span>
                 <div className="absolute bg-white left-[-5px] size-[8px] top-[-5px] pointer-events-none" />

@@ -146,8 +146,8 @@ export function SinglePrevious({ icon }: { icon: string }) {
 
 export function SlideDot({ number, className, dotClassName = 'bg-[#00000094]' }: { number: number; className: string; dotClassName?: string }) {
   const { index, move } = useCarousel()
-  return <button type="button" className={`${className} relative min-w-[32px] min-h-[44px] cursor-pointer`} aria-label={`Go to slide ${number + 1}`} aria-pressed={index === number} onClick={() => move(number)}>
-    <span className={`size-2.5 rounded-full ${dotClassName} ${index === number ? 'opacity-100' : 'opacity-45'}`} />
+  return <button type="button" className={`${className} relative min-w-[36px] min-h-[44px] cursor-pointer`} aria-label={`Go to slide ${number + 1}`} aria-pressed={index === number} onClick={() => move(number)}>
+    <span className={`size-3 rounded-full ${dotClassName} ${index === number ? 'opacity-100' : 'opacity-45'}`} />
   </button>
 }
 
@@ -210,15 +210,15 @@ function PanArtwork({ zoom, children }: { zoom: number; children: ReactNode }) {
 
 export function MobileZoomControls({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center justify-end gap-2 ${className}`}>
-      <ZoomButton kind="reset" className="relative flex min-h-11 items-center justify-center rounded-full border border-[#565656] bg-[#191919] px-4 font-['Space_Mono:Regular'] text-[12px] uppercase tracking-[0.4px] text-white">
+    <div className={`flex flex-wrap items-center justify-end gap-2.5 ${className}`}>
+      <ZoomButton kind="reset" className="relative flex min-h-12 items-center justify-center rounded-full border border-[#565656] bg-[#191919] px-5 font-['Space_Mono:Regular'] text-[12px] uppercase tracking-[0.4px] text-white">
         Reset
       </ZoomButton>
-      <ZoomButton kind="out" className="relative flex size-11 items-center justify-center rounded-full border border-[#565656] bg-[#191919] font-['Fragment_Mono:Regular'] text-[20px] text-white">
+      <ZoomButton kind="out" className="relative flex size-12 items-center justify-center rounded-full border border-[#565656] bg-[#191919] font-['Fragment_Mono:Regular'] text-[22px] text-white">
         -
       </ZoomButton>
-      <ZoomValue className="min-w-[44px] text-center font-['Space_Mono:Regular'] text-[12px] text-white tabular-nums" />
-      <ZoomButton kind="in" className="relative flex size-11 items-center justify-center rounded-full border border-[#565656] bg-[#191919] font-['Fragment_Mono:Regular'] text-[20px] text-white">
+      <ZoomValue className="min-w-[48px] text-center font-['Space_Mono:Regular'] text-[13px] text-white tabular-nums" />
+      <ZoomButton kind="in" className="relative flex size-12 items-center justify-center rounded-full border border-[#565656] bg-[#191919] font-['Fragment_Mono:Regular'] text-[22px] text-white">
         +
       </ZoomButton>
     </div>
@@ -228,15 +228,15 @@ export function MobileZoomControls({ className = '' }: { className?: string }) {
 export function MobileCarouselBar({ showZoom = false, className = '' }: { showZoom?: boolean; className?: string }) {
   const { count } = useCarousel()
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-3 pt-3 ${className}`}>
+    <div className={`flex flex-wrap items-center justify-between gap-4 pt-4 ${className}`}>
       {count > 1 ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <SlideArrow previous className="relative grid size-11 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <SlideArrow previous className="relative grid size-12 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg>
           </SlideArrow>
-          <Counter className="min-w-[52px] text-center font-['Space_Mono:Regular'] text-[12px] text-white tracking-[0.4px] tabular-nums" />
-          <SlideArrow className="relative grid size-11 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
+          <Counter className="min-w-[58px] text-center font-['Space_Mono:Regular'] text-[13px] text-white tracking-[0.4px] tabular-nums" />
+          <SlideArrow className="relative grid size-12 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
           </SlideArrow>
           <div className="flex items-center gap-1 pl-1">
             {Array.from({ length: count }).map((_, i) => (

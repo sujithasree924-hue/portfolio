@@ -357,7 +357,15 @@ export default function BooksCo() {
                       captions={userFlowSteps.map(item => `${item.step} — ${item.caption}`)}
                     />
                   </Carousel>
+                  <div className="mt-6 flex flex-col gap-3 rounded-[8px] border border-[#2e2e2e] bg-[#191919] p-5 sm:flex-row sm:items-center">
+                    <Image src="/assets/booksco/ef7c65a1169b68a0.png" alt="Saussure signifier vs referent triangle" className="w-full max-w-[260px] rounded bg-white p-2" />
+                    <p className="font-['Fustat:Regular'] text-[14px] md:text-[15px] leading-[22px] text-[#dbdbdb]">
+                      <strong className="font-['Fustat:Bold'] text-white">Signifier vs. Referent (Saussure Triangle): </strong>
+                      Replacing “Add” with “View” and “Select Rental Option” fixes the mismatch between what the button signifies and where it actually navigates in the rental flow.
+                    </p>
+                  </div>
                 </div>
+                <span className="inline-block self-start border border-[#cbf730] bg-[#191919] px-2.5 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#cbf730]">UX COPYWRITING AUDIT</span>
               </section>
             </Reveal>
 
@@ -406,6 +414,7 @@ export default function BooksCo() {
                     </div>
                   ))}
                 </div>
+                <span className="inline-block self-start border border-[#cbf730] bg-[#191919] px-2.5 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#cbf730]">UX COPYWRITING AUDIT</span>
               </section>
             </Reveal>
 
@@ -427,6 +436,7 @@ export default function BooksCo() {
                     </div>
                   </div>
                 </div>
+                <span className="inline-block self-start border border-[#cbf730] bg-[#191919] px-2.5 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#cbf730]">UX COPYWRITING AUDIT</span>
               </section>
             </Reveal>
           </div>
