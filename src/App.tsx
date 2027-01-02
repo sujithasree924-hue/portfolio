@@ -4,6 +4,7 @@ import About from './About'
 
 const CaseStudy = lazy(() => import('./Mimo'))
 const RocoCaseStudy = lazy(() => import('./Roco'))
+const BooksCoCaseStudy = lazy(() => import('./BooksCo'))
 const categories = [
   ['All', 60], ['UX', 60], ['Branding', 89], ['VR/AR', 70],
 ] as const
@@ -44,7 +45,19 @@ const roco = {
   ],
 }
 
-const projects = [mimo, roco, placeholder, placeholder]
+const booksco = {
+  name: 'booksCo',
+  category: 'UX',
+  overview: 'This document presents the existing flow for renting a book on booksCo, reviews the UX writing across the selected screens, and suggests improvements, including error and edge case scenarios.',
+  approach: 'A platform to rent pre-loved books and read at your own pace with easy extensions.',
+  details: [
+    ['Audit', 'UX Writing, Microcopy'],
+    ['User Flow', 'Book Rental, Checkout'],
+    ['Scenarios', 'Errors, Edge Cases'],
+  ],
+}
+
+const projects = [mimo, roco, booksco, placeholder, placeholder]
 const pill = "inline-flex h-[26px] items-center justify-center rounded-[20px] px-3 font-['Fustat:Regular'] text-[16px] whitespace-nowrap shadow-[0_1px_1.3px_#00000014]"
 const hit = "relative after:absolute after:inset-y-[-9px] after:inset-x-0 after:content-['']"
 
@@ -60,7 +73,7 @@ function Project({ index, open, onToggle }: { index: number; open: boolean; onTo
   const project = projects[index]
   const [image, setImage] = useState(index === 0 ? 1 : 0)
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null)
-  const caseHref = index === 0 ? '#mimo' : index === 1 ? '#roco' : null
+  const caseHref = index === 0 ? '#mimo' : index === 1 ? '#roco' : index === 2 ? '#booksco' : null
   const openCaseStudy = () => {
     if (caseHref) window.location.hash = caseHref
   }
@@ -84,8 +97,8 @@ function Project({ index, open, onToggle }: { index: number; open: boolean; onTo
           </div>
           <div className="absolute top-[calc(50%+16.5px)] left-1/2 aspect-square w-[64.64%] -translate-1/2 overflow-hidden bg-white">
             {image === 0
-              ? <Image src={asset(index === 0 ? 'mimo-card-screens.jpg' : '63f18b96556f4c69.png')} alt={index === 0 ? 'Mimo app screens' : ''} className="absolute inset-0 size-full object-cover" />
-              : <Image src={asset('1bbfd76ef5adcfca.png')} className="absolute top-[0.1%] left-[-13.05%] h-full w-[144.28%] max-w-none" />}
+              ? <Image src={asset(index === 0 ? 'mimo-card-screens.jpg' : index === 2 ? 'booksco/c0e15c2581063176.png' : '63f18b96556f4c69.png')} alt={index === 0 ? 'Mimo app screens' : index === 2 ? 'booksCo shown on a phone' : ''} className="absolute inset-0 size-full object-cover" />
+              : <Image src={asset(index === 2 ? 'booksco/920ec4f991776d99.png' : '1bbfd76ef5adcfca.png')} className={index === 2 ? 'absolute inset-0 size-full object-cover' : 'absolute top-[0.1%] left-[-13.05%] h-full w-[144.28%] max-w-none'} />}
           </div>
           <div className="absolute right-[7px] bottom-[7px] flex">
             <Arrow file={index === 0 ? '7ea15223f37cf178.svg' : 'e06fd0be5ecf2cfa.svg'} label="Previous image" onClick={() => setImage(1 - image)} />
@@ -140,7 +153,7 @@ function Home() {
   const [filter, setFilter] = useState<(typeof categories)[number][0]>('All')
   const [open, setOpen] = useState<number | null>(0)
   const rail = useRef<HTMLDivElement>(null)
-  const shown = filter === 'All' ? [0, 1, 2, 3] : filter === 'UX' ? [0] : filter === 'VR/AR' ? [1] : []
+  const shown = filter === 'All' ? [0, 1, 2, 3, 4] : filter === 'UX' ? [0, 2] : filter === 'VR/AR' ? [1] : []
 
   function move(direction: number) {
     const track = rail.current
@@ -223,6 +236,7 @@ export default function App() {
   const [hash, setHash] = useState(location.hash)
   const isMimo = /^#mimo(?:\/|$)/.test(hash) || /\/mimo\/?$/.test(location.pathname)
   const isRoco = /^#roco(?:\/|$)/.test(hash) || /\/roco\/?$/.test(location.pathname)
+  const isBooksCo = /^#booksco(?:\/|$)/.test(hash) || /\/booksco\/?$/.test(location.pathname)
   const isAbout = hash === '#about' || /\/about\/?$/.test(location.pathname)
   useEffect(() => {
     const update = () => setHash(location.hash)
@@ -231,9 +245,9 @@ export default function App() {
   }, [])
   useEffect(() => {
     document.title = 'Sujitha Sree Achanta Portfolio'
-    if (isAbout || !location.hash || location.hash === '#mimo' || location.hash === '#roco') window.scrollTo(0, 0)
-  }, [isMimo, isRoco, isAbout])
+    if (isAbout || !location.hash || location.hash === '#mimo' || location.hash === '#roco' || location.hash === '#booksco') window.scrollTo(0, 0)
+  }, [isMimo, isRoco, isBooksCo, isAbout])
   return <div className="mx-auto max-w-[1728px]">
-    {isMimo ? <Suspense fallback={<Header caseStudy />}><CaseStudy width={width} /></Suspense> : isRoco ? <Suspense fallback={<Header caseStudy />}><RocoCaseStudy /></Suspense> : isAbout ? <About /> : <Home />}
+    {isMimo ? <Suspense fallback={<Header caseStudy />}><CaseStudy width={width} /></Suspense> : isRoco ? <Suspense fallback={<Header caseStudy />}><RocoCaseStudy /></Suspense> : isBooksCo ? <Suspense fallback={<Header caseStudy />}><BooksCoCaseStudy /></Suspense> : isAbout ? <About /> : <Home />}
   </div>
 }

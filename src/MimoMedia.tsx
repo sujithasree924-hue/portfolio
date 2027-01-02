@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import childInteractionFallback from '@/imports/new_child_interaction_gif-FINAL.gif'
 import { Image } from './Portfolio'
-import { useInView, useReducedMotion } from './CaseControls'
+import { PauseIcon, PlayIcon, useInView, useReducedMotion } from './CaseControls'
 
 const screens = [
   'd6aa20954027144b', 'd85a9270ad07cbaf', '586559621f13e3ec',
@@ -29,7 +29,7 @@ export function MainVisualLoop() {
         className="pointer-events-none absolute top-[36px] left-[calc(50%+116px)] h-[824px] w-[571px] -translate-x-1/2 object-cover" />
       {!reduced && <button type="button" className="absolute right-2 bottom-0 grid size-11 cursor-pointer place-items-center text-white"
         aria-label={paused ? 'Play prototype loop' : 'Pause prototype loop'} onClick={() => setPaused(value => !value)}>
-        <span aria-hidden="true">{paused ? '▶' : 'Ⅱ'}</span>
+        {paused ? <PlayIcon /> : <PauseIcon />}
       </button>}
     </div>
   )
@@ -91,7 +91,7 @@ export function LayerVideo({ layer, title, className }: { layer: 3 | 4; title: s
               if (video.paused) void video.play().catch(() => {})
               else video.pause()
             }}>
-            <span aria-hidden="true">{failed ? 'Retry video' : playing ? 'Ⅱ' : '▶'}</span>
+            {failed ? <span>Retry video</span> : playing ? <PauseIcon /> : <PlayIcon />}
           </button>
         </>
       )}

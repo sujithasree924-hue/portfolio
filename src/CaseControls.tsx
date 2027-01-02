@@ -3,7 +3,23 @@ import { Image } from './Portfolio'
 
 type CarouselState = { index: number; count: number; zoom: number; reset: number; move: (to: number) => void; magnify: (to: number) => void }
 const CarouselContext = createContext<CarouselState>(null!)
-const useCarousel = () => useContext(CarouselContext)
+export const useCarousel = () => useContext(CarouselContext)
+
+export function PauseIcon({ className = 'size-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+    </svg>
+  )
+}
+
+export function PlayIcon({ className = 'size-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M8 5v14l11-7z" />
+    </svg>
+  )
+}
 const hit = "after:absolute after:inset-[-4px] after:content-['']"
 
 export function useReducedMotion() {
@@ -74,7 +90,7 @@ export function Carousel({ count = 1, children }: { count?: number; children: Re
       {!reduced && <button type="button" aria-label={paused || manual ? 'Resume autoplay' : 'Pause autoplay'} onClick={() => {
         if (paused || manual) { setPaused(false); setManual(false); setFocused(false) } else setPaused(true)
       }} className="absolute right-0 bottom-0 z-10 grid size-11 cursor-pointer place-items-center font-['Space_Mono:Regular'] text-[14px] text-white">
-        <span aria-hidden="true">{paused || manual ? '▶' : 'Ⅱ'}</span>
+        <span aria-hidden="true">{paused || manual ? <PlayIcon /> : <PauseIcon />}</span>
       </button>}
     </div>
   ) : children}</CarouselContext.Provider>
@@ -130,8 +146,8 @@ export function SinglePrevious({ icon }: { icon: string }) {
 
 export function SlideDot({ number, className, dotClassName = 'bg-[#00000094]' }: { number: number; className: string; dotClassName?: string }) {
   const { index, move } = useCarousel()
-  return <button type="button" className={`${className} relative min-w-[28px] min-h-[44px] cursor-pointer`} aria-label={`Go to slide ${number + 1}`} aria-pressed={index === number} onClick={() => move(number)}>
-    <span className={`size-2 rounded-full ${dotClassName} ${index === number ? '' : 'opacity-25'}`} />
+  return <button type="button" className={`${className} relative min-w-[32px] min-h-[44px] cursor-pointer`} aria-label={`Go to slide ${number + 1}`} aria-pressed={index === number} onClick={() => move(number)}>
+    <span className={`size-2.5 rounded-full ${dotClassName} ${index === number ? 'opacity-100' : 'opacity-45'}`} />
   </button>
 }
 
@@ -191,6 +207,48 @@ function PanArtwork({ zoom, children }: { zoom: number; children: ReactNode }) {
   </div>
 }
 
+
+export function MobileZoomControls({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex flex-wrap items-center justify-end gap-2 ${className}`}>
+      <ZoomButton kind="reset" className="relative flex min-h-11 items-center justify-center rounded-full border border-[#565656] bg-[#191919] px-4 font-['Space_Mono:Regular'] text-[12px] uppercase tracking-[0.4px] text-white">
+        Reset
+      </ZoomButton>
+      <ZoomButton kind="out" className="relative flex size-11 items-center justify-center rounded-full border border-[#565656] bg-[#191919] font-['Fragment_Mono:Regular'] text-[20px] text-white">
+        -
+      </ZoomButton>
+      <ZoomValue className="min-w-[44px] text-center font-['Space_Mono:Regular'] text-[12px] text-white tabular-nums" />
+      <ZoomButton kind="in" className="relative flex size-11 items-center justify-center rounded-full border border-[#565656] bg-[#191919] font-['Fragment_Mono:Regular'] text-[20px] text-white">
+        +
+      </ZoomButton>
+    </div>
+  )
+}
+
+export function MobileCarouselBar({ showZoom = false, className = '' }: { showZoom?: boolean; className?: string }) {
+  const { count } = useCarousel()
+  return (
+    <div className={`flex flex-wrap items-center justify-between gap-3 pt-3 ${className}`}>
+      {count > 1 ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <SlideArrow previous className="relative grid size-11 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" /></svg>
+          </SlideArrow>
+          <Counter className="min-w-[52px] text-center font-['Space_Mono:Regular'] text-[12px] text-white tracking-[0.4px] tabular-nums" />
+          <SlideArrow className="relative grid size-11 place-items-center rounded-full border border-[#565656] bg-[#191919] text-white">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg>
+          </SlideArrow>
+          <div className="flex items-center gap-1 pl-1">
+            {Array.from({ length: count }).map((_, i) => (
+              <SlideDot key={i} number={i} dotClassName="bg-white" className="flex items-center justify-center" />
+            ))}
+          </div>
+        </div>
+      ) : <div />}
+      {showZoom && <MobileZoomControls />}
+    </div>
+  )
+}
 
 export function ScaledBox({ width, children, className = '' }: { width: number; children: ReactNode; className?: string }) {
   const boxRef = useRef<HTMLDivElement>(null)

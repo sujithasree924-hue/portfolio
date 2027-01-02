@@ -1,6 +1,6 @@
 import { useEffect, useState, type ComponentProps, type MouseEvent } from 'react'
 import { Footer, Header, Image as PortfolioImage, Reveal } from './Portfolio'
-import { Carousel, Track, CaptionTrack, SlideArrow, SinglePrevious, SlideDot, Counter, ZoomButton, ZoomValue, ZoomArtwork, CaseSectionMenu, ScaledBox } from './CaseControls'
+import { Carousel, Track, CaptionTrack, SlideArrow, SinglePrevious, SlideDot, Counter, ZoomButton, ZoomValue, ZoomArtwork, CaseSectionMenu, ScaledBox, MobileCarouselBar, MobileZoomControls } from './CaseControls'
 import { FailureMotionRow, LayerVideo, MainVisualLoop } from './MimoMedia'
 
 const imgIcon = "/assets/dca6af0df092fabf.svg";
@@ -251,7 +251,7 @@ function CaseStudySidebar() {
 }
 
 
-function MimoResearchCarousel() { return (
+function MimoResearchCarousel({ compact = false }: { compact?: boolean }) { return (
               <Carousel count={3}><div className="content-stretch flex flex-col items-start pt-[61px] relative shrink-0">
                 <div className="content-stretch flex flex-col h-[938.44px] isolate items-start relative shrink-0 w-full">
                   <div className="h-[683.44px] overflow-clip relative shrink-0 w-[1215px] z-[2]">
@@ -765,8 +765,8 @@ function MimoResearchCarousel() { return (
                   </div>
                 </div>
                 <div className="absolute bottom-[274.65px] z-[3] content-stretch flex gap-[8px] items-center right-[15.73px]">
-                  <ZoomButton className="content-stretch flex h-[38px] items-center justify-center opacity-50 pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0" kind="reset">
-                    <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0ab3] text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
+                  <ZoomButton className="content-stretch flex h-[38px] items-center justify-center pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0 bg-[#121212]/80 rounded px-2" kind="reset">
+                    <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-white text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
                       <p className="[text-underline-position:from-font] decoration-[1px] decoration-solid leading-[12px] underline">Reset</p>
                     </div>
                   </ZoomButton>
@@ -794,7 +794,7 @@ function MimoResearchCarousel() { return (
               </div></Carousel>
 ) }
 
-function MimoInsightDiagram() { return (
+function MimoInsightDiagram({ compact = false }: { compact?: boolean }) { return (
               <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-[1215px]">
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
                   <div className="bg-white content-stretch flex flex-col items-start relative shrink-0 w-full">
@@ -1364,7 +1364,7 @@ function MimoInsightDiagram() { return (
                     </div>
                   </div>
                   <div className="absolute border-2 border-[#e3e3e3] border-dashed inset-0 pointer-events-none" />
-                  <div className="absolute bg-[#fe0] content-stretch flex h-[22px] items-center justify-center left-[16px] px-[8px] py-[3px] top-[-11px] w-[297px]">
+                  <div className={`absolute bg-[#fe0] content-stretch flex h-[22px] items-center justify-center left-[16px] px-[8px] py-[3px] ${compact ? "top-[4px]" : "top-[-11px]"} w-[297px]`}>
                     <div className="h-[14px] relative shrink-0 w-[255px]">
                       <div className="-translate-x-1/2 -translate-y-1/2 absolute content-stretch flex flex-col items-center justify-center left-[calc(50%+4px)] top-1/2 w-[291px]">
                         <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#3b53a4] text-[11px] tracking-[0.66px] w-full">
@@ -1390,7 +1390,7 @@ function MimoInsightDiagram() { return (
               </div>
 ) }
 
-function MimoHmwBoard() { return (<>
+function MimoHmwBoard({ compact = false }: { compact?: boolean }) { return (<>
               <Carousel count={1}><div className="h-[683.44px] overflow-clip relative shrink-0 w-[1215px]"><ZoomArtwork>
                 <div aria-hidden="true" className="absolute inset-0 bg-[#f5f5f5] bg-[radial-gradient(circle,#cecece_0.65px,transparent_0.85px)] bg-[size:11.8px_11.8px]" />
                 <div className="-translate-x-1/2 -translate-y-1/2 absolute bg-white h-[579px] left-1/2 overflow-clip rounded-[17px] top-[calc(50%-12.22px)] w-[1147px]">
@@ -1427,8 +1427,8 @@ function MimoHmwBoard() { return (<>
                   ))}
                 </div>
               </ZoomArtwork><div className="absolute bottom-[12.11px] content-stretch flex gap-[8px] items-center right-[15.73px]">
-                  <ZoomButton className="content-stretch flex h-[38px] items-center justify-center opacity-50 pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0" kind="reset">
-                    <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0ab3] text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
+                  <ZoomButton className="content-stretch flex h-[38px] items-center justify-center pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0 bg-[#121212]/80 rounded px-2" kind="reset">
+                    <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-white text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
                       <p className="[text-underline-position:from-font] decoration-[1px] decoration-solid leading-[12px] underline">Reset</p>
                     </div>
                   </ZoomButton>
@@ -1509,7 +1509,7 @@ function MimoHmwBoard() { return (<>
               </div>
 </>) }
 
-function MimoDirectionCarousel() { return (<>
+function MimoDirectionCarousel({ compact = false }: { compact?: boolean }) { return (<>
               <Carousel count={3}><div className="content-stretch flex flex-col gap-[10px] h-[737.44px] items-end justify-end px-[16px] py-[71px] relative shrink-0 w-[1215px]">
                 <div className="absolute content-stretch flex flex-col isolate items-start left-0 top-0 w-[1215px]">
                   <div className="h-[683.44px] overflow-clip relative shrink-0 w-[1215px] z-[2]">
@@ -1688,8 +1688,8 @@ function MimoDirectionCarousel() { return (<>
                   </div>
                 </div>
                 <div className="content-stretch flex gap-[8px] items-center relative shrink-0">
-                  <ZoomButton className="content-stretch flex h-[38px] items-center justify-center opacity-50 pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0" kind="reset">
-                    <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0ab3] text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
+                  <ZoomButton className="content-stretch flex h-[38px] items-center justify-center pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0 bg-[#121212]/80 rounded px-2" kind="reset">
+                    <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-white text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
                       <p className="[text-underline-position:from-font] decoration-[1px] decoration-solid leading-[12px] underline">Reset</p>
                     </div>
                   </ZoomButton>
@@ -2109,8 +2109,8 @@ function MimoDirectionCarousel() { return (<>
                       </div>
                     </div>
                   </ZoomArtwork><div className="absolute bottom-[11.67px] content-stretch flex gap-[8px] items-center right-[15.73px]">
-                      <ZoomButton className="content-stretch flex h-[38px] items-center justify-center opacity-50 pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0" kind="reset">
-                        <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#0a0a0ab3] text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
+                      <ZoomButton className="content-stretch flex h-[38px] items-center justify-center pb-[13.5px] pt-[12.5px] px-[2px] relative shrink-0 bg-[#121212]/80 rounded px-2" kind="reset">
+                        <div className="[word-break:break-word] flex flex-col font-['Fragment_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-white text-[12px] text-center tracking-[0.4px] uppercase whitespace-nowrap">
                           <p className="[text-underline-position:from-font] decoration-[1px] decoration-solid leading-[12px] underline">Reset</p>
                         </div>
                       </ZoomButton>
@@ -3326,6 +3326,71 @@ function MimoValidationShowcase() { return (<>
               </div>
 </>) }
 
+function MimoProblemCompact() {
+  const [expanded, setExpanded] = useState(false)
+  return (
+    <div className="flex flex-col gap-4 items-start">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(v => !v)}
+        className="inline-flex min-h-11 items-center gap-2 border-2 border-dashed border-[#92f9c8] px-3.5 py-2 font-['Space_Mono:Regular'] text-[11px] uppercase tracking-[0.66px] text-[#92f9c8] cursor-pointer"
+      >
+        <span>{expanded ? 'Hide details' : 'Read more'}</span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={`size-4 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}><path d="M7 10l5 5 5-5z" /></svg>
+      </button>
+      <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+        <div className="overflow-hidden flex flex-col gap-4">
+          <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
+            Parents lack clear, usable support <strong className="font-['Fustat:Bold'] text-white">during moments where autistic children struggle to communicate distress, emotions, or needs.</strong> This commonly occurs <strong className="font-['Fustat:Bold'] text-white">during stressful or unpredictable everyday situations</strong> such as travel, crowded environments, changes in routine, or emotional overwhelm.
+          </p>
+          <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">
+            As communication begins to break down, <strong className="font-['Fustat:Bold'] text-white">parents often become unsure how to respond, leading to frustration, shutdowns, emotional escalation, or complete withdrawal from interaction.</strong> Supporting these moments more effectively can help reduce communication pressure, improve understanding between parent and child, and create safer, more manageable interaction experiences.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MimoCompactSolutionLayers() {
+  const layers = [
+    { badge: 'LAYER 01', badgeBg: 'bg-[#92f9c8] text-[#0a0a0a]', title: '01/ Daily Report & Insights', body: 'Mimo summarises the child\u2019s emotional patterns and triggers across the day, giving parents clear context without requiring constant questioning.', img: imgFrame1000011827 },
+    { badge: 'LAYER 02', badgeBg: 'bg-white border border-[#92f9c8] text-[#0a0a0a]', title: '02/ Event Preparation', body: 'Caregivers can add upcoming events to give Mimo context about changes in routine. This allows the companion to introduce unfamiliar situations gradually and help children feel more prepared.', img: imgFrame1000011828 },
+  ]
+  return (
+    <div className="flex flex-col gap-8 w-full">
+      {layers.map(item => (
+        <div key={item.badge} className="relative border border-[#e3e3e3] w-full flex flex-col">
+          <span className={`absolute -top-[11px] left-[18px] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] ${item.badgeBg}`}>{item.badge}</span>
+          <div className="bg-[#f2f2f2] flex items-center justify-center p-6">
+            <Image className="w-[210px] h-auto rounded-[16px]" alt={item.title} src={item.img} />
+          </div>
+          <div className="border-t border-[#e3e3e3] p-5 flex flex-col gap-3">
+            <h4 className="font-['Fustat:Regular'] text-[17px] leading-[22px] text-white">{item.title}</h4>
+            <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">{item.body}</p>
+          </div>
+        </div>
+      ))}
+      <div className="relative border border-[#e3e3e3] w-full flex flex-col">
+        <span className="absolute -top-[11px] left-[18px] bg-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">LAYER 03</span>
+        <LayerVideo layer={3} title="Child Interaction Flow" className="w-full" />
+        <div className="border-t border-[#e3e3e3] p-5 flex flex-col gap-3">
+          <h4 className="font-['Fustat:Regular'] text-[17px] leading-[22px] text-white">03/ Child Interaction Flow</h4>
+          <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">The child interacts with Mimo through guided conversations, emotional check-ins and calming activities. Multiple ways to communicate allow children to express themselves without relying entirely on speech.</p>
+        </div>
+      </div>
+      <div className="relative border border-[#e3e3e3] w-full flex flex-col">
+        <span className="absolute -top-[11px] left-[18px] bg-white border border-[#92f9c8] px-2 py-0.5 font-['Space_Mono:Regular'] text-[11px] tracking-[0.66px] text-[#0a0a0a]">LAYER 04</span>
+        <LayerVideo layer={4} title="Multiple Ways to Express" className="w-full" />
+        <div className="border-t border-[#e3e3e3] p-5 flex flex-col gap-3">
+          <h4 className="font-['Fustat:Regular'] text-[17px] leading-[22px] text-white">04/ Multiple Ways to Express</h4>
+          <p className="text-[14px] md:text-[15px] leading-[22px] md:leading-[20px] tracking-[0.01em] text-[#dbdbdb]">Children can choose between voice, text and emoji interactions to communicate with Mimo. This gives non-speaking children alternative ways to express themselves, making communication more accessible, flexible and comfortable.</p>
+        </div>
+      </div>
+    </div>
+  )
+}
 function MimoCompactSection({
   id,
   label,
@@ -3536,9 +3601,9 @@ function MimoCompact() {
           </MimoCompactSection>
 
           <div className="flex items-center justify-between border-t border-[#e3e3e3] pt-7">
-            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="/#project-1">
+            <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="#booksco">
               <Image className="size-3.5" alt="" src={imgComponent4} />
-              <span>Previously: Project 2</span>
+              <span>Previously: BooksCo (UX Audit)</span>
             </a>
             <a className="flex items-center gap-2 min-h-11 font-['Space_Mono:Regular'] text-[12px] uppercase text-white" href="#roco">
               <span>Next: Roco</span>
@@ -4142,14 +4207,14 @@ export default function Mimo({ width }: { width: number }) {
           </div>
           <div className="content-stretch flex flex-col h-[168px] items-center pb-[140px] pt-[28px] relative shrink-0 w-[1370px]">
             <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
-              <a className="content-stretch flex gap-[8px] items-center relative shrink-0 min-h-11" href="/#project-1">
+              <a className="content-stretch flex gap-[8px] items-center relative shrink-0 min-h-11" href="#booksco">
                 <div className="overflow-clip relative shrink-0 size-[14px]">
                   <Image className="absolute block inset-0 max-w-none size-full" alt="" src={imgComponent4} />
                 </div>
                 <div className="h-[14.41px] relative shrink-0 w-[232.33px]">
                   <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[-1px]">
                     <div className="[word-break:break-word] flex flex-col font-['Space_Mono:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-white tracking-[0.4px] uppercase whitespace-nowrap">
-                      <p className="leading-[14.4px]">Previously: Project 2</p>
+                      <p className="leading-[14.4px]">Previously: BooksCo (UX Audit)</p>
                     </div>
                   </div>
                 </div>
