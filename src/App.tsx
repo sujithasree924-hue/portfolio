@@ -59,6 +59,11 @@ function Arrow({ file, label, next, onClick }: { file: string; label: string; ne
 function Project({ index, open, onToggle }: { index: number; open: boolean; onToggle: () => void }) {
   const project = projects[index]
   const [image, setImage] = useState(index === 0 ? 1 : 0)
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null)
+  const caseHref = index === 0 ? '#mimo' : index === 1 ? '#roco' : null
+  const openCaseStudy = () => {
+    if (caseHref) window.location.hash = caseHref
+  }
   return (
     <article id={`project-${index}`} className={`shrink-0 snap-start transition-[width] duration-[400ms] ease-[cubic-bezier(.25,0,.2,1)] ${open ? 'w-[90vw] md:w-[86vw] xl:w-[1412px]' : 'w-[84vw] sm:w-[420px] lg:w-[526px]'}`}>
       <header className="mb-3 flex items-start gap-4 font-['Fustat:Medium'] font-medium">
@@ -66,10 +71,16 @@ function Project({ index, open, onToggle }: { index: number; open: boolean; onTo
         <span className="flex h-[26px] items-center rounded-sm bg-[#2a2a2a] px-2 text-[16px] text-[#dbdbdb]">{project.category}</span>
       </header>
       <div className="flex flex-col overflow-hidden md:flex-row">
-        <div className="relative h-[min(473px,80vw)] w-full shrink-0 overflow-hidden bg-[#dbdbdb] md:h-[440px] md:w-[420px] lg:h-[473px] lg:w-[526px]">
+        <div
+          onClick={(event) => {
+            if (!caseHref || window.innerWidth >= 768) return
+            if ((event.target as HTMLElement).closest('button, a')) return
+            openCaseStudy()
+          }}
+          className={`relative h-[min(473px,80vw)] w-full shrink-0 overflow-hidden bg-[#dbdbdb] md:h-[440px] md:w-[420px] lg:h-[473px] lg:w-[526px] ${caseHref ? 'max-md:cursor-pointer' : ''}`}>
           <div className="absolute top-[14px] left-[15px] z-10 flex gap-3">
             <button type="button" className={`${pill} ${hit} ${open ? 'bg-[#272727] text-white' : 'bg-[#ebebeb] text-[#0a0a0a]'} cursor-pointer`} aria-expanded={open} aria-controls={`details-${index}`} onClick={onToggle}>Details {open ? '-' : '+'}</button>
-            {index === 0 ? <a href="#mimo" className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : index === 1 ? <a href="#roco" className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : <span className={`${pill} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study +</span>}
+            {caseHref ? <a href={caseHref} className={`${pill} ${hit} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study →</a> : <span className={`${pill} bg-[#ebebeb] text-[#0a0a0a]`}>Full Case Study +</span>}
           </div>
           <div className="absolute top-[calc(50%+16.5px)] left-1/2 aspect-square w-[64.64%] -translate-1/2 overflow-hidden bg-white">
             {image === 0
@@ -81,11 +92,28 @@ function Project({ index, open, onToggle }: { index: number; open: boolean; onTo
             <Arrow file={index === 0 ? '6d09cad927a573db.svg' : 'bda9f70b9b246195.svg'} label="Next image" next onClick={() => setImage(1 - image)} />
           </div>
         </div>
-        {open && <div id={`details-${index}`} className="relative flex min-w-0 flex-1 flex-col justify-between gap-8 bg-[#0a0a0a] px-6 pt-[49px] pb-10 font-['Fustat:Medium'] font-medium md:px-[39px] md:pb-[49px]">
+        {open && <div
+          id={`details-${index}`}
+          onPointerMove={(event) => {
+            if (!caseHref || event.pointerType === 'touch') return
+            if ((event.target as HTMLElement).closest('button, a')) {
+              setCursor(null)
+              return
+            }
+            const rect = event.currentTarget.getBoundingClientRect()
+            setCursor({ x: event.clientX - rect.left, y: event.clientY - rect.top })
+          }}
+          onPointerLeave={() => setCursor(null)}
+          onClick={(event) => {
+            if (!caseHref) return
+            if ((event.target as HTMLElement).closest('button, a')) return
+            openCaseStudy()
+          }}
+          className={`relative flex min-w-0 flex-1 flex-col justify-between gap-8 bg-[#0a0a0a] px-6 pt-[49px] pb-10 font-['Fustat:Medium'] font-medium md:px-[39px] md:pb-[49px] ${caseHref ? (cursor ? 'cursor-none' : 'cursor-pointer') : ''}`}>
           <button type="button" aria-label="Minimise project details" onClick={(event) => {
             event.currentTarget.closest('article')?.querySelector<HTMLButtonElement>('button[aria-expanded]')?.focus()
             onToggle()
-          }} className="absolute top-2 right-0 grid size-11 cursor-pointer place-items-center"><Image src={asset('a653f08c1b0a8c71.svg')} /></button>
+          }} className="absolute top-2 right-0 z-30 grid size-11 cursor-pointer place-items-center"><Image src={asset('a653f08c1b0a8c71.svg')} /></button>
           <div className="flex max-w-[787px] flex-col gap-6 text-[19px]">
             <p className="max-w-[773px]">{project.overview}</p>
             <p>{project.approach}</p>
@@ -93,6 +121,15 @@ function Project({ index, open, onToggle }: { index: number; open: boolean; onTo
           <dl className="grid max-w-[786px] gap-3 md:grid-cols-3 md:gap-[30px]">
             {project.details.map(([heading, text]) => <div key={heading}><dt className="mb-2 text-[16px]">{heading}</dt><dd className="text-[14px] whitespace-pre-wrap text-[#9a9a9a]">{text}</dd></div>)}
           </dl>
+          {caseHref && cursor && (
+            <span
+              aria-hidden="true"
+              style={{ left: cursor.x, top: cursor.y }}
+              className="pointer-events-none absolute z-20 hidden -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[20px] bg-[#ebebeb] px-3.5 py-1.5 font-['Fustat:Medium'] text-[14px] text-[#0a0a0a] whitespace-nowrap shadow-[0_6px_20px_rgba(0,0,0,0.45)] md:inline-flex"
+            >
+              Full Case Study →
+            </span>
+          )}
         </div>}
       </div>
     </article>

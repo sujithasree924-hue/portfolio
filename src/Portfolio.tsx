@@ -201,7 +201,10 @@ export function Footer({ caseStudy = false, aboutPage = false }: { caseStudy?: b
               <a href={asset('Sujitha_Sree_Achanta_Resume.pdf')} target="_blank" rel="noopener noreferrer">Résumé</a>
             </div>
           </div>
-          <p className="text-[12px] text-[#dbdbdb]">© 2026 All rights reserved</p>
+          <div className="flex flex-col gap-1.5 text-[12px] text-[#dbdbdb]">
+            <p>Made with Love and Bobaaa🧋</p>
+            <p>© 2026 All rights reserved</p>
+          </div>
         </div>
         <div ref={pinball} className="w-full min-w-0 max-w-[640px] mx-auto overflow-clip md:col-span-2 md:order-last xl:col-span-1 xl:order-none" style={{ minHeight: 888 * scale }}>
           <div className={`mx-auto w-[640px] ${aboutPage ? "[&_.pinball-letter]:font-['Libre_Caslon_Condensed:Italic']" : ''}`} style={{ zoom: scale }}><Pinball caseStudy={caseStudy} /></div>
